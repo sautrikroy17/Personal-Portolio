@@ -201,7 +201,7 @@ export default function EngineeringLab() {
         </p>
       </header>
 
-      <div className="lab-shell">
+      <div className="lab-shell" data-reveal>
         <div
           className="lab-selector"
           aria-label="Choose an engineering trace"
@@ -219,6 +219,14 @@ export default function EngineeringLab() {
 
               onClick={() => chooseTrace(index)}
             >
+              {traceIndex === index && (
+                <motion.span
+                  layoutId="case-study-tab"
+                  className="lab-tab-indicator"
+                  transition={reduced ? { duration: 0 } : { duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  aria-hidden="true"
+                />
+              )}
               <span className="lab-icon">
                 {createElement(Icon, { size: 18, "aria-hidden": true })}
               </span>
@@ -239,7 +247,7 @@ export default function EngineeringLab() {
           <div className="lab-board-head">
             <div>
               <p className="lab-mode">
-                <span /> Illustrative replay
+                <span /> Case walkthrough
               </p>
               <h3>{trace.name}</h3>
               <p>{trace.summary}</p>
@@ -280,7 +288,7 @@ export default function EngineeringLab() {
                 transition={
                   reduced
                     ? { duration: 0 }
-                    : { type: "spring", stiffness: 150, damping: 25 }
+                    : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
                 }
               />
             </div>
@@ -319,7 +327,7 @@ export default function EngineeringLab() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={trace.id + step.event}
-                initial={reduced ? false : { opacity: 0, y: 7 }}
+                initial={reduced ? false : { opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduced ? 0 : 0.17 }}

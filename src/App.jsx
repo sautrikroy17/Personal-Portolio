@@ -10,6 +10,7 @@ import Experience from "./components/sections/Experience";
 import Contact from "./components/sections/Contact";
 import CommandPalette from "./components/ui/CommandPalette";
 import ScrollProgressRing from "./components/ui/ScrollProgressRing";
+import ProofDrawer from "./components/ui/ProofDrawer";
 import Footer from "./components/layout/Footer";
 
 function App() {
@@ -25,15 +26,18 @@ function App() {
       { threshold: 0.12 },
     );
     document
-      .querySelectorAll("[data-reveal], main section:not(#top) h2")
+      .querySelectorAll("[data-reveal], [data-reveal-group], main section:not(#top) h2")
       .forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen font-sans text-slate-100 selection:bg-cyan-500/30 bg-slate-950 flex flex-col overflow-x-clip">
         <CommandPalette />
+        <ProofDrawer />
         <ScrollProgressRing />
 
         <div className="relative z-10 w-full flex-1">

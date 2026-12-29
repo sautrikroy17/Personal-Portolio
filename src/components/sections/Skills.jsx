@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, LayoutGroup, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   CppIcon,
@@ -83,6 +84,9 @@ const stackCategories = [
 ];
 
 export default function Skills() {
+  const [selected, setSelected] = useState("All");
+  const reduced = useReducedMotion();
+  const categories = selected === "All" ? stackCategories : stackCategories.filter(cat => cat.name === selected);
   return (
     <section id="skills" className="relative min-h-screen pt-10 md:pt-14 pb-16 md:pb-24 overflow-hidden bg-black text-white">
       {/* =========================================================================
@@ -157,12 +161,23 @@ export default function Skills() {
           {/* -------------------------------------------------------------
               CENTER COLUMN: 5 Stack Categories in Stacked Glass Cards
               ------------------------------------------------------------- */}
-          <div className="lg:col-span-9 grid sm:grid-cols-2 gap-4">
-            {stackCategories.map((cat) => (
+          <div className="lg:col-span-9">
+            <LayoutGroup id="skill-categories">
+              <div className="skill-tabs" role="group" aria-label="Filter technical skills">
+                {["All", ...stackCategories.map(cat => cat.name)].map(category => (
+                  <button key={category} type="button" aria-pressed={category === selected} onClick={() => setSelected(category)}>
+                    {category === selected && <motion.span layoutId="skill-tab-active" className="skill-tab-active" transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }} />}
+                    <span className="skill-tab-label">{category}</span>
+                  </button>
+                ))}
+              </div>
+            </LayoutGroup>
+            <div className="skill-grid grid sm:grid-cols-2 gap-4" key={selected} data-filtered={selected !== "All"}>
+            {categories.map((cat) => (
               <div
                 key={cat.name}
 
-                data-reveal
+                data-reveal-group
 
 
                 className="pointer-surface relative rounded-2xl border border-white/10 bg-zinc-950/75  p-4 sm:p-5 hover:border-cyan-500/35 transition-all duration-300 group shadow-lg"
@@ -178,12 +193,13 @@ export default function Skills() {
 
                 {/* Tech icons row */}
                 <div className="grid grid-cols-3 min-[400px]:grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-2.5 pt-1">
-                  {cat.skills.map((skill) => {
+                  {cat.skills.map((skill, index) => {
                     const IconComponent = skill.icon;
                     return (
                       <div
                         key={skill.name}
-                        className="flex flex-col items-center justify-center p-2 rounded-xl border border-white/5 bg-zinc-900/50 hover:bg-zinc-800/80 hover:border-cyan-500/40 hover:scale-105 transition-all duration-200 group/icon cursor-default shadow-sm min-h-[64px]"
+                        style={{ "--item-delay": index * 45 + "ms" }}
+                        className="skill-token flex flex-col items-center justify-center p-2 rounded-xl border border-white/5 bg-zinc-900/50 hover:bg-zinc-800/80 hover:border-cyan-500/40 hover:scale-105 transition-all duration-200 group/icon cursor-default shadow-sm min-h-[64px]"
                         title={skill.name}
                       >
                         <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
@@ -198,6 +214,7 @@ export default function Skills() {
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
         </div>

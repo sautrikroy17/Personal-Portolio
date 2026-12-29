@@ -97,7 +97,7 @@ export default function Navbar() {
             >
               <Search className="w-3.5 h-3.5 text-zinc-400 group-hover:text-cyan-400 transition-colors" />
               <span className="text-xs font-normal text-zinc-400 group-hover:text-zinc-300">
-                Search...
+                Recruiter
               </span>
               <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-400 group-hover:text-zinc-200 transition-colors">
                 ⌘K
@@ -142,10 +142,11 @@ export default function Navbar() {
               </a>
               <button
                 onClick={handleOpenSearch}
-                className="p-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-zinc-300 hover:text-white active:scale-95"
-                aria-label="Search"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-zinc-300 hover:text-white"
+                aria-label="Open recruiter commands"
               >
                 <Search className="w-4 h-4 text-zinc-300" />
+                <span className="text-[11px] font-medium">Recruiter</span>
               </button>
             </div>
 
@@ -223,7 +224,7 @@ export default function Navbar() {
                   <img src="/sautrik-avatar.jpg" alt="Sautrik Roy" className="w-full h-full object-cover object-center" />
                 </div>
                 <h3 className="text-xl font-bold text-white tracking-tight">Sautrik Roy</h3>
-                <p className="text-xs font-mono text-cyan-400 tracking-wider uppercase">Full Stack Developer &amp; Product Builder</p>
+                <p className="text-xs font-mono text-cyan-400 tracking-wider uppercase">Software Engineering Intern · B.Tech CSE</p>
               </div>
 
               {navLinks.map((link, idx) => (

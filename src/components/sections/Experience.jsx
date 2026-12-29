@@ -1,419 +1,115 @@
-import { motion } from "framer-motion";
+import { createElement } from "react";
+import { ArrowUpRight, GitPullRequest, GraduationCap, Layers3, ShieldCheck, Terminal, Trophy, Users } from "lucide-react";
 import EngineeringLab from "./EngineeringLab";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Music,
-  Sparkles,
-  Shield,
-  FileText,
-  Mail,
-  Folder,
-  FileCode,
-  CheckCircle2,
-  Terminal,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { cn } from "../../lib/utils";
+import { mergedCounts, openProof, proofProjects } from "../../lib/proof-work";
 
-const timelineItems = [
+const milestones = [
   {
-    year: "2022",
-    tag: "WEB FUNDAMENTALS",
-    title: "Exploring the Web",
-    description:
-      "Built my first websites in HTML, CSS and JavaScript.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    caption: "Static site",
-    type: "website",
+    when: "Dec 2026 – Present",
+    name: "RayTrace",
+    role: "Software Engineering Intern",
+    description: "Agent infrastructure, sandbox execution, data exports, security and observability. Integrated Hermes Agent across the runtime, proxy and dashboard.",
+    tags: ["Python", "TypeScript", "Linux", "gVisor"],
+    href: "#proof-of-work",
+    action: "Inspect engineering work",
+    icon: Terminal,
+    accent: "#67dcff",
   },
   {
-    year: "2023",
-    tag: "BACKEND DEVELOPMENT",
-    title: "Backend & Problem Solving",
-    description:
-      "Practiced data structures in C++ and started building APIs with Node.js and Express.",
-    tech: ["C++", "Node.js", "Express", "DSA"],
-    caption: "API development",
-    type: "code",
+    when: "2025 – Present",
+    name: "Cloud Native Computing Foundation & Grafana",
+    role: "Open-source contributor",
+    description: "Contributions to Grafana Scenes, Prometheus, Jaeger and OpenTelemetry JS, including regression tests and trace fixture migrations.",
+    tags: ["Grafana", "Prometheus", "Jaeger", "OpenTelemetry"],
+    href: "#proof-of-work",
+    action: "Explore CNCF contributions",
+    icon: Layers3,
+    accent: "#c6a5ff",
   },
   {
-    year: "NOW",
-    tag: "CURRENT WORK",
-    title: "Software Engineering Intern, RayTrace",
-    description:
-      "At RayTrace I work on agent integrations, data exports and observability. I also contribute to Grafana Scenes.",
-    tech: ["Next.js", "React", "MongoDB", "AI Integrations", "AWS"],
-    caption: "Music player",
-    type: "loop",
+    when: "Jan 2025 – Present",
+    name: "Microsoft Learn Student Ambassadors",
+    role: "Student ambassador",
+    description: "Led 4+ workshops on Azure, Docker and GitHub Actions for 200+ students and mentored 50+ peers.",
+    tags: ["Azure Fundamentals", "Developer tools", "Mentorship"],
+    href: "/resume.pdf",
+    action: "View résumé",
+    icon: Users,
+    accent: "#82b9ff",
+  },
+  {
+    when: "Aug 2025 – May 2029",
+    name: "SRM Institute of Science and Technology",
+    role: "B.Tech · Computer Science and Engineering",
+    description: "Studying algorithms, operating systems, databases, networking and software engineering.",
+    tags: ["Chennai", "Expected graduation May 2029"],
+    href: "#about",
+    action: "About me",
+    icon: GraduationCap,
+    accent: "#8ce5cf",
   },
 ];
 
-const selectedWorks = [
-  {
-    title: "Loop",
-    subtitle: "Music player with synced queues.",
-    icon: Music,
-    color: "from-purple-500 to-indigo-600",
-    href: "#projects",
-  },
-  {
-    title: "Quizify",
-    subtitle: "Turn your study material into quizzes.",
-    icon: Sparkles,
-    color: "from-blue-500 to-cyan-500",
-    href: "#projects",
-  },
-  {
-    title: "Sentinel",
-    subtitle: "Mental wellness for uniformed forces.",
-    icon: Shield,
-    color: "from-rose-500 to-amber-500",
-    href: "#projects",
-  },
+const achievements = [
+  { value: String(mergedCounts.raytrace + mergedCounts.evals), label: "Merged pull requests", detail: "RayTrace and raytrace-evals", href: "#proof-of-work", icon: GitPullRequest },
+  { value: "v9.5.0", label: "Grafana Scenes", detail: "Sole author credited in the release", href: "#proof-of-work", icon: ShieldCheck },
+  { value: "Top 100", label: "Smart India Hackathon", detail: "SRM IST internal round · Sentinel", href: "#project-sentinel", icon: Trophy },
 ];
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="relative min-h-screen pt-16 md:pt-24 pb-20 md:pb-28 overflow-hidden bg-black text-white"
-    >
-      {/* =========================================================================
-          ATMOSPHERIC WORKSPACE BACKGROUND
-          Developer desk at night with laptop, warm lamp, coffee mug, notebooks, clean aesthetic
-          ========================================================================= */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <picture>
-          <source srcSet="/experience-journey.webp" type="image/webp" />
-          <img
-            src="/experience-journey.jpg"
-            alt="Late Night Developer Desk Journey"
-            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-65"
-            loading="lazy"
-          />
-        </picture>
-
-        {/* Mobile atmospheric contrast overlay: ensures crisp text readability while preserving the desk & monitor glow */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:hidden pointer-events-none z-[1]" />
-
-        {/* Seamless top blend with Skills section */}
-        <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-black via-black/85 to-transparent z-10 pointer-events-none" />
-
-        {/* Velvety left and center dark overlay for razor-sharp typography contrast */}
-        <div className="absolute inset-y-0 left-0 w-full lg:w-[68%] bg-gradient-to-r from-black via-black/92 to-transparent z-10 pointer-events-none" />
-
-        {/* Seamless bottom blend into Contact section */}
-        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent z-10 pointer-events-none" />
-
-        {/* Subtle cyan ambient glow */}
+    <section id="experience" className="experience-section relative overflow-hidden bg-black text-white">
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <img src="/experience-journey.webp" alt="" loading="lazy" decoding="async" className="section-backdrop w-full h-full object-cover object-center opacity-65" />
+        <div className="absolute inset-0 experience-vignette" />
       </div>
-
-      {/* =========================================================================
-          MAIN CONTAINER
-          ========================================================================= */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* =========================================================================
-            HEADER SECTION
-            ========================================================================= */}
-        <div className="mb-14 md:mb-16">
-          <div className="group inline-flex items-center gap-2.5 mb-3 cursor-default transition-all duration-300">
-            <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
-              04
-            </span>
-            <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
-              /
-            </span>
-            <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
-              EXPERIENCE
-            </span>
-            <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
-          </div>
-
+        <header className="experience-header" data-reveal-group>
+          <p className="section-eyebrow">04 <span>/</span> Experience</p>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            Open source &amp;{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-sky-300 text-glow-blue">
-              experience
-            </span>
+            Open source &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-sky-300">experience</span>
           </h2>
-
-          <p className="mt-2.5 text-base sm:text-lg text-zinc-300 max-w-2xl">
-            Explore three merged changes and the tests that back them up.
-          </p>
+          <p>Selected contributions, milestones and the engineering evidence behind them.</p>
+        </header>
+        <div className="achievement-strip" data-reveal-group aria-label="Selected achievements">
+          {achievements.map(({ value, label, detail, href, icon: Icon }, index) => (
+            <a key={label} href={href} target={href.startsWith("https") ? "_blank" : undefined} rel={href.startsWith("https") ? "noreferrer" : undefined} onClick={href === "#proof-of-work" ? event => { event.preventDefault(); openProof(label === "Merged pull requests" ? "raytrace" : "grafana"); } : undefined} className="achievement-card" style={{ "--item-delay": index * 90 + "ms" }}>
+              <div className="achievement-icon">{createElement(Icon, { size: 20, "aria-hidden": true })}<ArrowUpRight size={17} aria-hidden="true" /></div>
+              <strong>{value}</strong>
+              <h3>{label}</h3>
+              <p>{detail}</p>
+            </a>
+          ))}
         </div>
-
-        {/* =========================================================================
-            MAIN TWO-COLUMN LAYOUT
-            ========================================================================= */}
+        <div id="proof-of-work" className="repo-proof" data-reveal-group>
+          <header><h3>Merged work, by repository</h3><p>Open a project to see the problem, verified result and merged PR.</p></header>
+          <div className="repo-proof-list">
+            {proofProjects.map((project, index) => (
+              <button type="button" key={project.id} onClick={() => openProof(project.id)} style={{ "--repo-accent": project.accent, "--item-delay": index * 45 + "ms" }}>
+                <span className="repo-proof-dot" /><span><strong>{project.name}</strong><small>{project.label}</small></span><ArrowUpRight size={17} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="experience-journey">
+          <header data-reveal><h3>Where I've worked and learned</h3><p>Experience across engineering, open source and developer communities.</p></header>
+          <div className="career-timeline">
+            {milestones.map(({ when, name, role, description, tags, href, action, icon: Icon, accent }) => (
+              <article className="career-row" data-reveal key={name} style={{ "--career-accent": accent }}>
+                <div className="career-date">{createElement(Icon, { size: 19, "aria-hidden": true })}<span>{when}</span></div>
+                <div className="career-content">
+                  <p className="career-role">{role}</p>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <div className="career-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                  <a href={href} target={href.startsWith("https") ? "_blank" : undefined} rel={href.startsWith("https") ? "noreferrer" : undefined}>{action} <ArrowUpRight size={15} /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
         <EngineeringLab />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* =======================================================================
-              LEFT COLUMN: TIMELINE (7 COLS)
-              ======================================================================= */}
-          <div className="lg:col-span-7 relative">
-            {/* Continuous Vertical Timeline Line */}
-            <div className="absolute top-4 bottom-8 left-[52px] sm:left-[80px] w-[2px] bg-gradient-to-b from-blue-500 via-cyan-500/60 to-zinc-800" />
-
-            <div className="space-y-12">
-              {timelineItems.map((item) => (
-                <div
-                  key={item.year}
-                  data-reveal
-                  className="relative flex items-start gap-3 sm:gap-6"
-                >
-                  {/* Year Label */}
-                  <div className="w-11 sm:w-16 text-right shrink-0 pt-0.5">
-                    <span
-                      className={cn(
-                        "text-xs sm:text-base font-mono font-extrabold tracking-wider",
-                        item.year === "NOW"
-                          ? "text-cyan-400 text-glow"
-                          : "text-zinc-400"
-                      )}
-                    >
-                      {item.year}
-                    </span>
-                  </div>
-
-                  {/* Glowing Node on Timeline Line */}
-                  <div className="relative shrink-0 flex items-center justify-center w-5 h-5 mt-1 -ml-2.5 sm:-ml-2.5 z-10">
-                    {item.year === "NOW" ? (
-                      <div className="relative flex items-center justify-center">
-                        <span className="absolute w-4 h-4 rounded-full bg-cyan-400/40" />
-                        <span className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] border-2 border-black" />
-                      </div>
-                    ) : (
-                      <div className="w-2.5 h-2.5 rounded-full bg-blue-400 shadow-[0_0_8px_#60a5fa] border border-black" />
-                    )}
-                  </div>
-
-                  {/* Milestone Content + Preview Card */}
-                  <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-5 items-start pl-2">
-                    {/* Left text block (7 cols on md) */}
-                    <div className="md:col-span-7">
-                      <span className="text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-wider block mb-1">
-                        {item.tag}
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">
-                        {item.description}
-                      </p>
-                      {/* Tech Pills */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-zinc-900/90 text-zinc-300 border border-white/10"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Right preview card (5 cols on md) */}
-                    <div className="md:col-span-5">
-                      {item.type === "website" && (
-                        <div className="group rounded-xl bg-zinc-950/80 border border-white/10 p-3  hover:border-cyan-500/40 transition-all duration-300 shadow-lg">
-                          <div className="aspect-[16/10] rounded-lg bg-gradient-to-br from-zinc-900 via-black to-zinc-950 border border-white/5 p-3 flex flex-col justify-between relative overflow-hidden">
-                            <div className="absolute inset-0 bg-gradient-to-t from-cyan-950/20 via-transparent to-transparent pointer-events-none" />
-                            {/* Mockup UI header */}
-                            <div className="flex items-center gap-1.5 opacity-60">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-400/80" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-yellow-400/80" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-green-400/80" />
-                            </div>
-                            <div className="text-center my-auto">
-                              <div className="text-xs font-bold text-white tracking-wide">
-                                My First Website
-                              </div>
-                              <div className="text-[10px] text-zinc-500 font-mono mt-0.5">
-                                static · vanilla css
-                              </div>
-                            </div>
-                            <div className="flex justify-end">
-                              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-cyan-400 transition-colors" />
-                            </div>
-                          </div>
-                          <p className="text-[10px] font-mono text-zinc-500 mt-2 text-center">
-                            {item.caption}
-                          </p>
-                        </div>
-                      )}
-
-                      {item.type === "code" && (
-                        <div className="group rounded-xl bg-zinc-950/80 border border-white/10 p-3  hover:border-blue-500/40 transition-all duration-300 shadow-lg">
-                          <div className="aspect-[16/10] rounded-lg bg-black/90 border border-white/5 p-3 font-mono text-[10px] text-zinc-300 flex flex-col justify-between relative overflow-hidden">
-                            <div className="flex items-center justify-between opacity-60 pb-1 border-b border-white/5">
-                              <span className="text-[9px] text-zinc-400">server.js</span>
-                              <div className="flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
-                                <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
-                              </div>
-                            </div>
-                            <div className="leading-snug text-zinc-400 py-1">
-                              <span className="text-blue-400">app</span>.<span className="text-yellow-300">get</span>(<span className="text-green-300">'/api'</span>, (req, res) =&gt; &#123;<br />
-                              &nbsp;&nbsp;res.<span className="text-yellow-300">json</span>(&#123; <span className="text-zinc-300">ok</span>: <span className="text-purple-400">true</span> &#125;);<br />
-                              &#125;);
-                            </div>
-                            <div className="flex justify-end">
-                              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-400 transition-colors" />
-                            </div>
-                          </div>
-                          <p className="text-[10px] font-mono text-zinc-500 mt-2 text-center">
-                            {item.caption}
-                          </p>
-                        </div>
-                      )}
-
-                      {item.type === "loop" && (
-                        <a
-                          href="#projects"
-                          className="group block rounded-xl bg-zinc-950/80 border border-white/10 p-3  hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
-                        >
-                          <div className="aspect-[16/10] rounded-lg bg-gradient-to-br from-indigo-950/60 via-black to-zinc-950 border border-white/5 p-2.5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-1.5">
-                                <div className="w-3.5 h-3.5 rounded bg-purple-500/20 flex items-center justify-center">
-                                  <Music className="w-2 h-2 text-purple-400" />
-                                </div>
-                                <span className="text-[11px] font-bold text-white">Loop</span>
-                              </div>
-                              <span className="text-[9px] font-mono text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded border border-cyan-500/30">
-                                SSR App
-                              </span>
-                            </div>
-                            <div className="my-auto text-center">
-                              <div className="text-[11px] font-bold text-zinc-200">
-                                Synced playback queues
-                              </div>
-                              <div className="text-[9px] text-zinc-400">
-                                React · TanStack · Supabase
-                              </div>
-                            </div>
-                            <div className="flex justify-end">
-                              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-cyan-400 transition-colors" />
-                            </div>
-                          </div>
-                          <p className="text-[10px] font-mono text-zinc-500 mt-2 text-center group-hover:text-zinc-400 transition-colors">
-                            {item.caption}
-                          </p>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* =======================================================================
-              RIGHT COLUMN: BENTO CARDS (5 COLS)
-              ======================================================================= */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* BENTO CARD 2: SELECTED WORK */}
-            <div
-
-              data-reveal
-
-
-              className="pointer-surface rounded-2xl bg-zinc-950/75  border border-white/10 p-6 shadow-2xl relative overflow-hidden"
-            >
-              <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_8px_#60a5fa]" />
-                  <h4 className="text-xs font-mono font-bold tracking-wider text-white uppercase">
-                    SELECTED WORK
-                  </h4>
-                </div>
-                <span className="text-xs font-mono text-zinc-600">//</span>
-              </div>
-
-              <div className="space-y-3">
-                {selectedWorks.map((work, idx) => {
-                  const Icon = work.icon;
-                  return (
-                    <a
-                      key={idx}
-                      href={work.href}
-                      className="group flex items-center justify-between p-3 rounded-xl bg-black/40 hover:bg-white/5 border border-white/5 hover:border-white/15 transition-all duration-200"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={cn(
-                            "w-8 h-8 rounded-lg bg-gradient-to-br flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform",
-                            work.color
-                          )}
-                        >
-                          <Icon className="w-4 h-4 text-white" />
-                        </div>
-                        <div>
-                          <h5 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
-                            {work.title}
-                          </h5>
-                          <p className="text-xs text-zinc-400 leading-none mt-0.5">
-                            {work.subtitle}
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-1 transition-all" />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            BOTTOM METADATA BAR (Scroll to Explore & Section 05 / 06 Pagination)
-            ========================================================================= */}
-        <div className="mt-14 md:mt-18 pt-7 border-t border-white/5 flex items-center justify-between gap-4 text-zinc-400">
-          {/* Scroll to explore indicator */}
-          <a
-            href="#contact"
-            className="group flex items-center gap-2.5 sm:gap-3 text-[11px] font-semibold tracking-widest uppercase hover:text-white transition-colors cursor-pointer"
-          >
-            <div className="w-4 h-6 rounded-full border border-white/25 group-hover:border-sky-400 flex items-start justify-center p-1 transition-colors">
-
-              <div
-                className="w-1 h-1.5 rounded-full bg-cyan-400 group-hover:bg-sky-400"
-              />
-            </div>
-            <span className="font-mono tracking-widest uppercase text-[10px] text-zinc-400 group-hover:text-zinc-200">
-              SCROLL TO EXPLORE
-            </span>
-            <div className="hidden sm:block w-10 h-[1px] bg-zinc-800 group-hover:bg-zinc-600 transition-colors" />
-          </a>
-
-          {/* Section Pagination (05 / 06) */}
-          <div className="flex items-center gap-3 sm:gap-4 text-xs font-mono">
-            <div className="flex items-center gap-1.5">
-              <span className="font-bold text-white whitespace-nowrap">05</span>
-              <span className="text-zinc-600">/</span>
-              <span className="text-zinc-500 whitespace-nowrap">06</span>
-            </div>
-
-            {/* Progress Line */}
-            <div className="w-10 sm:w-12 h-[2px] bg-zinc-800 rounded-full overflow-hidden">
-              <div className="w-5/6 h-full bg-blue-500 shadow-[0_0_8px_#3b82f6]" />
-            </div>
-
-            {/* Navigation Arrows */}
-            <div className="flex items-center gap-1 text-zinc-400">
-              <a href="#skills" className="p-1 hover:text-white transition-colors" aria-label="Previous section">
-                <ChevronLeft className="w-4 h-4" />
-              </a>
-              <a href="#contact" className="p-1 hover:text-white transition-colors" aria-label="Next section">
-                <ChevronRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </div>
+        <a href="#contact" className="experience-next">Get in touch <ArrowUpRight size={17} /></a>
       </div>
     </section>
   );

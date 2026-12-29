@@ -258,6 +258,7 @@ export default function Projects() {
           {secondaryProjects.map((project, index) => (
             <div
               key={project.number}
+              id={project.title === "Sentinel" ? "project-sentinel" : undefined}
               data-reveal
               style={{ "--reveal-delay": `${index * 65}ms` }}
 

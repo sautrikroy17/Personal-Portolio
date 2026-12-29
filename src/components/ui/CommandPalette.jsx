@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, Home, Code, Zap, Briefcase, Mail, Download, Terminal } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Search, Home, Code, Zap, Briefcase, Mail, Download, Terminal, Copy, GitPullRequest } from "lucide-react";
+import { contactEmail, openProof, resumePath } from "../../lib/proof-work";
 
 function GithubIcon(props) {
   return (
@@ -11,34 +11,40 @@ function GithubIcon(props) {
 }
 
 export default function CommandPalette() {
-  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef(null);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [feedback, setFeedback] = useState("");
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        setIsOpen((open) => !open);
-      }
-      if (e.key === "Escape") setIsOpen(false);
+    const show = () => {
+      if (document.querySelector(".proof-drawer[open]")) return;
+      if (!dialogRef.current.open) dialogRef.current.showModal();
     };
-
-    const handleCustomOpen = () => setIsOpen(true);
-
+    const handleKeyDown = event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialogRef.current.open) dialogRef.current.close();
+        else show();
+      }
+    };
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("open-command-palette", handleCustomOpen);
-
+    window.addEventListener("open-command-palette", show);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("open-command-palette", handleCustomOpen);
+      window.removeEventListener("open-command-palette", show);
     };
   }, []);
 
-  const closePalette = () => {
-    setIsOpen(false);
+  const resetPalette = () => {
     setQuery("");
     setSelectedIndex(0);
+    setFeedback("");
+  };
+
+  const closePalette = () => {
+    document.getElementById("recruiter-command")?.close();
+    resetPalette();
   };
 
   const navigateTo = (selector) => {
@@ -50,7 +56,29 @@ export default function CommandPalette() {
     }
   };
 
+  const showProof = id => { closePalette(); openProof(id); };
+  const downloadResume = () => {
+    const link = document.createElement("a");
+    link.href = resumePath;
+    link.download = "Sautrik_Roy_Resume.pdf";
+    link.click();
+    closePalette();
+  };
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setFeedback("Email copied");
+    } catch {
+      setFeedback(contactEmail);
+    }
+  };
+
   const commands = [
+    { id: "overview", name: "Recruiter mode · 30-second overview", icon: GitPullRequest, action: () => showProof("overview") },
+    { id: "download", name: "Download Resume (PDF)", icon: Download, action: downloadResume },
+    { id: "email", name: "Copy email · " + contactEmail, icon: Copy, action: copyEmail },
+    { id: "raytrace", name: "RayTrace · merged work", icon: GitPullRequest, action: () => showProof("raytrace") },
+    { id: "cncf", name: "CNCF · Open-source contributions", icon: GitPullRequest, action: () => navigateTo("#proof-of-work") },
     { id: "home", name: "Go to Home", icon: Home, action: () => navigateTo("#top") },
     { id: "about", name: "About Sautrik", icon: Terminal, action: () => navigateTo("#about") },
     { id: "projects", name: "View Projects (Loop, Sentinel, Quizzify...)", icon: Code, action: () => navigateTo("#projects") },
@@ -82,26 +110,15 @@ export default function CommandPalette() {
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-[10000] flex items-start justify-center pt-[20vh] px-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-zinc-950/80 "
-            onClick={closePalette}
-          />
-          <motion.div
-            role="dialog"
-            aria-label="Portfolio command palette"
-            aria-modal="true"
-            initial={{ opacity: 0, scale: 0.95, y: -20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full max-w-2xl bg-zinc-900/90  border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
-          >
+    <dialog
+      ref={dialogRef}
+      id="recruiter-command"
+      className="recruiter-command-dialog"
+      aria-label="Portfolio command palette"
+      onClose={resetPalette}
+      onClick={event => { if (event.target === event.currentTarget) closePalette(); }}
+    >
+      <div className="bg-zinc-900 border border-white/10 rounded-2xl overflow-hidden">
             <div className="flex items-center px-4 py-4 border-b border-white/10">
               <Search className="w-5 h-5 text-zinc-400 mr-3" />
               <input
@@ -151,16 +168,15 @@ export default function CommandPalette() {
                 })
               )}
             </div>
+            {feedback && <p role="status" className="px-4 py-2 text-sm text-emerald-300">{feedback}</p>}
             <div className="px-4 py-3 border-t border-white/10 bg-zinc-950/50 flex items-center justify-between text-xs text-zinc-500">
               <div className="flex items-center space-x-4">
                 <span className="flex items-center"><kbd className="mr-1 font-mono">↑↓</kbd> to navigate</span>
                 <span className="flex items-center"><kbd className="mr-1 font-mono">↵</kbd> to select</span>
               </div>
-              <div>Developer Command Palette</div>
+              <div>Recruiter mode</div>
             </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </dialog>
   );
 }

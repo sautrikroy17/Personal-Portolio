@@ -1,5 +1,5 @@
 # Portfolio design context
 
-Preserve the original blue-violet workspace photography and typography. Lead with verifiable engineering work, including RayTrace and Grafana. Use editorial evidence cards, stable navigation, subtle image depth, native scrolling, and directional hover transitions. Keep the interactive project gallery and engineering lab accessible by keyboard and touch. Avoid page-wide cursor effects, rotating cards, and expensive continuously animated filters.
+Keep the original blue-violet workspace photography and typography. Prioritize a stationary, concise landing page with two direct actions, resume download and merged work. A short SR intro fades once per session. Use native scrolling and a shared ease-out curve; reveal skills, achievements and timeline entries with finite staggered transforms. Use sliding selection indicators for repository, skills and case-study tabs, with reduced-motion support. Integrate the proof drawer and case walkthrough into the original dark blue-black palette. All contribution quantities and outcomes must be linked to verified merged pull requests. Avoid pointer-following effects, spring motion, rotation and continuous decoration.
 
-Reference: 21st Minimalist Design Engineer Portfolio Hero with Live Status, adapted to the existing design.
+References from 21st catalog: 432 Editorial, Scroll animated timeline, and Scrollable Hero Portfolio. Adapted to the existing components.
