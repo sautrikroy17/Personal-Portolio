@@ -382,7 +382,7 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 focus:border-cyan-400 transition-colors"
                       />
                     </div>
 
@@ -403,7 +403,7 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 focus:border-cyan-400 transition-colors"
                       />
                     </div>
                   </div>
@@ -424,7 +424,7 @@ export default function Contact() {
                       onChange={(e) =>
                         setFormData({ ...formData, subject: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 focus:border-cyan-400 transition-colors"
                     />
                   </div>
 
@@ -450,7 +450,7 @@ export default function Contact() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-zinc-600 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 focus:border-cyan-400 transition-colors resize-none"
                     />
                   </div>
 
