@@ -2,33 +2,28 @@ import { spotlightMove, clearSpotlight } from "../../lib/spotlight";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Mail, Lightbulb, Code2, Box, BarChart3, MapPin } from "lucide-react";
 
-// The 4 interactive bento tiles from the reference mockup
 const bentoCards = [
   {
-    number: "01",
-    title: "Ideas",
-    description: "Turning ideas into real solutions.",
+    title: "About",
+    description: "Education and interests",
     icon: Lightbulb,
     href: "#about",
   },
   {
-    number: "02",
-    title: "Code",
-    description: "Writing clean, scalable code.",
+    title: "Skills",
+    description: "Languages and tools",
     icon: Code2,
     href: "#skills",
   },
   {
-    number: "03",
-    title: "Products",
-    description: "Building products that create value.",
+    title: "Projects",
+    description: "Demos, code and tests",
     icon: Box,
     href: "#projects",
   },
   {
-    number: "04",
-    title: "Impact",
-    description: "Replay real engineering fixes.",
+    title: "Engineering Lab",
+    description: "Explore shipped changes",
     icon: BarChart3,
     href: "#engineering-lab",
   },
@@ -121,16 +116,12 @@ export default function Hero() {
           <motion.div variants={itemVariants} className="pt-1">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className="text-xs sm:text-[13px] font-mono font-bold tracking-[0.16em] text-white uppercase">
-                FULL STACK DEVELOPER
-              </span>
-              <span className="text-zinc-600 font-mono text-xs select-none">/</span>
-              <span className="text-xs sm:text-[13px] font-mono font-medium tracking-[0.12em] text-zinc-300 uppercase">
-                PRODUCT BUILDER
+                SOFTWARE ENGINEERING STUDENT
               </span>
               <div className="inline-flex items-center gap-1.5 ml-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.75)] animate-pulse shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.75)] shrink-0" />
                 <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-cyan-400 uppercase drop-shadow-[0_0_8px_rgba(34,211,238,0.25)]">
-                  OPEN TO WORK
+                  SUMMER 2027 INTERNSHIPS
                 </span>
               </div>
               <div className="hidden sm:block h-[1px] w-12 bg-gradient-to-r from-cyan-400/50 to-transparent ml-1" />
@@ -151,8 +142,7 @@ export default function Hero() {
           {/* Sub-headline description */}
           <motion.div variants={itemVariants}>
             <p className="text-sm sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-              I build full-stack and digital products that turn complex problems into elegant,
-              impactful experiences.
+              I build web apps and contribute to open source. I’ve worked on agent tooling and data exports in RayTrace, and on dashboard panels in Grafana Scenes.
             </p>
           </motion.div>
 
@@ -190,7 +180,7 @@ export default function Hero() {
               const Icon = card.icon;
               return (
                 <motion.a
-                  key={card.number}
+                  key={card.href}
                   href={card.href}
                   onPointerMove={spotlightMove}
                   onPointerLeave={clearSpotlight}
@@ -204,9 +194,6 @@ export default function Hero() {
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-400/40 group-hover:shadow-[0_0_12px_rgba(59,130,246,0.4)] transition-all duration-200">
                       <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
-                    <span className="text-[10px] sm:text-[11px] font-mono font-medium text-zinc-400 tracking-wider">
-                      {card.number}
-                    </span>
                   </div>
 
                   {/* Title & Description */}

@@ -15,7 +15,6 @@ import {
   Calendar,
   MessageSquare,
   CheckCircle2,
-  Code2,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -30,7 +29,6 @@ export default function Contact() {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   // Live ticking IST clock (Chennai, India: UTC+5:30)
@@ -52,9 +50,9 @@ export default function Contact() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleCopyEmail = (e) => {
+  const handleCopyEmail = async (e) => {
     e.preventDefault();
-    navigator.clipboard.writeText("sautrikroy2006@gmail.com");
+    await navigator.clipboard.writeText("sautrikroy2006@gmail.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -62,8 +60,6 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-
-    setIsSubmitting(true);
 
     // Create mailto link with encoded parameters
     const subject = encodeURIComponent(
@@ -74,11 +70,8 @@ export default function Contact() {
     );
     const mailtoUrl = `mailto:sautrikroy2006@gmail.com?subject=${subject}&body=${body}`;
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      window.location.href = mailtoUrl;
-    }, 600);
+    setSubmitted(true);
+    window.location.href = mailtoUrl;
   };
 
   return (
@@ -118,13 +111,6 @@ export default function Contact() {
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top-Right Ambient Watermark Quote */}
-        <div className="hidden xl:block absolute top-0 right-8 text-right text-[10px] font-mono tracking-widest text-zinc-600 select-none pointer-events-none leading-relaxed">
-          <div>CONNECT</div>
-          <div>COLLABORATE</div>
-          <div>INNOVATE</div>
-        </div>
-
         {/* =========================================================================
             SECTION HEADER
             ========================================================================= */}
@@ -133,7 +119,7 @@ export default function Contact() {
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
             <span className="text-[11px] font-mono font-medium tracking-wider text-cyan-300 uppercase">
-              GET IN TOUCH · OPEN FOR OPPORTUNITIES
+              SUMMER 2027 SOFTWARE ENGINEERING INTERNSHIPS
             </span>
           </div>
 
@@ -148,32 +134,23 @@ export default function Contact() {
                   /
                 </span>
                 <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300">
-                  CONTACT & CONNECT
+                  CONTACT
                 </span>
                 <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-                Let's build something{" "}
+                Get in{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 text-glow-blue">
-                  extraordinary.
+                  touch
                 </span>
               </h2>
             </div>
 
-            {/* Handwritten Quote */}
-            <div className="hidden md:block text-right">
-              <p className="font-handwriting text-2xl text-cyan-300 -rotate-2 drop-shadow-[0_2px_12px_rgba(34,211,238,0.3)]">
-                "Ideas become reality when minds connect."
-              </p>
-              <span className="text-[11px] font-mono text-zinc-400">
-                — Sautrik Roy
-              </span>
-            </div>
           </div>
 
           {/* Subtitle */}
           <p className="mt-3 text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
-            Have an ambitious project, an internship opportunity, or want to discuss full-stack & AI engineering? Reach out directly or leave a message below.
+            Email me about internships, open-source work, or a project you’d like to discuss.
           </p>
         </div>
 
@@ -357,11 +334,11 @@ export default function Contact() {
                 <div className="flex items-center gap-2.5">
                   <MessageSquare className="w-5 h-5 text-cyan-400" />
                   <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                    Send a Message
+                    Write an email
                   </h3>
                 </div>
                 <span className="text-[11px] font-mono text-zinc-400">
-                  Response within 24h
+                  Opens your email app
                 </span>
               </div>
 
@@ -371,12 +348,12 @@ export default function Contact() {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h4 className="text-xl font-bold text-white">
-                    Email Client Launched!
+                    Email draft prepared
                   </h4>
                   <p className="text-sm text-zinc-300 max-w-md mx-auto leading-relaxed">
-                    Your pre-formatted email draft has been generated for{" "}
+                    Send the draft from your email app to{" "}
                     <strong className="text-cyan-300">sautrikroy2006@gmail.com</strong>.
-                    You can also copy the details directly anytime.
+                    You can also use the direct email address to start a new message.
                   </p>
                   <button
                     onClick={() => {
@@ -385,7 +362,7 @@ export default function Contact() {
                     }}
                     className="mt-4 px-5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono font-medium text-white transition-colors"
                   >
-                    Send Another Message
+                    Write another email
                   </button>
                 </div>
               ) : (
@@ -445,7 +422,7 @@ export default function Contact() {
                     <input
                       id="subject"
                       type="text"
-                      placeholder="Project Collaboration / Full-Stack Internship / Hello"
+                      placeholder="Summer 2027 internship"
                       value={formData.subject}
                       onChange={(e) =>
                         setFormData({ ...formData, subject: e.target.value })
@@ -471,7 +448,7 @@ export default function Contact() {
                       id="message"
                       required
                       rows={4}
-                      placeholder="Tell me about your idea, timeline, or open role..."
+                      placeholder="Tell me about the role or project."
                       value={formData.message}
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
@@ -483,33 +460,15 @@ export default function Contact() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-[0_0_25px_rgba(34,211,238,0.25)] hover:shadow-[0_0_35px_rgba(59,130,246,0.45)] transition-all duration-300 hover:scale-[1.01] active:scale-95 disabled:opacity-50"
+                    className="w-full group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-[0_0_25px_rgba(34,211,238,0.25)] hover:shadow-[0_0_35px_rgba(59,130,246,0.45)] transition-all duration-300 hover:scale-[1.01] active:scale-95"
                   >
-                    {isSubmitting ? (
-                      <span className="inline-flex items-center gap-2">
-                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        <span>Preparing Mail Client...</span>
-                      </span>
-                    ) : (
-                      <>
-                        <span>Send Message</span>
-                        <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </>
-                    )}
+                    <span>Open email draft</span>
+                    <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </button>
                 </form>
               )}
             </div>
 
-            {/* Note & Anti-Spam Guarantee */}
-            <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-              <span className="flex items-center gap-1">
-                <Code2 className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Zero spam. Direct engineer response.</span>
-              </span>
-              <span>Chennai (IST)</span>
-            </div>
           </div>
         </div>
 
@@ -534,13 +493,6 @@ export default function Contact() {
             </span>
             <div className="hidden sm:block w-10 h-[1px] bg-zinc-800 group-hover:bg-zinc-600 transition-colors" />
           </a>
-
-          {/* Script Quote */}
-          <div className="hidden sm:block text-center">
-            <span className="font-['Caveat',cursive] text-2xl text-zinc-400 tracking-wide">
-              Ideas become reality.
-            </span>
-          </div>
 
           {/* Section Pagination (06 / 06) */}
           <div className="flex items-center gap-3 sm:gap-4 text-xs font-mono">

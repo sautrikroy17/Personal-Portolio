@@ -17,7 +17,7 @@ export default function Footer() {
               <SRLogo />
             </a>
             <p className="text-xs sm:text-sm text-zinc-400 max-w-sm leading-relaxed">
-              Full Stack Developer & Cloud Engineer building scalable, high-impact web architectures and AI platforms.
+              Sautrik Roy · Computer science student in Chennai
             </p>
           </div>
 
@@ -73,10 +73,10 @@ export default function Footer() {
         {/* Bottom Legal / Tech Credits */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400 text-center sm:text-left">
           <p>
-            © {new Date().getFullYear()} Sautrik Roy. All rights reserved. Licensed under MIT.
+            © {new Date().getFullYear()} Sautrik Roy.
           </p>
           <p className="flex items-center gap-1 text-zinc-400">
-            <span>Designed & Engineered by Sautrik Roy</span>
+            <span>sautrikroy.me</span>
           </p>
         </div>
       </div>

@@ -15,9 +15,9 @@ const featuredProject = {
   number: "01",
   tag: "FEATURED PROJECT",
   title: "Loop — Beyond Limits",
-  subtitle: "A next-generation music experience, built for a more personal you.",
+  subtitle: "Music player with synced queues and live lyrics.",
   description:
-    "A modern, AI-powered music platform with personalized recommendations, live lyrics, immersive player experience and more.",
+    "Loop syncs playback queues across devices. Regression tests cover late playback events after an account switch and queue edits made after a remote update.",
   tags: ["React", "TypeScript", "Supabase", "PWA", "Framer Motion"],
   liveUrl: "https://loop-feel.vercel.app",
   githubUrl: "https://github.com/sautrikroy17/Loop-Beyond-Limits",
@@ -148,18 +148,9 @@ export default function Projects() {
 
             {/* Subtitle */}
             <p className="text-zinc-300 text-sm sm:text-base md:text-lg max-w-md leading-relaxed mb-6 font-normal">
-              A few things I've built, broken, learned from, and shipped.
+              Each project includes source code and a live demo. Where available, the preview links to the tests behind the feature.
             </p>
 
-            {/* Handwritten Quote */}
-            <div className="relative pt-1">
-              <p className="font-['Caveat',cursive] text-2xl md:text-3xl text-zinc-400 leading-snug">
-                Better Products.
-                <br />
-                A Brighter Tomorrow.
-              </p>
-              <div className="w-20 h-[2px] bg-gradient-to-r from-cyan-400 to-transparent mt-2 rounded-full shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
-            </div>
           </div>
 
           {/* Right Column: Featured Project Glass Card */}
@@ -380,13 +371,6 @@ export default function Projects() {
             </span>
             <div className="hidden sm:block w-10 h-[1px] bg-zinc-800 group-hover:bg-zinc-600 transition-colors" />
           </a>
-
-          {/* Script Quote */}
-          <div className="hidden lg:block text-center">
-            <span className="font-['Caveat',cursive] text-2xl text-zinc-400 tracking-wide">
-              Ideas compound.
-            </span>
-          </div>
 
           {/* Right: Section Tracker 03 / 06 & View All Projects Button */}
           <div className="flex items-center gap-3 sm:gap-5">

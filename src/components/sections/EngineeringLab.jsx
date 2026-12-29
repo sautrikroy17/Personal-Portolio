@@ -191,15 +191,14 @@ export default function EngineeringLab() {
       <header className="lab-header">
         <div>
           <p className="lab-kicker">
-            <span /> Interactive engineering
+            <span /> OPEN-SOURCE CASE STUDIES
           </p>
           <h2 id="lab-title">
-            Follow the <span>trace.</span>
+            Engineering <span>Lab</span>
           </h2>
         </div>
         <p>
-          Pick a build and step through it, or play the trace from start to
-          finish.
+          Replay three merged changes and see what each regression test checked.
         </p>
       </header>
 

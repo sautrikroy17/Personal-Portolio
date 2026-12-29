@@ -1,10 +1,6 @@
 import { motion } from "framer-motion";
 import EngineeringLab from "./EngineeringLab";
 import {
-  Lightbulb,
-  TrendingUp,
-  BookOpen,
-  Target,
   ArrowRight,
   ArrowUpRight,
   Music,
@@ -24,71 +20,40 @@ import { cn } from "../../lib/utils";
 const timelineItems = [
   {
     year: "2022",
-    tag: "THE BEGINNING",
+    tag: "WEB FUNDAMENTALS",
     title: "Exploring the Web",
     description:
-      "Started my development journey, learned the basics of web technologies and built my first interfaces. This is where curiosity turned into a passion.",
+      "Built my first websites in HTML, CSS and JavaScript.",
     tech: ["HTML", "CSS", "JavaScript"],
-    caption: "First steps. Real excitement.",
+    caption: "Static site",
     type: "website",
   },
   {
     year: "2023",
-    tag: "GOING DEEPER",
+    tag: "BACKEND DEVELOPMENT",
     title: "Backend & Problem Solving",
     description:
-      "Explored backend development, learned C++ and data structures, and started understanding how systems work under the hood.",
+      "Practiced data structures in C++ and started building APIs with Node.js and Express.",
     tech: ["C++", "Node.js", "Express", "DSA"],
-    caption: "Building logic. Understanding systems.",
+    caption: "API development",
     type: "code",
   },
   {
     year: "NOW",
-    tag: "BUILDING",
-    title: "Full-stack + AI",
+    tag: "CURRENT WORK",
+    title: "Software Engineering Intern, RayTrace",
     description:
-      "Currently building full-stack and AI-powered products like Loop, Quizzify and Sentinel, contributing to open source and constantly learning, iterating and shipping better.",
+      "At RayTrace I work on agent integrations, data exports and observability. I also contribute to Grafana Scenes.",
     tech: ["Next.js", "React", "MongoDB", "AI Integrations", "AWS"],
-    caption: "Turning ideas into real products.",
+    caption: "Music player",
     type: "loop",
-  },
-];
-
-const philosophies = [
-  {
-    icon: Lightbulb,
-    title: "Curiosity over comfort",
-    subtitle: "I explore, even when it's hard.",
-    iconColor: "text-cyan-400",
-    bgColor: "bg-cyan-500/10 border-cyan-500/20",
-  },
-  {
-    icon: TrendingUp,
-    title: "Build consistently",
-    subtitle: "Small steps compound.",
-    iconColor: "text-blue-400",
-    bgColor: "bg-blue-500/10 border-blue-500/20",
-  },
-  {
-    icon: BookOpen,
-    title: "Learn by doing",
-    subtitle: "Theory is a start, building makes it real.",
-    iconColor: "text-sky-400",
-    bgColor: "bg-sky-500/10 border-sky-500/20",
-  },
-  {
-    icon: Target,
-    title: "Build with purpose",
-    subtitle: "Technology is most powerful when it helps people.",
-    iconColor: "text-indigo-400",
-    bgColor: "bg-indigo-500/10 border-indigo-500/20",
   },
 ];
 
 const selectedWorks = [
   {
     title: "Loop",
-    subtitle: "Music platform for the next generation.",
+    subtitle: "Music player with synced queues.",
     icon: Music,
     color: "from-purple-500 to-indigo-600",
     href: "#projects",
@@ -147,35 +112,6 @@ export default function Experience() {
       </div>
 
       {/* =========================================================================
-          MARGINAL ATMOSPHERIC QUOTES
-          ========================================================================= */}
-      <div className="hidden 2xl:block absolute left-8 top-36 text-left font-mono text-[10px] tracking-widest text-zinc-500 select-none pointer-events-none leading-relaxed">
-        <div>SAME</div>
-        <div>CURIOSITY.</div>
-        <div>BIGGER</div>
-        <div>POSSIBILITIES.</div>
-      </div>
-
-      <div className="hidden 2xl:block absolute left-8 bottom-56 text-left font-mono text-[10px] tracking-widest text-zinc-500 select-none pointer-events-none leading-relaxed">
-        <div>DISCIPLINE</div>
-        <div>BUILDS</div>
-        <div>FREEDOM.</div>
-      </div>
-
-      <div className="hidden 2xl:block absolute right-8 top-32 text-right font-handwriting text-2xl text-zinc-400 select-none pointer-events-none leading-tight">
-        <div>A Better</div>
-        <div>You</div>
-        <div>A Brighter</div>
-        <div>Tomorrow.</div>
-      </div>
-
-      <div className="hidden 2xl:block absolute right-8 bottom-48 text-right font-handwriting text-2xl text-zinc-400 select-none pointer-events-none leading-tight">
-        <div>Ideas Build</div>
-        <div>Better</div>
-        <div>Futures.</div>
-      </div>
-
-      {/* =========================================================================
           MAIN CONTAINER
           ========================================================================= */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -197,14 +133,14 @@ export default function Experience() {
           </div>
 
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-            How I got{" "}
+            Open source &amp;{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-sky-300 text-glow-blue">
-              here.
+              experience
             </span>
           </h2>
 
           <p className="mt-2.5 text-base sm:text-lg text-zinc-300 max-w-2xl">
-            A journey from learning the fundamentals to building real products.
+            Explore three merged changes and the tests that back them up.
           </p>
         </div>
 
@@ -354,7 +290,7 @@ export default function Experience() {
                             </div>
                             <div className="my-auto text-center">
                               <div className="text-[11px] font-bold text-zinc-200">
-                                Music for a better you.
+                                Synced playback queues
                               </div>
                               <div className="text-[9px] text-zinc-400">
                                 React · TanStack · Supabase
@@ -380,47 +316,6 @@ export default function Experience() {
               RIGHT COLUMN: BENTO CARDS (5 COLS)
               ======================================================================= */}
           <div className="lg:col-span-5 space-y-6">
-            {/* BENTO CARD 1: WHAT I'VE LEARNED */}
-            <div
-              className="rounded-2xl bg-zinc-950/75 backdrop-blur-xl border border-white/10 p-6 shadow-2xl relative overflow-hidden"
-            >
-              <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-                  <h4 className="text-xs font-mono font-bold tracking-wider text-white uppercase">
-                    WHAT I'VE LEARNED
-                  </h4>
-                </div>
-                <span className="text-xs font-mono text-zinc-600">//</span>
-              </div>
-
-              <div className="space-y-4">
-                {philosophies.map((p, idx) => {
-                  const Icon = p.icon;
-                  return (
-                    <div key={idx} className="flex items-start gap-3.5 group">
-                      <div
-                        className={cn(
-                          "w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform",
-                          p.bgColor
-                        )}
-                      >
-                        <Icon className={cn("w-4 h-4", p.iconColor)} />
-                      </div>
-                      <div>
-                        <h5 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
-                          {p.title}
-                        </h5>
-                        <p className="text-xs text-zinc-400 mt-0.5 leading-snug">
-                          {p.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* BENTO CARD 2: SELECTED WORK */}
             <div
               className="rounded-2xl bg-zinc-950/75 backdrop-blur-xl border border-white/10 p-6 shadow-2xl relative overflow-hidden"
@@ -492,13 +387,6 @@ export default function Experience() {
             </span>
             <div className="hidden sm:block w-10 h-[1px] bg-zinc-800 group-hover:bg-zinc-600 transition-colors" />
           </a>
-
-          {/* Script Quote */}
-          <div className="hidden sm:block text-center">
-            <span className="font-['Caveat',cursive] text-2xl text-zinc-400 tracking-wide">
-              Discipline builds freedom.
-            </span>
-          </div>
 
           {/* Section Pagination (05 / 06) */}
           <div className="flex items-center gap-3 sm:gap-4 text-xs font-mono">

@@ -3,28 +3,22 @@ import { Box, BookOpen, PenLine, ArrowRight, ChevronLeft, ChevronRight, MapPin }
 
 const bentoFeatures = [
   {
-    number: "01",
-    title: "BUILD",
-    quote: "Ideas are cheap. Shipping isn’t.",
-    tag: "TURN IDEAS INTO REAL SOLUTIONS",
+    title: "Projects",
+    description: "Browse Loop, Sentinel and the other apps I’ve built.",
     icon: Box,
     href: "#projects",
   },
   {
-    number: "02",
-    title: "LEARN",
-    quote: "Every project should teach me something.",
-    tag: "STAY CURIOUS. STAY GROWING",
+    title: "Technical skills",
+    description: "See the languages and tools I use.",
     icon: BookOpen,
     href: "#skills",
   },
   {
-    number: "03",
-    title: "REFINE",
-    quote: "The last 10% matters.",
-    tag: "DETAILS CREATE IMPACT",
+    title: "Open source",
+    description: "Step through changes I shipped in RayTrace and Grafana.",
     icon: PenLine,
-    href: "#experience",
+    href: "#engineering-lab",
   },
 ];
 
@@ -84,10 +78,9 @@ export default function About() {
           {/* Main Headline */}
           <div>
             <h2 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-[-0.035em] text-white leading-[1.04]">
-              Curious by nature.<br />
-              Relentless in the{" "}
+              About{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 drop-shadow-[0_0_25px_rgba(59,130,246,0.65)] font-display">
-                build.
+                me
               </span>
             </h2>
           </div>
@@ -95,19 +88,10 @@ export default function About() {
           {/* Bio Description */}
           <div>
             <p className="text-sm sm:text-base text-zinc-300/90 font-normal leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              I’m Sautrik — a developer who enjoys turning ambitious ideas into products people can actually use.
-              I work across full-stack development, AI integration and product engineering, with a focus on
-              building experiences that are fast, intuitive and thoughtfully designed.
+              I’m a computer science student at SRMIST in Chennai, graduating in May 2029. I’m interested in how software behaves under failure, from offline writes in Sentinel to recovering a background service in RayTrace.
             </p>
           </div>
 
-          {/* Motto / Tagline Sub-accent */}
-          <div className="flex items-center gap-3 pt-1">
-            <span className="font-handwriting text-zinc-300/80 text-xl font-bold italic tracking-wide">
-              Better Products. A Brighter Tomorrow.
-            </span>
-            <div className="w-12 h-[2px] bg-blue-500 shadow-[0_0_8px_#3b82f6] rounded-full" />
-          </div>
         </div>
 
         {/* =========================================================================
@@ -122,7 +106,7 @@ export default function About() {
               const Icon = feat.icon;
               return (
                 <motion.a
-                  key={feat.number}
+                  key={feat.href}
                   href={feat.href}
                   whileHover={{ y: -5, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -132,9 +116,6 @@ export default function About() {
                   {/* Top Row: Number, Icon, Arrow */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[11px] font-mono font-medium text-zinc-400">
-                        {feat.number}
-                      </span>
                       <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-400/40 group-hover:shadow-[0_0_12px_rgba(59,130,246,0.4)] transition-all duration-200">
                         <Icon className="w-4 h-4" />
                       </div>
@@ -146,15 +127,8 @@ export default function About() {
                       {feat.title}
                     </h3>
                     <p className="text-xs text-zinc-300/85 leading-snug font-normal">
-                      {feat.quote}
+                      {feat.description}
                     </p>
-                  </div>
-
-                  {/* Bottom uppercase tag */}
-                  <div className="pt-4 mt-2 border-t border-white/5">
-                    <span className="text-[9.5px] font-mono font-semibold tracking-wider text-zinc-400 uppercase group-hover:text-zinc-300 transition-colors">
-                      {feat.tag}
-                    </span>
                   </div>
 
                   {/* Hover accent line */}
@@ -193,10 +167,10 @@ export default function About() {
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
-                  Full-stack products + AI experiences.
+                  Computer science, B.Tech.
                 </h3>
                 <p className="text-xs font-medium text-cyan-400">
-                  Sautrik Roy &bull; SRMIST Chennai
+                  SRM Institute of Science and Technology
                 </p>
               </div>
             </div>
@@ -206,17 +180,12 @@ export default function About() {
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span className="font-semibold text-zinc-200 min-w-[65px]">Learning</span>
                 <span className="text-blue-400">&rarr;</span>
-                <span className="text-zinc-300">System Design &bull; DSA &bull; AI Engineering</span>
+                <span className="text-zinc-300">System design and data structures</span>
               </div>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span className="font-semibold text-zinc-200 min-w-[65px]">Building</span>
                 <span className="text-blue-400">&rarr;</span>
-                <span className="text-zinc-300">Web Apps &bull; AI Tools &bull; Product Experiences</span>
-              </div>
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span className="font-semibold text-zinc-200 min-w-[65px]">Exploring</span>
-                <span className="text-blue-400">&rarr;</span>
-                <span className="text-zinc-300">Better systems, better interfaces</span>
+                <span className="text-zinc-300">Web apps and developer tools</span>
               </div>
             </div>
 
