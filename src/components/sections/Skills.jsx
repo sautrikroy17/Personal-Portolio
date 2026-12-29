@@ -113,7 +113,7 @@ export default function Skills() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle atmospheric ambient glow */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 blur-[140px] rounded-full" />
+        <div className="hidden md:block absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 blur-[140px] rounded-full" />
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

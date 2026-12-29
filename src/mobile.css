@@ -55,14 +55,18 @@
   }
 
   /* Hero Content Column */
-  #top .max-w-xl {
-    gap: 1rem !important;
-    margin-bottom: 1.5rem !important;
+  #top .hero-intro {
+    margin-bottom: 0.5rem;
   }
 
   /* Hero Unboxed Status Line */
-  #top .max-w-xl > div:first-child {
+  #top .hero-intro > div:first-child {
     margin-bottom: 0.25rem !important;
+  }
+
+  /* Large blurred layers and drop shadows can obscure text in mobile WebKit. */
+  main [class*="drop-shadow"] {
+    filter: none;
   }
 
   /* Hero Headline scale */
@@ -83,8 +87,7 @@
   }
 
   /* Hero CTA Buttons - Balanced side-by-side */
-  #top a[href="#projects"],
-  #top a[href="#contact"] {
+  #top .hero-actions > a {
     flex: 1 1 0% !important;
     padding: 0.75rem 0.85rem !important;
     font-size: 0.85rem !important;
@@ -200,8 +203,8 @@
      Preserves delicate monitor & desk lamp glow without blown-out edges */
   section .pointer-events-none img,
   section .pointer-events-none picture img {
+    height: 100%;
     opacity: 0.78 !important;
-    filter: contrast(1.05) saturate(1.1) !important;
   }
 
   /* Perfectly align each image's bright workspace subject (monitors, desk lamp, laptops) on mobile */
@@ -226,6 +229,7 @@
 
   /* Smooth vertical atmospheric gradient on mobile: balances ambient desk glow with crisp text contrast */
   section .pointer-events-none > div[class*="sm:hidden"] {
+    height: auto !important;
     background: linear-gradient(
       180deg,
       rgba(0, 0, 0, 0.8) 0%,
@@ -278,8 +282,7 @@
   }
 
   /* Hero Buttons side-by-side balanced sizing */
-  #top a[href="#projects"],
-  #top a[href="#contact"] {
+  #top .hero-actions > a {
     padding: 0.7rem 0.75rem !important;
     font-size: 0.8rem !important;
   }

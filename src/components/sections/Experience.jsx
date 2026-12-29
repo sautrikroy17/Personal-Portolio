@@ -108,7 +108,7 @@ export default function Experience() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle cyan ambient glow */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/10 blur-[160px] rounded-full" />
+        <div className="hidden md:block absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/10 blur-[160px] rounded-full" />
       </div>
 
       {/* =========================================================================

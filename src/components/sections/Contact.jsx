@@ -107,7 +107,7 @@ export default function Contact() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/90 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle ambient cyan glow */}
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 blur-[150px] rounded-full" />
+        <div className="hidden md:block absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 blur-[150px] rounded-full" />
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -164,7 +164,7 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-5">
             {/* PRIMARY EMAIL CARD */}
             <div className="group relative rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 p-6 transition-all duration-300 shadow-xl overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 blur-[70px] rounded-full pointer-events-none group-hover:bg-cyan-500/20 transition-colors" />
+              <div className="hidden md:block absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 blur-[70px] rounded-full pointer-events-none group-hover:bg-cyan-500/20 transition-colors" />
 
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -326,7 +326,7 @@ export default function Contact() {
               RIGHT COLUMN: INTERACTIVE COMMUNICATION FORM (7 COLS)
               ======================================================================= */}
           <div className="lg:col-span-7 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
+            <div className="hidden md:block absolute top-0 right-0 w-80 h-80 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
 
             <div>
               {/* Form Title */}

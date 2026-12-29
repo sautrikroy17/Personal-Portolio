@@ -110,7 +110,7 @@ export default function Hero() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 sm:space-y-6"
+          className="hero-intro max-w-xl lg:max-w-2xl flex flex-col items-start text-left space-y-4 sm:space-y-6"
         >
           {/* Open, Minimalist & Unboxed Status Line */}
           <motion.div variants={itemVariants} className="pt-1">
@@ -147,7 +147,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Call-to-Action Buttons */}
-          <motion.div variants={itemVariants} className="flex flex-row items-center gap-2.5 sm:gap-3.5 pt-1 w-full sm:w-auto">
+          <motion.div variants={itemVariants} className="hero-actions flex flex-row items-center gap-2.5 sm:gap-3.5 pt-1 w-full sm:w-auto">
             <motion.a
               href="#projects"
               whileHover={{ scale: 1.03 }}
