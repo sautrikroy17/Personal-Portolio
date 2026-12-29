@@ -88,7 +88,7 @@ export default function About() {
           {/* Bio Description */}
           <div>
             <p className="text-sm sm:text-base text-zinc-300/90 font-normal leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              I’m a computer science student at SRMIST in Chennai, graduating in May 2029. I’m interested in how software behaves under failure, from offline writes in Sentinel to recovering a background service in RayTrace.
+              I’m a computer science student at SRMIST in Chennai, graduating in May 2029. I’m interested in how software behaves under failure, from offline writes in Sentinel to how RayTrace detects a background service crash.
             </p>
           </div>
 
@@ -226,9 +226,9 @@ export default function About() {
         {/* Section Pagination & Slider Indicator (Right: 02 / 06) */}
         <div className="flex items-center gap-4 text-xs font-mono">
           <div className="flex items-center gap-1.5">
-            <span className="font-bold text-white">02</span>
+            <span className="font-bold text-white whitespace-nowrap">02</span>
             <span className="text-zinc-600">/</span>
-            <span className="text-zinc-500">06</span>
+            <span className="text-zinc-500 whitespace-nowrap">06</span>
           </div>
 
           {/* Progress Line */}

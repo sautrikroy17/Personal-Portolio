@@ -225,9 +225,9 @@ export default function Skills() {
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5 sm:gap-3 text-xs font-mono">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-white">04</span>
+                <span className="font-bold text-white whitespace-nowrap">04</span>
                 <span className="text-zinc-600">/</span>
-                <span className="text-zinc-500">06</span>
+                <span className="text-zinc-500 whitespace-nowrap">06</span>
               </div>
 
               {/* Progress Line */}

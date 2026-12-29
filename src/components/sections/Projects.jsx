@@ -377,9 +377,9 @@ export default function Projects() {
             {/* Section Pagination matching About */}
             <div className="flex items-center gap-2.5 sm:gap-3.5 text-xs font-mono">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-white">03</span>
+                <span className="font-bold text-white whitespace-nowrap">03</span>
                 <span className="text-zinc-600">/</span>
-                <span className="text-zinc-500">06</span>
+                <span className="text-zinc-500 whitespace-nowrap">06</span>
               </div>
 
               {/* Progress Line */}

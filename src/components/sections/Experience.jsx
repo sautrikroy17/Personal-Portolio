@@ -391,9 +391,9 @@ export default function Experience() {
           {/* Section Pagination (05 / 06) */}
           <div className="flex items-center gap-3 sm:gap-4 text-xs font-mono">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-white">05</span>
+              <span className="font-bold text-white whitespace-nowrap">05</span>
               <span className="text-zinc-600">/</span>
-              <span className="text-zinc-500">06</span>
+              <span className="text-zinc-500 whitespace-nowrap">06</span>
             </div>
 
             {/* Progress Line */}
