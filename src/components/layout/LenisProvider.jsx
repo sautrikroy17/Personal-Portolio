@@ -34,6 +34,8 @@ export default function LenisProvider({ children }) {
       if (!target) return;
       event.preventDefault();
       if (location.hash !== hash) history.pushState(null, "", hash);
+      // Browser history restoration and keyboard focus can scroll outside Lenis.
+      lenis.resize();
       lenis.scrollTo(hash === "#top" ? 0 : target);
     }
 
@@ -44,6 +46,7 @@ export default function LenisProvider({ children }) {
     const initialScroll = initialTarget && requestAnimationFrame(() => {
       if (window.location.hash !== initialHash) return;
       if (lenis) {
+        lenis.resize();
         lenis.scrollTo(initialHash === "#top" ? 0 : initialTarget, { immediate: true });
       } else {
         initialTarget.scrollIntoView({ behavior: "instant" });
