@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useMotionValueEvent, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { Menu, X, Search, Mail, ArrowRight } from "lucide-react";
 import SRLogo from "../ui/SRLogo";
@@ -14,27 +14,17 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("#top");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const reduced = useReducedMotion();
-  const accumulated = useRef(0);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const delta = latest - (scrollY.getPrevious() ?? latest);
-    if ((latest > 40) !== isScrolled) setIsScrolled(latest > 40);
-    if (reduced || mobileMenuOpen || latest < 160) {
-      accumulated.current = 0;
-      if (hidden) setHidden(false);
-      return;
-    }
-    if (Math.sign(delta) !== Math.sign(accumulated.current)) accumulated.current = 0;
-    accumulated.current += delta;
-    if (accumulated.current > 35 && !hidden) setHidden(true);
-    if (accumulated.current < -18 && hidden) setHidden(false);
-  });
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.find(entry => entry.isIntersecting);
+      if (visible) setActiveSection("#" + visible.target.id);
+    }, { rootMargin: "-18% 0px -64% 0px" });
+    document.querySelectorAll("main > section[id]").forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -56,13 +46,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
-        variants={{
-          visible: { y: 0, opacity: 1 },
-          hidden: { y: "-120%", opacity: 0 },
-        }}
-        animate={hidden ? "hidden" : "visible"}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      <nav
         className="fixed top-0 inset-x-0 z-[60] flex justify-center pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none"
       >
         {/* =========================================================================
@@ -75,8 +59,7 @@ export default function Navbar() {
         <div
           className={cn(
             "w-full max-w-6xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between pointer-events-auto transition-all duration-300",
-            "bg-zinc-950/80 backdrop-blur-2xl border border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.85)]",
-            isScrolled && "border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.95)] bg-zinc-950/90"
+            "bg-zinc-950/95  border border-white/10 shadow-lg",
           )}
         >
           {/* Left: SR. Brand Logo */}
@@ -95,7 +78,8 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="text-[13px] font-medium text-zinc-300 hover:text-white transition-colors duration-200 tracking-normal hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+                aria-current={activeSection === link.href ? "location" : undefined}
+                className="portfolio-nav-link text-[13px] font-medium text-zinc-300 hover:text-white transition-colors duration-200 tracking-normal"
               >
                 {link.name}
               </a>
@@ -172,7 +156,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all hover:scale-110 shadow-sm"
+                className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white  transition-all hover:scale-110 shadow-sm"
               >
                 <GithubIcon className="w-5 h-5" />
               </a>
@@ -181,14 +165,14 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all hover:scale-110 shadow-sm"
+                className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white  transition-all hover:scale-110 shadow-sm"
               >
                 <LinkedinIcon className="w-5 h-5" />
               </a>
               <a
                 href="mailto:sautrikroy2006@gmail.com"
                 aria-label="Email Sautrik Roy"
-                className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all hover:scale-110 shadow-sm"
+                className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white  transition-all hover:scale-110 shadow-sm"
               >
                 <Mail className="w-5 h-5" />
               </a>
@@ -217,7 +201,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* =========================================================================
           MOBILE MENU OVERLAY

@@ -1,31 +1,18 @@
-import { spotlightMove, clearSpotlight } from "../../lib/spotlight";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, Mail, Lightbulb, Code2, Box, BarChart3, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
 
-const bentoCards = [
+const contributionLinks = [
   {
-    title: "About",
-    description: "Education and interests",
-    icon: Lightbulb,
-    href: "#about",
-  },
-  {
-    title: "Skills",
-    description: "Languages and tools",
-    icon: Code2,
-    href: "#skills",
-  },
-  {
-    title: "Projects",
-    description: "Demos, code and tests",
-    icon: Box,
-    href: "#projects",
-  },
-  {
-    title: "Engineering Lab",
-    description: "Explore shipped changes",
-    icon: BarChart3,
+    title: "RayTrace",
+    role: "Software Engineering Intern",
+    evidence: "144 merged pull requests",
     href: "#engineering-lab",
+  },
+  {
+    title: "Grafana Scenes",
+    role: "Open-source contributor",
+    evidence: "Shipped in v9.5.0",
+    href: "https://github.com/grafana/scenes/releases/tag/v9.5.0",
   },
 ];
 
@@ -56,19 +43,17 @@ const itemVariants = {
 export default function Hero() {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, { stiffness: 145, damping: 25 });
-  const y = useSpring(pointerY, { stiffness: 145, damping: 25 });
+  const x = useSpring(pointerX, { stiffness: 245, damping: 33 });
+  const y = useSpring(pointerY, { stiffness: 245, damping: 33 });
   const { scrollY } = useScroll();
-  const depth = useTransform(scrollY, [0, 900], [0, 145]);
-  const artLightX = useTransform(x, (value) => value * 1.65);
-  const artLightY = useTransform(y, (value) => value * 1.65);
+  const depth = useTransform(scrollY, [0, 900], [0, 64]);
   const reduced = useReducedMotion();
 
   function move(event) {
     if (reduced || event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
-    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 76);
-    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 52);
+    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 30);
+    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 20);
   }
 
   return (
@@ -95,7 +80,7 @@ export default function Hero() {
         />
 
         </motion.div>
-        <motion.div className="workspace-light" aria-hidden="true" style={reduced ? undefined : { x: artLightX, y: artLightY }} />
+        <div className="workspace-light" aria-hidden="true" />
         {/* Mobile atmospheric contrast overlay: ensures crisp text readability while preserving the desk & monitor glow */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:hidden pointer-events-none z-[1]" />
 
@@ -118,11 +103,11 @@ export default function Hero() {
           <motion.div variants={itemVariants} className="pt-1">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className="text-xs sm:text-[13px] font-mono font-bold tracking-[0.16em] text-white uppercase">
-                SOFTWARE ENGINEERING STUDENT
+                SOFTWARE ENGINEER · B.TECH CSE
               </span>
               <div className="inline-flex items-center gap-1.5 ml-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.75)] shrink-0" />
-                <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-cyan-400 uppercase drop-shadow-[0_0_8px_rgba(34,211,238,0.25)]">
+                <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-cyan-400 uppercase ">
                   SUMMER 2027 INTERNSHIPS
                 </span>
               </div>
@@ -133,18 +118,17 @@ export default function Hero() {
           {/* Main Headline */}
           <motion.div variants={itemVariants}>
             <h1 className="text-3xl min-[400px]:text-4xl sm:text-6xl md:text-7xl lg:text-[78px] font-extrabold tracking-[-0.035em] text-white leading-[1.08]">
-              Hi, I’m<br />
               Sautrik{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400 drop-shadow-[0_0_30px_rgba(59,130,246,0.7)] font-display">
-                Roy.
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400  font-display">
+                Roy
               </span>
             </h1>
           </motion.div>
 
           {/* Sub-headline description */}
           <motion.div variants={itemVariants}>
-            <p className="text-sm sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-              I build web apps and contribute to open source. I’ve worked on agent tooling and data exports in RayTrace, and on dashboard panels in Grafana Scenes.
+            <p className="text-sm sm:text-base md:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl ">
+              I work on AI agent infrastructure, observability and web applications. Currently interning at RayTrace and contributing to open source.
             </p>
           </motion.div>
 
@@ -154,7 +138,7 @@ export default function Hero() {
               href="#projects"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 shadow-[0_0_25px_rgba(37,99,235,0.6)] hover:shadow-[0_0_35px_rgba(37,99,235,0.9)] transition-all text-xs sm:text-base text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 shadow-[0_0_25px_rgba(37,99,235,0.6)] hover:shadow-[0_0_35px_rgba(37,99,235,0.9)] transition-colors text-xs sm:text-base text-center"
             >
               <span>View My Work</span>
               <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -164,56 +148,30 @@ export default function Hero() {
               href="#contact"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-semibold text-zinc-200 bg-slate-950/70 hover:bg-slate-900/90 border border-white/10 hover:border-white/25 backdrop-blur-xl shadow-lg transition-all text-xs sm:text-base text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-semibold text-zinc-200 bg-slate-950/70 hover:bg-slate-900/90 border border-white/10 hover:border-white/25  shadow-lg transition-colors text-xs sm:text-base text-center"
             >
               <span>Get in Touch</span>
               <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 group-hover:text-white transition-colors" />
             </motion.a>
           </motion.div>
 
-          {/* =========================================================================
-              THE 4 BENTO GLASS TILES (Ideas, Code, Products, Impact)
-              ========================================================================= */}
-          <motion.div
-            variants={itemVariants}
-            className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-xl lg:max-w-2xl pt-2"
-          >
-            {bentoCards.map((card) => {
-              const Icon = card.icon;
-              return (
-                <motion.a
-                  key={card.href}
-                  href={card.href}
-                  onPointerMove={spotlightMove}
-                  onPointerLeave={clearSpotlight}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  data-pointer-tilt
-                  className="portfolio-spotlight pointer-surface group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md border bg-slate-950/70 border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.25)] transform-gpu"
-                >
-                  {/* Top Row: Icon + Number */}
-                  <div className="relative z-10 flex items-center justify-between mb-2 sm:mb-3">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-400/40 group-hover:shadow-[0_0_12px_rgba(59,130,246,0.4)] transition-all duration-200">
-                      <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    </div>
-                  </div>
-
-                  {/* Title & Description */}
-                  <div className="relative z-10 text-left">
-                    <h2 className="text-xs sm:text-base font-bold text-white mb-1 tracking-tight group-hover:text-blue-200 transition-colors">
-                      {card.title}
-                    </h2>
-                    <p className="text-[11px] sm:text-xs text-zinc-300/90 leading-snug">
-                      {card.description}
-                    </p>
-                  </div>
-
-                  {/* Bottom accent line - only glows on hover */}
-                  <div className="absolute bottom-0 inset-x-4 h-[2px] transition-all duration-300 rounded-full bg-transparent group-hover:bg-blue-400 group-hover:shadow-[0_0_10px_#60a5fa]" />
-                </motion.a>
-              );
-            })}
+          <motion.div variants={itemVariants} className="hero-contributions" aria-label="Selected engineering contributions">
+            {contributionLinks.map((item) => (
+              <a
+                key={item.title}
+                href={item.href}
+                className="hero-contribution"
+                target={item.href.startsWith("https:") ? "_blank" : undefined}
+                rel={item.href.startsWith("https:") ? "noreferrer" : undefined}
+              >
+                <div>
+                  <p className="hero-contribution-role">{item.role}</p>
+                  <strong>{item.title}</strong>
+                  <p className="hero-contribution-evidence">{item.evidence}</p>
+                </div>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+            ))}
           </motion.div>
         </motion.div>
       </div>
@@ -234,14 +192,13 @@ export default function Hero() {
         >
           {/* Animated Mouse Icon */}
           <div className="w-4 h-6 rounded-full border border-zinc-300/60 group-hover:border-blue-400 flex items-start justify-center p-1 transition-colors">
-            <motion.div
-              animate={reduced ? undefined : { y: [0, 6, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+
+              <div
               className="w-1 h-1.5 rounded-full bg-zinc-400 group-hover:bg-blue-400"
             />
           </div>
           <span>SCROLL TO EXPLORE</span>
-          <div className="w-8 h-[1px] bg-zinc-300/40 group-hover:w-12 group-hover:bg-blue-400 transition-all duration-300" />
+          <div className="w-8 h-[1px] bg-zinc-300/40 group-hover:bg-blue-400 transition-colors duration-200" />
         </a>
 
         {/* Location Indicator (Right) */}

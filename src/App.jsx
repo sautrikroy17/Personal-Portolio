@@ -10,7 +10,6 @@ import Experience from "./components/sections/Experience";
 import Contact from "./components/sections/Contact";
 import CommandPalette from "./components/ui/CommandPalette";
 import ScrollProgressRing from "./components/ui/ScrollProgressRing";
-import PointerLight from "./components/ui/PointerLight";
 import Footer from "./components/layout/Footer";
 
 function App() {
@@ -36,16 +35,6 @@ function App() {
       <div className="relative min-h-screen font-sans text-slate-100 selection:bg-cyan-500/30 bg-slate-950 flex flex-col overflow-x-clip">
         <CommandPalette />
         <ScrollProgressRing />
-
-        {/* Static premium gradient background — GPU composited, zero JS */}
-        <div className="fixed inset-0 z-0 pointer-events-none w-full h-full overflow-hidden">
-          <div className="absolute inset-0 bg-zinc-950" />
-          {/* CSS-only animated orbs — no JS, no Framer, GPU only */}
-          <div className="orb orb-blue" />
-          <div className="orb orb-cyan" />
-        </div>
-
-        <PointerLight />
 
         <div className="relative z-10 w-full flex-1">
           <Navbar />

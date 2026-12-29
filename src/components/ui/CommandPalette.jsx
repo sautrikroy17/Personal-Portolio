@@ -89,7 +89,7 @@ export default function CommandPalette() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-zinc-950/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-zinc-950/80 "
             onClick={closePalette}
           />
           <motion.div
@@ -100,7 +100,7 @@ export default function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full max-w-2xl bg-zinc-900/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-2xl bg-zinc-900/90  border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
           >
             <div className="flex items-center px-4 py-4 border-b border-white/10">
               <Search className="w-5 h-5 text-zinc-400 mr-3" />

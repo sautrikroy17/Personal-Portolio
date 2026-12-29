@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { spotlightMove, clearSpotlight } from "../../lib/spotlight";
 import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 function GithubIcon(props) {
@@ -113,7 +112,6 @@ export default function Projects() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/90 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle atmospheric ambient glow */}
-        <div className="hidden md:block absolute top-1/4 left-1/3 w-96 h-96 bg-blue-600/10 blur-[130px] rounded-full" />
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -125,13 +123,13 @@ export default function Projects() {
           <div className="lg:col-span-5 flex flex-col justify-start pt-2 md:pt-4">
             {/* Section Tag */}
             <div className="group inline-flex items-center gap-2.5 mb-5 cursor-default transition-all duration-300">
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400 drop-shadow-[0_0_6px_rgba(56,189,248,0.4)] group-hover:text-sky-300 group-hover:drop-shadow-[0_0_14px_rgba(56,189,248,0.9)] transition-all duration-300">
+              <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
                 02
               </span>
               <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
                 /
               </span>
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300">
+              <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                 WORK
               </span>
               <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
@@ -141,7 +139,7 @@ export default function Projects() {
             <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-5 leading-[1.05]">
               Selected
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 drop-shadow-[0_0_35px_rgba(56,189,248,0.4)]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 ">
                 Work.
               </span>
             </h2>
@@ -157,13 +155,12 @@ export default function Projects() {
           <div className="lg:col-span-7">
             <div
               data-reveal
-              onPointerMove={spotlightMove}
-              onPointerLeave={clearSpotlight}
-              data-pointer-tilt
-              className="portfolio-spotlight pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65 backdrop-blur-xl shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
+
+
+
+              className="pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65  shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
             >
               {/* Subtle card glow */}
-              <div className="hidden md:block absolute -top-24 -right-24 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
               {/* Tag / Header */}
               <div className="flex items-center gap-3 mb-4">
@@ -196,7 +193,7 @@ export default function Projects() {
                 {featuredProject.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 text-xs font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
+                    className="px-3 py-1 text-xs font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 "
                   >
                     {tag}
                   </span>
@@ -217,7 +214,7 @@ export default function Projects() {
                   loading="lazy"
                 />
                 <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
-                  <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 shadow-lg">
+                  <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
                     <ExternalLink className="w-3 h-3 text-sky-400" />
                     Preview
                   </span>
@@ -263,10 +260,10 @@ export default function Projects() {
               key={project.number}
               data-reveal
               style={{ "--reveal-delay": `${index * 65}ms` }}
-              onPointerMove={spotlightMove}
-              onPointerLeave={clearSpotlight}
-              data-pointer-tilt
-              className="portfolio-spotlight pointer-surface relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
+
+
+
+              className="pointer-surface relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75  p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
             >
               {/* Card top bar */}
               <div>
@@ -320,7 +317,7 @@ export default function Projects() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
+                      className="px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 "
                     >
                       {tag}
                     </span>
@@ -342,7 +339,7 @@ export default function Projects() {
                   loading="lazy"
                 />
                 <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3">
-                  <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 shadow-lg">
+                  <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
                     <ExternalLink className="w-3 h-3 text-sky-400" />
                     Preview
                   </span>
@@ -362,9 +359,8 @@ export default function Projects() {
             className="group flex items-center gap-2.5 sm:gap-3 text-[11px] font-semibold tracking-widest uppercase hover:text-white transition-colors cursor-pointer"
           >
             <div className="w-4 h-6 rounded-full border border-white/25 group-hover:border-sky-400 flex items-start justify-center p-1 transition-colors">
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+
+              <div
                 className="w-1 h-1.5 rounded-full bg-cyan-400 group-hover:bg-sky-400"
               />
             </div>

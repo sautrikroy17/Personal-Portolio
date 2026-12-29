@@ -1,4 +1,3 @@
-import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { motion } from "framer-motion";
 import EngineeringLab from "./EngineeringLab";
 import {
@@ -109,7 +108,6 @@ export default function Experience() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle cyan ambient glow */}
-        <div className="hidden md:block absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/10 blur-[160px] rounded-full" />
       </div>
 
       {/* =========================================================================
@@ -121,13 +119,13 @@ export default function Experience() {
             ========================================================================= */}
         <div className="mb-14 md:mb-16">
           <div className="group inline-flex items-center gap-2.5 mb-3 cursor-default transition-all duration-300">
-            <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400 drop-shadow-[0_0_6px_rgba(56,189,248,0.4)] group-hover:text-sky-300 group-hover:drop-shadow-[0_0_14px_rgba(56,189,248,0.9)] transition-all duration-300">
+            <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
               04
             </span>
             <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
               /
             </span>
-            <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300">
+            <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
               EXPERIENCE
             </span>
             <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
@@ -183,7 +181,7 @@ export default function Experience() {
                   <div className="relative shrink-0 flex items-center justify-center w-5 h-5 mt-1 -ml-2.5 sm:-ml-2.5 z-10">
                     {item.year === "NOW" ? (
                       <div className="relative flex items-center justify-center">
-                        <span className="absolute w-4 h-4 rounded-full bg-cyan-400/40 animate-ping" />
+                        <span className="absolute w-4 h-4 rounded-full bg-cyan-400/40" />
                         <span className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] border-2 border-black" />
                       </div>
                     ) : (
@@ -220,7 +218,7 @@ export default function Experience() {
                     {/* Right preview card (5 cols on md) */}
                     <div className="md:col-span-5">
                       {item.type === "website" && (
-                        <div className="group rounded-xl bg-zinc-950/80 border border-white/10 p-3 backdrop-blur-xl hover:border-cyan-500/40 transition-all duration-300 shadow-lg">
+                        <div className="group rounded-xl bg-zinc-950/80 border border-white/10 p-3  hover:border-cyan-500/40 transition-all duration-300 shadow-lg">
                           <div className="aspect-[16/10] rounded-lg bg-gradient-to-br from-zinc-900 via-black to-zinc-950 border border-white/5 p-3 flex flex-col justify-between relative overflow-hidden">
                             <div className="absolute inset-0 bg-gradient-to-t from-cyan-950/20 via-transparent to-transparent pointer-events-none" />
                             {/* Mockup UI header */}
@@ -248,7 +246,7 @@ export default function Experience() {
                       )}
 
                       {item.type === "code" && (
-                        <div className="group rounded-xl bg-zinc-950/80 border border-white/10 p-3 backdrop-blur-xl hover:border-blue-500/40 transition-all duration-300 shadow-lg">
+                        <div className="group rounded-xl bg-zinc-950/80 border border-white/10 p-3  hover:border-blue-500/40 transition-all duration-300 shadow-lg">
                           <div className="aspect-[16/10] rounded-lg bg-black/90 border border-white/5 p-3 font-mono text-[10px] text-zinc-300 flex flex-col justify-between relative overflow-hidden">
                             <div className="flex items-center justify-between opacity-60 pb-1 border-b border-white/5">
                               <span className="text-[9px] text-zinc-400">server.js</span>
@@ -275,7 +273,7 @@ export default function Experience() {
                       {item.type === "loop" && (
                         <a
                           href="#projects"
-                          className="group block rounded-xl bg-zinc-950/80 border border-white/10 p-3 backdrop-blur-xl hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
+                          className="group block rounded-xl bg-zinc-950/80 border border-white/10 p-3  hover:border-cyan-500/40 transition-all duration-300 shadow-lg"
                         >
                           <div className="aspect-[16/10] rounded-lg bg-gradient-to-br from-indigo-950/60 via-black to-zinc-950 border border-white/5 p-2.5 flex flex-col justify-between relative overflow-hidden">
                             <div className="flex items-center justify-between">
@@ -319,11 +317,11 @@ export default function Experience() {
           <div className="lg:col-span-5 space-y-6">
             {/* BENTO CARD 2: SELECTED WORK */}
             <div
-              data-pointer-tilt
+
               data-reveal
-              onPointerMove={spotlightMove}
-              onPointerLeave={clearSpotlight}
-              className="portfolio-spotlight pointer-surface rounded-2xl bg-zinc-950/75 backdrop-blur-xl border border-white/10 p-6 shadow-2xl relative overflow-hidden"
+
+
+              className="pointer-surface rounded-2xl bg-zinc-950/75  border border-white/10 p-6 shadow-2xl relative overflow-hidden"
             >
               <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
                 <div className="flex items-center gap-2">
@@ -381,9 +379,8 @@ export default function Experience() {
             className="group flex items-center gap-2.5 sm:gap-3 text-[11px] font-semibold tracking-widest uppercase hover:text-white transition-colors cursor-pointer"
           >
             <div className="w-4 h-6 rounded-full border border-white/25 group-hover:border-sky-400 flex items-start justify-center p-1 transition-colors">
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+
+              <div
                 className="w-1 h-1.5 rounded-full bg-cyan-400 group-hover:bg-sky-400"
               />
             </div>

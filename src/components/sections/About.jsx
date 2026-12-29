@@ -1,4 +1,3 @@
-import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { motion } from "framer-motion";
 import { Box, BookOpen, PenLine, ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 
@@ -63,13 +62,13 @@ export default function About() {
           {/* Section Tracker Label: 01 / ABOUT */}
           <div>
             <div className="group inline-flex items-center gap-2.5 cursor-default transition-all duration-300">
-              <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-sky-400 drop-shadow-[0_0_6px_rgba(56,189,248,0.4)] group-hover:text-sky-300 group-hover:drop-shadow-[0_0_14px_rgba(56,189,248,0.9)] transition-all duration-300">
+              <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
                 01
               </span>
               <span className="text-xs sm:text-sm font-mono font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
                 /
               </span>
-              <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-white uppercase group-hover:text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300">
+              <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                 ABOUT
               </span>
               <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
@@ -80,7 +79,7 @@ export default function About() {
           <div>
             <h2 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-[-0.035em] text-white leading-[1.04]">
               About{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 drop-shadow-[0_0_25px_rgba(59,130,246,0.65)] font-display">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400  font-display">
                 me
               </span>
             </h2>
@@ -88,7 +87,7 @@ export default function About() {
 
           {/* Bio Description */}
           <div>
-            <p className="text-sm sm:text-base text-zinc-300/90 font-normal leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            <p className="text-sm sm:text-base text-zinc-300/90 font-normal leading-relaxed max-w-xl ">
               I’m a computer science student at SRMIST in Chennai, graduating in May 2029. I’m interested in how software behaves under failure, from offline writes in Sentinel to how RayTrace detects a background service crash.
             </p>
           </div>
@@ -109,14 +108,14 @@ export default function About() {
                 <motion.a
                   key={feat.href}
                   href={feat.href}
-                  whileHover={{ y: -5, scale: 1.02 }}
+
                   whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  data-pointer-tilt
+
+
                   data-reveal
-                  onPointerMove={spotlightMove}
-                  onPointerLeave={clearSpotlight}
-                  className="portfolio-spotlight pointer-surface group relative flex flex-col justify-between p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/85 backdrop-blur-2xl border border-white/10 hover:border-blue-500/50 shadow-xl hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] transition-all duration-300 cursor-pointer overflow-hidden"
+
+
+                  className="pointer-surface group relative flex flex-col justify-between p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/85  border border-white/10 hover:border-blue-500/50 shadow-xl hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] transition-all duration-300 cursor-pointer overflow-hidden"
                 >
                   {/* Top Row: Number, Icon, Arrow */}
                   <div>
@@ -145,16 +144,16 @@ export default function About() {
 
           {/* The Large Bento Card: CURRENTLY (Col span 5) */}
           <div
-            data-pointer-tilt
+
             data-reveal
-            onPointerMove={spotlightMove}
-            onPointerLeave={clearSpotlight}
-            className="portfolio-spotlight pointer-surface lg:col-span-5 relative p-5 rounded-2xl bg-slate-950/75 backdrop-blur-2xl border border-white/10 shadow-xl overflow-hidden flex flex-col justify-between group hover:border-blue-500/40 transition-all duration-300"
+
+
+            className="pointer-surface lg:col-span-5 relative p-5 rounded-2xl bg-slate-950/75  border border-white/10 shadow-xl overflow-hidden flex flex-col justify-between group hover:border-blue-500/40 transition-all duration-300"
           >
             {/* Top Header: CURRENTLY + Location */}
             <div className="relative z-10 flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6]" />
                 <span className="text-[10px] font-mono font-bold tracking-widest text-zinc-300 uppercase">
                   CURRENTLY
                 </span>
@@ -200,7 +199,7 @@ export default function About() {
 
             {/* Decorative 3D Wireframe Digital Globe (Bottom Right Graphic) */}
             <div className="absolute -bottom-10 -right-10 w-44 h-44 pointer-events-none opacity-25 group-hover:opacity-45 transition-opacity duration-500">
-              <svg viewBox="0 0 200 200" className="w-full h-full text-blue-400 animate-[spin_40s_linear_infinite]">
+              <svg viewBox="0 0 200 200" className="w-full h-full text-blue-400">
                 <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
                 <ellipse cx="100" cy="100" rx="85" ry="35" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 <ellipse cx="100" cy="100" rx="35" ry="85" fill="none" stroke="currentColor" strokeWidth="1.2" />
@@ -222,9 +221,8 @@ export default function About() {
           className="group flex items-center gap-2.5 text-[11px] font-semibold tracking-widest uppercase hover:text-white transition-colors cursor-pointer"
         >
           <div className="w-4 h-6 rounded-full border border-zinc-400/60 group-hover:border-blue-400 flex items-start justify-center p-1 transition-colors">
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+
+              <div
               className="w-1 h-1.5 rounded-full bg-zinc-400 group-hover:bg-blue-400"
             />
           </div>

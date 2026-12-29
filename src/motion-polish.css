@@ -20,23 +20,6 @@ main section[id] {
   );
   pointer-events: none;
 }
-.portfolio-spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    165px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    #67a6ff37,
-    transparent
-  );
-  transition: opacity 280ms ease;
-}
-.portfolio-spotlight[data-spot-on]::after {
-  opacity: 1;
-}
 .motion-entered {
   animation: portfolio-reveal 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--reveal-delay, 0ms);
@@ -59,9 +42,7 @@ main section[id] {
   .workspace-image {
     transform: none !important;
   }
-  .portfolio-spotlight::after {
-    display: none;
-  }
+
   .motion-entered {
     animation-duration: 440ms;
   }
@@ -218,62 +199,89 @@ body:has(.project-preview-dialog[open]) {
   }
 }
 
-/* The light follows the viewport pointer, including between interactive cards. */
-.pointer-light {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 24;
-  pointer-events: none;
-  transition: opacity 180ms ease-out;
+/* Motion gives directional feedback without tracking the pointer across the text. */
+.hero-contributions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 570px;
 }
-.pointer-light > div {
-  position: absolute;
-  width: min(42vw, 590px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    circle,
-    rgb(var(--pointer-color, 88 150 255) / 0.2),
-    rgb(var(--pointer-color, 88 150 255) / 0.08) 36%,
-    transparent 68%
-  );
+.hero-contribution {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #ffffff26;
+  border-radius: 13px;
+  background: #10192be8;
+  color: #e9f0ff;
+  transition: translate 220ms cubic-bezier(.2,.8,.2,1), border-color 180ms;
+}
+.hero-contribution strong {
+  display: block;
+  font-size: 1rem;
+  margin: 4px 0;
+}
+.hero-contribution-role {
+  font-size: 0.73rem;
+  color: #a7b6cd;
+}
+.hero-contribution-evidence {
+  color: #9dc6ff;
+  font-size: 0.82rem;
+}
+.hero-contribution svg {
+  color: #8bbdff;
+  flex: none;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.hero-contribution:focus-visible {
+  outline: 2px solid #87c8ff;
+  outline-offset: 3px;
+}
+.pointer-surface {
+  transition-property: translate, border-color, background-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(.2,.8,.2,1);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .pointer-surface {
-    position: relative;
-    rotate: 0deg;
+  .hero-contribution:hover,
+  .pointer-surface:hover {
+    translate: 0 -3px;
+    border-color: #79b4fd88;
   }
-  .pointer-surface[data-spot-on]:not(:focus-within) {
-    rotate: var(--tilt-axis, 0 1 0) var(--tilt-depth, 0deg);
-  }
-  .pointer-surface[data-spot-on]::after {
-    opacity: 0.88;
+  .hero-contribution:hover svg {
+    transform: translate(3px, -3px);
   }
   #top .workspace-depth {
-    inset: -7% -7% -17%;
-  }
-  #top .workspace-image {
-    scale: 1.04;
-  }
-  #top .workspace-light {
-    inset: -13%;
-    background: radial-gradient(ellipse at 74% 42%, #559cff35, transparent 45%);
+    inset: -4% -4% -10%;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    main > section:not(#top) {
-      view-timeline-name: --workspace-scene;
-    }
-    .section-backdrop {
-      animation: scene-depth linear both;
-      animation-timeline: --workspace-scene;
-      animation-range: cover 0% cover 100%;
-    }
-    @keyframes scene-depth {
-      from { transform: translateY(-4%) scale(1.12); }
-      to { transform: translateY(4%) scale(1.12); }
-    }
-  }
+@media (max-width: 480px) {
+  .hero-contributions { gap: 8px; }
+  .hero-contribution { padding: 11px; gap: 6px; }
+  .hero-contribution strong { font-size: 0.94rem; }
+  #top .hero-contribution p { font-size: 0.72rem !important; line-height: 1.4 !important; margin: 0 !important; }
+  .hero-contribution svg { width: 14px; height: 14px; }
+}
+.portfolio-nav-link {
+  position: relative;
+}
+.portfolio-nav-link::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  inset: auto 0 -7px;
+  background: #83adf7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease-out;
+}
+.portfolio-nav-link:hover::after,
+.portfolio-nav-link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+.portfolio-nav-link[aria-current="location"] {
+  color: #fff;
 }

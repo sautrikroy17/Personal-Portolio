@@ -299,16 +299,6 @@
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lab-stage-top,
-  .lab-icon {
-    transition: transform 220ms ease-out;
-  }
-  .lab-stage[data-spot-on] .lab-stage-top,
-  .lab-preset[data-spot-on] .lab-icon {
-    transform: perspective(180px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
-      translateZ(8px);
-    transition-duration: 110ms;
-  }
   .lab-stage:hover,
   .lab-preset:hover {
     translate: 0 -3px;

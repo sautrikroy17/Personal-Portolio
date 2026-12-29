@@ -1,4 +1,3 @@
-import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -114,7 +113,6 @@ export default function Skills() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle atmospheric ambient glow */}
-        <div className="hidden md:block absolute top-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 blur-[140px] rounded-full" />
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -129,13 +127,13 @@ export default function Skills() {
             <div>
               {/* Section Tracker Label: 03 / STACK */}
               <div className="group inline-flex items-center gap-2.5 mb-5 cursor-default transition-all duration-300">
-                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400 drop-shadow-[0_0_6px_rgba(56,189,248,0.4)] group-hover:text-sky-300 group-hover:drop-shadow-[0_0_14px_rgba(56,189,248,0.9)] transition-all duration-300">
+                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
                   03
                 </span>
                 <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
                   /
                 </span>
-                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300">
+                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                   STACK
                 </span>
                 <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
@@ -144,7 +142,7 @@ export default function Skills() {
               {/* Main Headline */}
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5 leading-[1.08]">
                 Technical <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 drop-shadow-[0_0_35px_rgba(56,189,248,0.4)]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 ">
                   skills
                 </span>
               </h2>
@@ -163,11 +161,11 @@ export default function Skills() {
             {stackCategories.map((cat) => (
               <div
                 key={cat.name}
-                data-pointer-tilt
+
                 data-reveal
-                onPointerMove={spotlightMove}
-                onPointerLeave={clearSpotlight}
-                className="portfolio-spotlight pointer-surface relative rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5 hover:border-cyan-500/35 transition-all duration-300 group shadow-lg"
+
+
+                className="pointer-surface relative rounded-2xl border border-white/10 bg-zinc-950/75  p-4 sm:p-5 hover:border-cyan-500/35 transition-all duration-300 group shadow-lg"
               >
                 {/* Header row: Number + Name + Description */}
                 <div className="mb-3">
@@ -214,9 +212,8 @@ export default function Skills() {
             className="group flex items-center gap-3 text-[11px] font-semibold tracking-widest uppercase hover:text-white transition-colors cursor-pointer"
           >
             <div className="w-4 h-6 rounded-full border border-white/25 group-hover:border-sky-400 flex items-start justify-center p-1 transition-colors">
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+
+              <div
                 className="w-1 h-1.5 rounded-full bg-cyan-400 group-hover:bg-sky-400"
               />
             </div>
@@ -257,9 +254,9 @@ export default function Skills() {
               href="#experience"
               className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider group shrink-0 transition-all duration-300"
             >
-              <span className="text-sky-400 group-hover:text-sky-300 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all">04</span>
+              <span className="text-sky-400 group-hover:text-sky-300  transition-all">04</span>
               <span className="text-zinc-600">/</span>
-              <span className="text-white group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.7)] transition-all">EXPERIENCE</span>
+              <span className="text-white  transition-all">EXPERIENCE</span>
               <ArrowRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-1 group-hover:text-sky-300 transition-transform" />
             </a>
           </div>

@@ -1,4 +1,3 @@
-import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -108,7 +107,6 @@ export default function Contact() {
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/90 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle ambient cyan glow */}
-        <div className="hidden md:block absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-600/10 blur-[150px] rounded-full" />
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -117,8 +115,8 @@ export default function Contact() {
             ========================================================================= */}
         <div className="mb-12 md:mb-16">
           {/* Tag Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30  mb-4 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
             <span className="text-[11px] font-mono font-medium tracking-wider text-cyan-300 uppercase">
               SUMMER 2027 SOFTWARE ENGINEERING INTERNSHIPS
             </span>
@@ -128,13 +126,13 @@ export default function Contact() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <div className="group inline-flex items-center gap-2.5 mb-2 cursor-default transition-all duration-300">
-                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400 drop-shadow-[0_0_6px_rgba(56,189,248,0.4)] group-hover:text-sky-300 group-hover:drop-shadow-[0_0_14px_rgba(56,189,248,0.9)] transition-all duration-300">
+                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
                   05
                 </span>
                 <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
                   /
                 </span>
-                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] transition-all duration-300">
+                <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                   CONTACT
                 </span>
                 <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
@@ -164,8 +162,7 @@ export default function Contact() {
               ======================================================================= */}
           <div className="lg:col-span-5 space-y-5">
             {/* PRIMARY EMAIL CARD */}
-            <div data-reveal data-pointer-tilt onPointerMove={spotlightMove} onPointerLeave={clearSpotlight} className="portfolio-spotlight pointer-surface group relative rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 p-6 transition-all duration-300 shadow-xl overflow-hidden">
-              <div className="hidden md:block absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 blur-[70px] rounded-full pointer-events-none group-hover:bg-cyan-500/20 transition-colors" />
+            <div data-reveal className="pointer-surface group relative rounded-2xl bg-zinc-950/80  border border-white/10 hover:border-cyan-500/40 p-6 transition-all duration-300 shadow-xl overflow-hidden">
 
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -251,7 +248,7 @@ export default function Contact() {
             </div>
 
             {/* LOCATION & TIMEZONE BENTO */}
-            <div className="rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 p-5 shadow-xl space-y-4">
+            <div className="rounded-2xl bg-zinc-950/80  border border-white/10 p-5 shadow-xl space-y-4">
               {/* Location & Status */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
@@ -262,7 +259,7 @@ export default function Contact() {
                 </div>
                 {/* Availability Status */}
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   AVAILABLE
                 </div>
               </div>
@@ -288,7 +285,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/sautrik-roy-1779r"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-4 rounded-xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 hover:border-blue-500/40 hover:bg-blue-950/10 transition-all duration-300 flex flex-col justify-between shadow-lg"
+                className="group p-4 rounded-xl bg-zinc-950/80  border border-white/10 hover:border-blue-500/40 hover:bg-blue-950/10 transition-all duration-300 flex flex-col justify-between shadow-lg"
               >
                 <div className="flex items-center justify-between mb-3">
                   <LinkedinIcon className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
@@ -307,7 +304,7 @@ export default function Contact() {
                 href="https://github.com/sautrikroy17"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-4 rounded-xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-300 flex flex-col justify-between shadow-lg"
+                className="group p-4 rounded-xl bg-zinc-950/80  border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all duration-300 flex flex-col justify-between shadow-lg"
               >
                 <div className="flex items-center justify-between mb-3">
                   <GithubIcon className="w-5 h-5 text-zinc-300 group-hover:scale-110 transition-transform" />
@@ -326,8 +323,7 @@ export default function Contact() {
           {/* =======================================================================
               RIGHT COLUMN: INTERACTIVE COMMUNICATION FORM (7 COLS)
               ======================================================================= */}
-          <div data-reveal data-pointer-tilt onPointerMove={spotlightMove} onPointerLeave={clearSpotlight} className="portfolio-spotlight pointer-surface lg:col-span-7 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
-            <div className="hidden md:block absolute top-0 right-0 w-80 h-80 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
+          <div data-reveal className="pointer-surface lg:col-span-7 rounded-2xl bg-zinc-950/85  border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
 
             <div>
               {/* Form Title */}
@@ -483,9 +479,8 @@ export default function Contact() {
             className="group flex items-center gap-2.5 sm:gap-3 text-[11px] font-semibold tracking-widest uppercase hover:text-white transition-colors cursor-pointer"
           >
             <div className="w-4 h-6 rounded-full border border-white/25 group-hover:border-sky-400 flex items-start justify-center p-1 transition-colors">
-              <motion.div
-                animate={{ y: [6, 0, 6] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+
+              <div
                 className="w-1 h-1.5 rounded-full bg-cyan-400 group-hover:bg-sky-400"
               />
             </div>

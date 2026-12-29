@@ -14,7 +14,6 @@ import {
   Terminal,
   Workflow,
 } from "lucide-react";
-import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import "./engineering-lab.css";
 
 const traces = [
@@ -212,12 +211,12 @@ export default function EngineeringLab() {
             <button
               key={id}
               type="button"
-              className="lab-preset portfolio-spotlight"
-              data-pointer-tilt
+              className="lab-preset"
+
               style={{ "--preset-accent": accent }}
               aria-pressed={traceIndex === index}
-              onPointerMove={spotlightMove}
-              onPointerLeave={clearSpotlight}
+
+
               onClick={() => chooseTrace(index)}
             >
               <span className="lab-icon">
@@ -289,12 +288,12 @@ export default function EngineeringLab() {
               <button
                 key={name}
                 type="button"
-                className="lab-stage portfolio-spotlight"
-                data-pointer-tilt
+                className="lab-stage"
+
                 aria-pressed={stepIndex === index}
                 data-passed={index < stepIndex}
-                onPointerMove={spotlightMove}
-                onPointerLeave={clearSpotlight}
+
+
                 onClick={() => {
                   setPlaying(false);
                   setStepIndex(index);

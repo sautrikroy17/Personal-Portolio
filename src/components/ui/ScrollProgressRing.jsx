@@ -17,7 +17,7 @@ export default function ScrollProgressRing() {
   useEffect(() => {
     return scrollYProgress.on("change", (latest) => {
       // Show button after scrolling down a bit (e.g., 5% of page)
-      setIsVisible(latest > 0.05);
+      setIsVisible(previous => previous === (latest > 0.05) ? previous : latest > 0.05);
     });
   }, [scrollYProgress]);
 
@@ -36,7 +36,7 @@ export default function ScrollProgressRing() {
       }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-zinc-900/80 backdrop-blur-md border border-white/10 text-white shadow-xl hover:bg-zinc-800 transition-colors group focus:outline-none focus:ring-2 focus:ring-cyan-500"
+      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-zinc-900/80  border border-white/10 text-white shadow-xl hover:bg-zinc-800 transition-colors group focus:outline-none focus:ring-2 focus:ring-cyan-500"
       aria-label="Scroll to top"
     >
       {/* SVG Ring */}
@@ -58,7 +58,7 @@ export default function ScrollProgressRing() {
           fill="none"
           strokeLinecap="round"
           style={{ strokeDasharray: 150.7, strokeDashoffset: useTransform(smoothProgress, [0, 1], [150.7, 0]) }}
-          className="text-cyan-400 drop-shadow-[0_0_5px_rgba(34,211,238,0.5)]"
+          className="text-cyan-400 "
         />
       </svg>
       
