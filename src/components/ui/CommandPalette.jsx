@@ -117,6 +117,9 @@ export default function CommandPalette() {
             <div className="flex items-center px-4 py-4 border-b border-white/10">
               <Search className="w-5 h-5 text-zinc-400 mr-3" />
               <input
+                id="portfolio-command-search"
+                name="portfolio-command-search"
+                autoComplete="off"
                 aria-label="Search portfolio"
                 autoFocus
                 type="text"

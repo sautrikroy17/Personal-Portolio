@@ -380,6 +380,8 @@ export default function Contact() {
                       </label>
                       <input
                         id="name"
+                        name="name"
+                        autoComplete="name"
                         required
                         type="text"
                         placeholder="e.g. Alex Morgan"
@@ -401,6 +403,8 @@ export default function Contact() {
                       </label>
                       <input
                         id="email"
+                        name="email"
+                        autoComplete="email"
                         required
                         type="email"
                         placeholder="alex@company.com"
@@ -423,6 +427,8 @@ export default function Contact() {
                     </label>
                     <input
                       id="subject"
+                      name="subject"
+                      autoComplete="off"
                       type="text"
                       placeholder="Summer 2027 internship"
                       value={formData.subject}
@@ -448,6 +454,8 @@ export default function Contact() {
                     </div>
                     <textarea
                       id="message"
+                      name="message"
+                      autoComplete="off"
                       required
                       rows={4}
                       placeholder="Tell me about the role or project."

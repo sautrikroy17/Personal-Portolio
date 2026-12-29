@@ -176,15 +176,17 @@
   width: 44px;
 }
 .lab-controls .lab-play {
-  background: rgb(var(--lab-rgb) / 0.15);
-  color: var(--lab-accent);
+  background: #21344a;
+  border-color: #6486ac;
+  color: #e1f1ff;
 }
 .lab-controls button:active,
 .lab-stage:active,
 .lab-preset:active {
   scale: 0.97;
 }
-.lab-controls button:hover {
+.lab-controls button:hover,
+.lab-controls .lab-play:hover {
   background: #29476b;
 }
 .lab-stages {

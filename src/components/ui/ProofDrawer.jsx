@@ -29,7 +29,7 @@ export default function ProofDrawer() {
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    function selectFromHash() {
+    function selectFromHash(scrollToExperience = false) {
       const tab = tabFromHash(location.hash);
       if (!tab) {
         if (dialog.open) dialog.close();
@@ -37,7 +37,12 @@ export default function ProofDrawer() {
       }
       setActive(tab);
       setCopyStatus("");
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        if (scrollToExperience && location.hash.startsWith("#cncf")) {
+          document.getElementById("experience")?.scrollIntoView({ behavior: "instant" });
+        }
+        dialog.showModal();
+      }
     }
     function show(event) {
       const hash = tabHashes[event.detail] ?? tabHashes.overview;
@@ -51,12 +56,13 @@ export default function ProofDrawer() {
       }
       selectFromHash();
     }
+    const onNavigate = () => selectFromHash(true);
     window.addEventListener("open-proof-work", show);
-    window.addEventListener("hashchange", selectFromHash);
-    selectFromHash();
+    window.addEventListener("hashchange", onNavigate);
+    onNavigate();
     return () => {
       window.removeEventListener("open-proof-work", show);
-      window.removeEventListener("hashchange", selectFromHash);
+      window.removeEventListener("hashchange", onNavigate);
     };
   }, []);
 

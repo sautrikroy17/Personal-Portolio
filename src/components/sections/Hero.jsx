@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="workspace-depth">
         <img
-          src="/hero-workspace.webp"
+          src="/hero-workspace.webp?v=2"
           alt=""
           fetchPriority="high"
           decoding="async"

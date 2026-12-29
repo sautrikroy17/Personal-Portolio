@@ -60,7 +60,7 @@ export default function Navbar() {
         <div
           className={cn(
             "w-full max-w-6xl rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between pointer-events-auto transition-all duration-300",
-            "bg-zinc-950/95  border border-white/10 shadow-lg",
+            "bg-[#090b10] md:bg-zinc-950/95 border border-white/10 shadow-lg",
           )}
         >
           {/* Left: SR. Brand Logo */}
