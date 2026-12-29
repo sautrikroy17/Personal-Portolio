@@ -155,6 +155,9 @@ export default function Contact() {
           <p className="mt-3 text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
             Email me about internships, open-source work, or a project you’d like to discuss.
           </p>
+          <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Open for Summer 2027 SWE, Backend, Observability &amp; AI Agent internships (Remote · Chennai · Bengaluru).
+          </p>
         </div>
 
         {/* =========================================================================

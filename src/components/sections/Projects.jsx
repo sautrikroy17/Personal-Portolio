@@ -25,6 +25,7 @@ const featuredProject = {
   imageWidth: 1120,
   imageHeight: 700,
   evidence: "https://github.com/sautrikroy17/Loop-Beyond-Limits/blob/8b15be4452dfe2127d21967e128e37fc974fae3f/docs/verification.md",
+  outcome: "90.43% smaller PWA icon assets",
   note: "Playback tests reproduce stale events after account switches and verify local queue edits still broadcast after simulated remote updates.",
 };
 
@@ -39,6 +40,8 @@ const secondaryProjects = [
     imageHeight: 700,
     liveUrl: "https://quizzify-ai.vercel.app",
     githubUrl: "https://github.com/sautrikroy17/Quizzify",
+    outcome: "PDF text extracted in the browser",
+    outcomeEvidence: "https://github.com/sautrikroy17/Quizzify/blob/3aedc8a85484a304ae5e8bb8c30f4830d4afc6d1/src/app/forge/page.tsx#L56-L88",
     glowColor: "rgba(56, 189, 248, 0.2)",
     accentColor: "from-cyan-500 to-blue-600",
   },
@@ -51,6 +54,7 @@ const secondaryProjects = [
     imageWidth: 1120,
     imageHeight: 623,
     evidence: "https://github.com/sautrikroy17/Sentinel_SIH/blob/894ad5b53466288c3b791e297c436ec86f998553/client/tests/offline.integration.test.js#L32-L54",
+    outcome: "Offline writes stay queued for the right account",
     note: "IndexedDB integration tests show that failed writes stay queued and cannot replay under another account.",
     liveUrl: "https://sentinelsfrontend.onrender.com/",
     githubUrl: "https://github.com/sautrikroy17/Sentinel_SIH",
@@ -66,6 +70,7 @@ const secondaryProjects = [
     imageWidth: 1120,
     imageHeight: 700,
     evidence: "https://github.com/sautrikroy17/LegacyLens-2.O/blob/391dadc67484407d7127e1b81d8fb75e0e4f93de/tests/routes.test.ts#L14-L54",
+    outcome: "Write requests blocked across 3 databases",
     note: "Integration tests verify that reads succeed and writes are rejected across MySQL, MongoDB, and SQLite.",
     liveUrl: "https://legacy-lens-beta.vercel.app/",
     githubUrl: "https://github.com/sautrikroy17/LegacyLens-2.O",
@@ -75,6 +80,22 @@ const secondaryProjects = [
 ];
 
 const previewProjects = [featuredProject, ...secondaryProjects];
+
+function ProjectOutcome({ project }) {
+  return (
+    <p className="project-outcome mb-4 text-xs leading-relaxed">
+      <a
+        className="inline-flex items-baseline gap-1.5 font-medium text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+        href={project.outcomeEvidence ?? project.evidence}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {project.outcome}
+        <ExternalLink size={12} className="shrink-0 self-center" aria-hidden="true" />
+      </a>
+    </p>
+  );
+}
 
 export default function Projects() {
   const [previewIndex, setPreviewIndex] = useState(0);
@@ -198,6 +219,8 @@ export default function Projects() {
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5 max-w-xl">
                 {featuredProject.description}
               </p>
+
+              <ProjectOutcome project={featuredProject} />
 
               {/* Tech Stack Pills */}
               <div className="flex flex-wrap gap-2 mb-6">
@@ -325,6 +348,8 @@ export default function Projects() {
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-3.5 font-normal">
                   {project.subtitle}
                 </p>
+
+                <ProjectOutcome project={project} />
 
                 {/* Tech Stack Pills (Matching Loop) */}
                 <div className="flex flex-wrap gap-1.5 mb-4">
