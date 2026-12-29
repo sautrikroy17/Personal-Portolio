@@ -222,6 +222,7 @@ export default function Experience() {
               {timelineItems.map((item) => (
                 <div
                   key={item.year}
+                  data-reveal
                   className="relative flex items-start gap-3 sm:gap-6"
                 >
                   {/* Year Label */}

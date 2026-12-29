@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { spotlightMove, clearSpotlight } from "../../lib/spotlight";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Mail, Lightbulb, Code2, Box, BarChart3, MapPin } from "lucide-react";
 
 // The 4 interactive bento tiles from the reference mockup
@@ -58,9 +59,26 @@ const itemVariants = {
 };
 
 export default function Hero() {
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const x = useSpring(pointerX, { stiffness: 145, damping: 25 });
+  const y = useSpring(pointerY, { stiffness: 145, damping: 25 });
+  const { scrollY } = useScroll();
+  const depth = useTransform(scrollY, [0, 800], [0, 64]);
+  const reduced = useReducedMotion();
+
+  function move(event) {
+    if (reduced || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 23);
+    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 16);
+  }
+
   return (
     <section
       id="top"
+      onPointerMove={move}
+      onPointerLeave={() => { pointerX.set(0); pointerY.set(0); }}
       className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden pt-20 sm:pt-28 pb-6 sm:pb-8 select-none bg-black text-white"
     >
       {/* =========================================================================
@@ -69,14 +87,18 @@ export default function Hero() {
           100% luminous, crystal-clear workspace scene on the right
           ========================================================================= */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <img
+        <motion.div className="workspace-depth" style={reduced ? undefined : { y: depth }}>
+        <motion.img
           src="/hero-workspace.webp"
-          alt="Atmospheric Developer Workspace"
+          alt=""
+          style={reduced ? undefined : { x, y }}
           fetchPriority="high"
           decoding="async"
-          className="w-full h-full object-cover object-center opacity-100"
+          className="workspace-image w-full h-full object-cover object-center opacity-100"
         />
 
+        </motion.div>
+        <div className="workspace-light" aria-hidden="true" />
         {/* Mobile atmospheric contrast overlay: ensures crisp text readability while preserving the desk & monitor glow */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:hidden pointer-events-none z-[1]" />
 
@@ -170,10 +192,12 @@ export default function Hero() {
                 <motion.a
                   key={card.number}
                   href={card.href}
+                  onPointerMove={spotlightMove}
+                  onPointerLeave={clearSpotlight}
                   whileHover={{ y: -4, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md border bg-slate-950/70 border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.25)] transform-gpu"
+                  className="portfolio-spotlight group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md border bg-slate-950/70 border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.25)] transform-gpu"
                 >
                   {/* Top Row: Icon + Number */}
                   <div className="relative z-10 flex items-center justify-between mb-2 sm:mb-3">
@@ -221,7 +245,7 @@ export default function Hero() {
           {/* Animated Mouse Icon */}
           <div className="w-4 h-6 rounded-full border border-zinc-300/60 group-hover:border-blue-400 flex items-start justify-center p-1 transition-colors">
             <motion.div
-              animate={{ y: [0, 6, 0] }}
+              animate={reduced ? undefined : { y: [0, 6, 0] }}
               transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
               className="w-1 h-1.5 rounded-full bg-zinc-400 group-hover:bg-blue-400"
             />

@@ -1,5 +1,7 @@
-import { motion } from "framer-motion";
-import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { spotlightMove, clearSpotlight } from "../../lib/spotlight";
+import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 function GithubIcon(props) {
   return (
@@ -19,16 +21,18 @@ const featuredProject = {
   tags: ["React", "TypeScript", "Supabase", "PWA", "Framer Motion"],
   liveUrl: "https://loop-feel.vercel.app",
   githubUrl: "https://github.com/sautrikroy17/Loop-Beyond-Limits",
-  image: "/loop.png",
+  image: "/loop-preview.webp",
+  evidence: "https://github.com/sautrikroy17/Loop-Beyond-Limits/blob/8b15be4452dfe2127d21967e128e37fc974fae3f/docs/verification.md",
+  note: "Playback tests reproduce stale events after account switches and verify local queue edits still broadcast after simulated remote updates.",
 };
 
 const secondaryProjects = [
   {
     number: "02",
-    title: "Quizify",
+    title: "Quizzify",
     subtitle: "AI-powered quiz generation from your documents.",
     tags: ["Next.js", "C++", "Tailwind CSS", "Gemini AI"],
-    image: "/quizzify.png",
+    image: "/quizzify-preview.webp",
     liveUrl: "https://quizzify-ai.vercel.app",
     githubUrl: "https://github.com/sautrikroy17/Quizzify",
     glowColor: "rgba(56, 189, 248, 0.2)",
@@ -39,7 +43,9 @@ const secondaryProjects = [
     title: "Sentinel",
     subtitle: "Mental wellness platform for uniformed forces.",
     tags: ["React 18", "Node.js", "Supabase", "WebRTC", "Capacitor", "PWA"],
-    image: "/sentinel.png",
+    image: "/sentinel-preview.webp",
+    evidence: "https://github.com/sautrikroy17/Sentinel_SIH/blob/894ad5b53466288c3b791e297c436ec86f998553/client/tests/offline.integration.test.js#L32-L54",
+    note: "IndexedDB integration tests show that failed writes stay queued and cannot replay under another account.",
     liveUrl: "https://sentinelsfrontend.onrender.com/",
     githubUrl: "https://github.com/sautrikroy17/Sentinel_SIH",
     glowColor: "rgba(16, 185, 129, 0.2)",
@@ -48,9 +54,11 @@ const secondaryProjects = [
   {
     number: "04",
     title: "Legacy Lens 2.0",
-    subtitle: "A lightweight, high-performance database system.",
-    tags: ["React", "Node.js", "Gemini AI", "PostgreSQL", "MongoDB"],
-    image: "/legacy-lens.png",
+    subtitle: "A natural-language interface for exploring databases and running read-only queries.",
+    tags: ["Next.js", "TypeScript", "MySQL", "MongoDB", "SQLite"],
+    image: "/legacy-lens-preview.webp",
+    evidence: "https://github.com/sautrikroy17/LegacyLens-2.O/blob/391dadc67484407d7127e1b81d8fb75e0e4f93de/tests/routes.test.ts#L14-L54",
+    note: "Integration tests verify that reads succeed and writes are rejected across MySQL, MongoDB, and SQLite.",
     liveUrl: "https://legacy-lens-beta.vercel.app/",
     githubUrl: "https://github.com/sautrikroy17/LegacyLens-2.O",
     glowColor: "rgba(99, 102, 241, 0.2)",
@@ -58,7 +66,23 @@ const secondaryProjects = [
   },
 ];
 
+const previewProjects = [featuredProject, ...secondaryProjects];
+
 export default function Projects() {
+  const [previewIndex, setPreviewIndex] = useState(0);
+  const previewRef = useRef(null);
+  const reduced = useReducedMotion();
+  const preview = previewProjects[previewIndex];
+
+  function openPreview(index) {
+    setPreviewIndex(index);
+    previewRef.current.showModal();
+  }
+
+  function stepPreview(delta) {
+    setPreviewIndex(index => (index + delta + previewProjects.length) % previewProjects.length);
+  }
+
   return (
     <section id="projects" className="relative min-h-screen pt-8 md:pt-12 pb-16 md:pb-24 overflow-hidden bg-black text-white">
       {/* =========================================================================
@@ -141,7 +165,10 @@ export default function Projects() {
           {/* Right Column: Featured Project Glass Card */}
           <div className="lg:col-span-7">
             <div
-              className="relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65 backdrop-blur-xl shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
+              data-reveal
+              onPointerMove={spotlightMove}
+              onPointerLeave={clearSpotlight}
+              className="portfolio-spotlight relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65 backdrop-blur-xl shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
             >
               {/* Subtle card glow */}
               <div className="absolute -top-24 -right-24 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -185,11 +212,11 @@ export default function Projects() {
               </div>
 
               {/* Loop Project Image Preview (Mobile & Tablet - Desktop is preserved as requested) */}
-              <a
-                href={featuredProject.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block lg:hidden relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mb-6"
+              <button
+                type="button"
+                onClick={() => openPreview(0)}
+                aria-label={"Preview " + featuredProject.title}
+                className="project-preview-trigger w-full block lg:hidden relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mb-6"
               >
                 <img
                   src={featuredProject.image}
@@ -197,13 +224,13 @@ export default function Projects() {
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
+                <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
                   <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 shadow-lg">
                     <ExternalLink className="w-3 h-3 text-sky-400" />
-                    Open Live
+                    Preview
                   </span>
                 </div>
-              </a>
+              </button>
 
               {/* Actions */}
               <div className="flex flex-wrap items-center gap-3.5">
@@ -227,6 +254,9 @@ export default function Projects() {
                   <GithubIcon className="w-4 h-4" />
                   <span className="text-xs">GitHub</span>
                 </a>
+                <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={() => openPreview(0)} aria-label={"Preview " + featuredProject.title}>
+                  Preview <ArrowRight size={15} />
+                </button>
               </div>
             </div>
           </div>
@@ -236,10 +266,14 @@ export default function Projects() {
             BOTTOM ROW: 3 Secondary Project Cards (With Tech Stacks & Working Links)
             ========================================================================= */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 md:mt-14">
-          {secondaryProjects.map((project) => (
+          {secondaryProjects.map((project, index) => (
             <div
               key={project.number}
-              className="relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
+              data-reveal
+              style={{ "--reveal-delay": `${index * 65}ms` }}
+              onPointerMove={spotlightMove}
+              onPointerLeave={clearSpotlight}
+              className="portfolio-spotlight relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
             >
               {/* Card top bar */}
               <div>
@@ -302,11 +336,11 @@ export default function Projects() {
               </div>
 
               {/* Real Project Image Preview Container */}
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block relative rounded-xl md:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mt-auto"
+              <button
+                type="button"
+                onClick={() => openPreview(index + 1)}
+                aria-label={"Preview " + project.title}
+                className="project-preview-trigger w-full block relative rounded-xl md:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mt-auto"
               >
                 <img
                   src={project.image}
@@ -314,13 +348,13 @@ export default function Projects() {
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3">
                   <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 shadow-lg">
                     <ExternalLink className="w-3 h-3 text-sky-400" />
-                    Open Live
+                    Preview
                   </span>
                 </div>
-              </a>
+              </button>
             </div>
           ))}
         </div>
@@ -394,6 +428,48 @@ export default function Projects() {
           </div>
         </div>
       </div>
+      <dialog
+        ref={previewRef}
+        className="project-preview-dialog"
+        aria-labelledby="preview-title"
+        data-lenis-prevent
+        onClick={event => { if (event.currentTarget === event.target) previewRef.current.close(); }}
+        onKeyDown={event => {
+          if (event.key === "ArrowLeft") stepPreview(-1);
+          if (event.key === "ArrowRight") stepPreview(1);
+        }}
+      >
+        <div className="project-preview-panel">
+          <div className="project-preview-top">
+            <div className="project-preview-nav" aria-label="Browse project previews">
+              <button type="button" onClick={() => stepPreview(-1)} aria-label="Previous project"><ChevronLeft size={18} /></button>
+              <span aria-live="polite">{previewIndex + 1} / {previewProjects.length}</span>
+              <button type="button" onClick={() => stepPreview(1)} aria-label="Next project"><ChevronRight size={18} /></button>
+            </div>
+            <button type="button" onClick={() => previewRef.current.close()} aria-label="Close project preview" autoFocus><X size={20} /></button>
+          </div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={preview.title}
+              initial={reduced ? false : { opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: reduced ? 0 : 0.19 }}
+            >
+              <img className="project-preview-image" src={preview.image} alt={preview.title + " interface"} loading="lazy" />
+              <div className="project-preview-copy">
+                <h3 id="preview-title">{preview.title}</h3>
+                <p>{preview.note || preview.subtitle}</p>
+                <div className="project-preview-actions">
+                  <a href={preview.liveUrl} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15} /></a>
+                  <a href={preview.githubUrl} target="_blank" rel="noreferrer">Source <GithubIcon width="15" height="15" /></a>
+                  {preview.evidence && <a href={preview.evidence} target="_blank" rel="noreferrer">Test evidence <ArrowRight size={15} /></a>}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </dialog>
     </section>
   );
 }

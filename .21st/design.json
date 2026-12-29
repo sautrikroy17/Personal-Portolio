@@ -6,7 +6,7 @@
     "stack": ["react", "tailwind-v4", "vite"]
   },
   "sources": {
-    "tokens": ["src/portfolio.css"],
+    "tokens": ["src/index.css", "src/app.css"],
     "components": ["src/components/ui"],
     "assets": ["src/assets"],
     "instructions": []
@@ -14,35 +14,23 @@
   "design": {
     "colorMode": "dark",
     "colors": {
-      "--bg": {
-        "value": "#080d10",
-        "source": "src/portfolio.css"
+      "--color-zinc-900": {
+        "value": "#121212",
+        "source": "src/index.css"
       },
-      "--panel": {
-        "value": "#10191d",
-        "source": "src/portfolio.css"
-      },
-      "--line": {
-        "value": "#253336",
-        "source": "src/portfolio.css"
-      },
-      "--muted": {
-        "value": "#98aaa9",
-        "source": "src/portfolio.css"
-      },
-      "--accent": {
-        "value": "#a6ffe1",
-        "source": "src/portfolio.css"
+      "--color-zinc-950": {
+        "value": "#0a0a0a",
+        "source": "src/index.css"
       }
     },
     "typography": {
-      "body": {
-        "value": "DM Sans",
-        "source": "src/portfolio.css"
+      "--font-sans": {
+        "value": "\"Plus Jakarta Sans\", \"Outfit\", \"Inter\", system-ui, sans-serif",
+        "source": "src/index.css"
       },
-      "display": {
-        "value": "Space Grotesk",
-        "source": "src/portfolio.css"
+      "--font-handwriting": {
+        "value": "\"Caveat\", cursive",
+        "source": "src/index.css"
       }
     },
     "spacing": {},
@@ -78,12 +66,8 @@
   },
   "decisions": [
     {
-      "name": "Cinematic engineering lab",
-      "description": "Dark portfolio with orbital canvas, interactive Hermes workflow, evidence cards, and shared-layout project case studies. Keep native touch scrolling and respect reduced motion.",
-      "references": [
-        "https://21st.dev/@abushaidislam7/components/animated-beam-integration",
-        "https://21st.dev/@jahed/components/shared-element-gallery"
-      ]
+      "name": "Preserve the colorful workspace portfolio",
+      "description": "Keep the original studio images, blue-violet and cyan accents, floating capsule, bento and all sections. Layer native scroll and Motion parallax over the hero, reveal sections in place, and open project previews from their original cards. Preserve touch and reduced-motion navigation."
     }
   ],
   "evidence": [
@@ -116,5 +100,5 @@
       "source": "package.json"
     }
   ],
-  "generatedAt": "2026-12-29T13:06:27.008Z"
+  "generatedAt": "2026-12-29T13:29:48.559Z"
 }

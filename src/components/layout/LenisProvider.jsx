@@ -4,28 +4,50 @@ import "lenis/dist/lenis.css";
 
 export default function LenisProvider({ children }) {
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine) and (min-width: 769px)");
+    const desktop = window.matchMedia("(pointer: fine) and (min-width: 769px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis;
+
     function configure() {
       lenis?.destroy();
-      lenis = undefined;
-      if (fine.matches && !reduced.matches)
-        lenis = new Lenis({
-          autoRaf: true,
-          anchors: { offset: -88 },
-          lerp: 0.105,
-          syncTouch: false,
-        });
+      lenis =
+        desktop.matches && !reduced.matches
+          ? new Lenis({ autoRaf: true, lerp: 0.13, syncTouch: false })
+          : undefined;
     }
+
+    function followAnchor(event) {
+      if (
+        !lenis ||
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey
+      )
+        return;
+      const anchor = event.target.closest?.('a[href^="#"]');
+      if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
+      const hash = anchor.getAttribute("href");
+      const target = hash && document.getElementById(hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      if (location.hash !== hash) history.pushState(null, "", hash);
+      lenis.scrollTo(hash === "#top" ? 0 : target);
+    }
+
     configure();
-    fine.addEventListener("change", configure);
+    desktop.addEventListener("change", configure);
     reduced.addEventListener("change", configure);
+    document.addEventListener("click", followAnchor);
     return () => {
       lenis?.destroy();
-      fine.removeEventListener("change", configure);
+      desktop.removeEventListener("change", configure);
       reduced.removeEventListener("change", configure);
+      document.removeEventListener("click", followAnchor);
     };
   }, []);
+
   return children;
 }

@@ -1,0 +1,219 @@
+/* Motion stays on top of the original workspace imagery and glass cards. */
+main section[id] {
+  scroll-margin-top: 76px;
+}
+.workspace-depth {
+  position: absolute;
+  inset: -2% -2% -8%;
+}
+.workspace-image {
+  transform-origin: center;
+}
+.workspace-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 74% 50%,
+    transparent 6%,
+    #07112b40 52%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+.portfolio-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    165px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    #67a6ff37,
+    transparent
+  );
+  transition: opacity 280ms ease;
+}
+.portfolio-spotlight[data-spot-on]::after {
+  opacity: 1;
+}
+.motion-entered {
+  animation: portfolio-reveal 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes portfolio-reveal {
+  from {
+    translate: 0 20px;
+    opacity: 0.32;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .workspace-depth {
+    inset: 0;
+    transform: none !important;
+  }
+  .workspace-image {
+    transform: none !important;
+  }
+  .portfolio-spotlight::after {
+    display: none;
+  }
+  .motion-entered {
+    animation-duration: 440ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.lenis {
+    scroll-behavior: auto !important;
+  }
+  .workspace-depth,
+  .workspace-image {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.project-preview-link,
+.project-preview-actions a {
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #38bdf868;
+  border-radius: 999px;
+  background: #0b2a45;
+  color: #e3f5ff;
+  padding: 8px 13px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms,
+    color 180ms,
+    scale 180ms;
+}
+.project-preview-link:hover,
+.project-preview-actions a:hover {
+  background: #164e70;
+}
+.project-preview-link:active,
+.project-preview-actions a:active {
+  scale: 0.97;
+}
+.project-preview-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(740px, calc(100% - 24px));
+  max-height: calc(100svh - 24px);
+  padding: 0;
+  border: 1px solid #5caefd74;
+  border-radius: 22px;
+  color: #f1f5f9;
+  background: #0b1222;
+  box-shadow:
+    0 24px 80px #020617dd,
+    0 0 32px #3b82f633;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.project-preview-dialog[open] {
+  animation: preview-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.project-preview-dialog::backdrop {
+  background: #050716c9;
+  animation: backdrop-in 260ms both;
+}
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+body:has(.project-preview-dialog[open]) {
+  overflow: hidden;
+}
+.project-preview-panel {
+  padding: 16px;
+}
+.project-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.project-preview-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c7d9f0;
+  font-size: 0.8rem;
+}
+.project-preview-top button {
+  display: grid;
+  place-items: center;
+  background: #142241;
+  border: 1px solid #5679ae70;
+  border-radius: 11px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.project-preview-top button:hover {
+  background: #213d73;
+}
+.project-preview-top button:focus-visible,
+.project-preview-dialog a:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+.project-preview-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 13px;
+  background: #142241;
+}
+.project-preview-copy {
+  padding: 14px 4px 5px;
+}
+.project-preview-copy h3 {
+  font-size: clamp(1.25rem, 4vw, 1.85rem);
+  font-weight: 800;
+}
+.project-preview-copy p {
+  color: #c5d0e5;
+  margin-top: 5px;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+.project-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.project-preview-actions a {
+  display: inline-flex;
+  min-height: 40px;
+}
+
+@media (pointer: coarse) {
+  .project-preview-trigger .preview-image-overlay {
+    opacity: 1;
+  }
+}

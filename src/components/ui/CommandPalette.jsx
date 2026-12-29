@@ -43,13 +43,10 @@ export default function CommandPalette() {
 
   const navigateTo = (selector) => {
     closePalette();
-    if (selector === "#top") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
+    if (location.hash !== selector) history.pushState(null, "", selector);
     const el = document.querySelector(selector);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   };
 
@@ -70,6 +67,7 @@ export default function CommandPalette() {
   );
 
   const handleKeyDown = (e) => {
+    if (!filteredCommands.length) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filteredCommands.length);
@@ -94,6 +92,9 @@ export default function CommandPalette() {
             onClick={closePalette}
           />
           <motion.div
+            role="dialog"
+            aria-label="Portfolio command palette"
+            aria-modal="true"
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -20 }}
@@ -103,6 +104,7 @@ export default function CommandPalette() {
             <div className="flex items-center px-4 py-4 border-b border-white/10">
               <Search className="w-5 h-5 text-zinc-400 mr-3" />
               <input
+                aria-label="Search portfolio"
                 autoFocus
                 type="text"
                 placeholder="Type a command or search..."

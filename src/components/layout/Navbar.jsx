@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useMotionValueEvent, AnimatePresence, useReducedMotion } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { Menu, X, Search, Mail, ArrowRight } from "lucide-react";
 import SRLogo from "../ui/SRLogo";
@@ -19,30 +19,34 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() || 0;
-    if (latest > 40) {
-      setIsScrolled(true);
-    } else {
-      setIsScrolled(false);
-    }
+  const reduced = useReducedMotion();
+  const accumulated = useRef(0);
 
-    if (latest > 160 && latest > previous && !mobileMenuOpen) {
-      setHidden(true);
-    } else {
-      setHidden(false);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const delta = latest - (scrollY.getPrevious() ?? latest);
+    if ((latest > 40) !== isScrolled) setIsScrolled(latest > 40);
+    if (reduced || mobileMenuOpen || latest < 160) {
+      accumulated.current = 0;
+      if (hidden) setHidden(false);
+      return;
     }
+    if (Math.sign(delta) !== Math.sign(accumulated.current)) accumulated.current = 0;
+    accumulated.current += delta;
+    if (accumulated.current > 35 && !hidden) setHidden(true);
+    if (accumulated.current < -18 && hidden) setHidden(false);
   });
 
-  // Prevent background scroll when mobile drawer is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!mobileMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", closeOnEscape);
     };
   }, [mobileMenuOpen]);
 
@@ -206,6 +210,8 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-1.5 text-zinc-300 hover:text-white z-[70] transition-transform active:scale-95"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -219,9 +225,10 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(20px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[55] bg-zinc-950/95 flex flex-col items-center justify-center overflow-y-auto py-8"
           >
