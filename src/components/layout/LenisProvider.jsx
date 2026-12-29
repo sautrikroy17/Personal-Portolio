@@ -38,10 +38,22 @@ export default function LenisProvider({ children }) {
     }
 
     configure();
+    // The browser can look for the fragment before React mounts its target.
+    const initialHash = window.location.hash;
+    const initialTarget = document.getElementById(initialHash.slice(1));
+    const initialScroll = initialTarget && requestAnimationFrame(() => {
+      if (window.location.hash !== initialHash) return;
+      if (lenis) {
+        lenis.scrollTo(initialHash === "#top" ? 0 : initialTarget, { immediate: true });
+      } else {
+        initialTarget.scrollIntoView({ behavior: "instant" });
+      }
+    });
     desktop.addEventListener("change", configure);
     reduced.addEventListener("change", configure);
     document.addEventListener("click", followAnchor);
     return () => {
+      if (initialScroll) cancelAnimationFrame(initialScroll);
       lenis?.destroy();
       desktop.removeEventListener("change", configure);
       reduced.removeEventListener("change", configure);
