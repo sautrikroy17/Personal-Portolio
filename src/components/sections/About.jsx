@@ -171,6 +171,8 @@ export default function About() {
               <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_16px_rgba(6,182,212,0.45)] ring-2 ring-cyan-500/20 shrink-0">
                 <img
                   src="/sautrik-avatar.jpg"
+                  width="256"
+                  height="256"
                   alt="Sautrik Roy"
                   className="w-full h-full object-cover object-center"
                 />

@@ -16,6 +16,8 @@ export default function Hero() {
         <div className="workspace-depth">
         <img
           src="/hero-workspace.webp?v=2"
+          width="1376"
+          height="768"
           alt=""
           fetchPriority="high"
           decoding="async"

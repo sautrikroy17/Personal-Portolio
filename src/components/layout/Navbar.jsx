@@ -115,6 +115,8 @@ export default function Navbar() {
               <div className="w-8.5 h-8.5 sm:w-9.5 sm:h-9.5 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_14px_rgba(6,182,212,0.5)] group-hover:shadow-[0_0_20px_rgba(6,182,212,0.8)] group-hover:scale-105 transition-all duration-200 ring-2 ring-cyan-500/20">
                 <img
                   src="/sautrik-avatar.jpg"
+                  width="256"
+                  height="256"
                   alt="Sautrik Roy"
                   className="w-full h-full object-cover object-center"
                   onError={(e) => {
@@ -134,6 +136,8 @@ export default function Navbar() {
               >
                 <img
                   src="/sautrik-avatar.jpg"
+                  width="256"
+                  height="256"
                   alt="Sautrik Roy"
                   className="w-full h-full object-cover object-center"
                   onError={(e) => {
@@ -224,7 +228,7 @@ export default function Navbar() {
               {/* Profile Card Header in Mobile Drawer */}
               <div className="flex flex-col items-center mb-1 select-none">
                 <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.5)] mb-2.5">
-                  <img src="/sautrik-avatar.jpg" alt="Sautrik Roy" className="w-full h-full object-cover object-center" />
+                  <img src="/sautrik-avatar.jpg" width="256" height="256" alt="Sautrik Roy" className="w-full h-full object-cover object-center" />
                 </div>
                 <h3 className="text-xl font-bold text-white tracking-tight">Sautrik Roy</h3>
                 <p className="text-xs font-mono text-cyan-400 tracking-wider uppercase">Software Engineering Intern · B.Tech CSE</p>
