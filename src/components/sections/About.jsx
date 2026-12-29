@@ -35,6 +35,8 @@ export default function About() {
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <img
           src="/about-workspace.webp"
+          width="1376"
+          height="768"
           alt="Developer focused on coding at desk"
           loading="lazy"
           decoding="async"

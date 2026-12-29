@@ -63,7 +63,15 @@ export default function Experience() {
   return (
     <section id="experience" className="experience-section relative overflow-hidden bg-black text-white">
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <img src="/experience-journey.webp" alt="" loading="lazy" decoding="async" className="section-backdrop w-full h-full object-cover object-center opacity-65" />
+        <img
+          src="/experience-journey.webp"
+          alt=""
+          width="1920"
+          height="1071"
+          loading="lazy"
+          decoding="async"
+          className="section-backdrop w-full h-full object-cover object-center opacity-65"
+        />
         <div className="absolute inset-0 experience-vignette" />
       </div>
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

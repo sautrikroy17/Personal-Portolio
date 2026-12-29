@@ -90,6 +90,8 @@ export default function Contact() {
           <source srcSet="/contact-workspace.webp" type="image/webp" />
           <img
             src="/contact-workspace.jpg"
+            width="1920"
+            height="1071"
             alt="Late Night Developer Desk Studio"
             className="section-backdrop w-full h-full object-cover object-[center_top] opacity-75"
             loading="lazy"

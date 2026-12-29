@@ -103,6 +103,8 @@ export default function Skills() {
           <source srcSet="/skills-workspace.webp" type="image/webp" />
           <img
             src="/skills-workspace.jpg"
+            width="1376"
+            height="768"
             alt="Skills Tech Workspace Studio"
             className="section-backdrop w-full h-full object-cover object-[center_top] opacity-80"
             loading="lazy"

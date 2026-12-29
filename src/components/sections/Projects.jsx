@@ -22,6 +22,8 @@ const featuredProject = {
   liveUrl: "https://loop-feel.vercel.app",
   githubUrl: "https://github.com/sautrikroy17/Loop-Beyond-Limits",
   image: "/loop-preview.webp",
+  imageWidth: 1120,
+  imageHeight: 700,
   evidence: "https://github.com/sautrikroy17/Loop-Beyond-Limits/blob/8b15be4452dfe2127d21967e128e37fc974fae3f/docs/verification.md",
   note: "Playback tests reproduce stale events after account switches and verify local queue edits still broadcast after simulated remote updates.",
 };
@@ -33,6 +35,8 @@ const secondaryProjects = [
     subtitle: "AI-powered quiz generation from your documents.",
     tags: ["Next.js", "C++", "Tailwind CSS", "Gemini AI"],
     image: "/quizzify-preview.webp",
+    imageWidth: 1120,
+    imageHeight: 700,
     liveUrl: "https://quizzify-ai.vercel.app",
     githubUrl: "https://github.com/sautrikroy17/Quizzify",
     glowColor: "rgba(56, 189, 248, 0.2)",
@@ -44,6 +48,8 @@ const secondaryProjects = [
     subtitle: "Mental wellness platform for uniformed forces.",
     tags: ["React 18", "Node.js", "Supabase", "WebRTC", "Capacitor", "PWA"],
     image: "/sentinel-preview.webp",
+    imageWidth: 1120,
+    imageHeight: 623,
     evidence: "https://github.com/sautrikroy17/Sentinel_SIH/blob/894ad5b53466288c3b791e297c436ec86f998553/client/tests/offline.integration.test.js#L32-L54",
     note: "IndexedDB integration tests show that failed writes stay queued and cannot replay under another account.",
     liveUrl: "https://sentinelsfrontend.onrender.com/",
@@ -57,6 +63,8 @@ const secondaryProjects = [
     subtitle: "A natural-language interface for exploring databases and running read-only queries.",
     tags: ["Next.js", "TypeScript", "MySQL", "MongoDB", "SQLite"],
     image: "/legacy-lens-preview.webp",
+    imageWidth: 1120,
+    imageHeight: 700,
     evidence: "https://github.com/sautrikroy17/LegacyLens-2.O/blob/391dadc67484407d7127e1b81d8fb75e0e4f93de/tests/routes.test.ts#L14-L54",
     note: "Integration tests verify that reads succeed and writes are rejected across MySQL, MongoDB, and SQLite.",
     liveUrl: "https://legacy-lens-beta.vercel.app/",
@@ -94,6 +102,8 @@ export default function Projects() {
           <source srcSet="/projects-workspace.webp" type="image/webp" />
           <img
             src="/projects-workspace.jpg"
+            width="1376"
+            height="768"
             alt="Projects Workspace Studio"
             className="section-backdrop w-full h-full object-cover object-[center_top] opacity-80"
             loading="lazy"
@@ -210,6 +220,8 @@ export default function Projects() {
               >
                 <img
                   src={featuredProject.image}
+                  width={featuredProject.imageWidth}
+                  height={featuredProject.imageHeight}
                   alt={featuredProject.title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                   loading="lazy"
@@ -336,6 +348,8 @@ export default function Projects() {
               >
                 <img
                   src={project.image}
+                  width={project.imageWidth}
+                  height={project.imageHeight}
                   alt={project.title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                   loading="lazy"
@@ -441,7 +455,14 @@ export default function Projects() {
               exit={{ opacity: 0, x: -12 }}
               transition={{ duration: reduced ? 0 : 0.19 }}
             >
-              <img className="project-preview-image" src={preview.image} alt={preview.title + " interface"} loading="lazy" />
+              <img
+                className="project-preview-image"
+                src={preview.image}
+                width={preview.imageWidth}
+                height={preview.imageHeight}
+                alt={preview.title + " interface"}
+                loading="lazy"
+              />
               <div className="project-preview-copy">
                 <h3 id="preview-title">{preview.title}</h3>
                 <p>{preview.note || preview.subtitle}</p>
