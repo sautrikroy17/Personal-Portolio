@@ -2,6 +2,8 @@ import { createElement } from "react";
 import { ArrowUpRight, GitPullRequest, GraduationCap, Layers3, ShieldCheck, Terminal, Trophy, Users } from "lucide-react";
 import EngineeringLab from "./EngineeringLab";
 import EngineeringNotes from "./EngineeringNotes";
+import RecentWork from "./RecentWork";
+import TraceReplay from "./TraceReplay";
 import { mergedCounts, openProof, proofProjects } from "../../lib/proof-work";
 
 const milestones = [
@@ -82,6 +84,7 @@ export default function Experience() {
             </a>
           ))}
         </div>
+        <RecentWork />
         <div id="proof-of-work" className="repo-proof" data-reveal-group>
           <header><h3>Merged work, by repository</h3><p>Open a project to see the problem, verified result and merged PR.</p></header>
           <div className="repo-proof-list">
@@ -109,6 +112,7 @@ export default function Experience() {
             ))}
           </div>
         </div>
+        <TraceReplay />
         <EngineeringNotes />
         <EngineeringLab />
         <a href="#contact" className="experience-next">Get in touch <ArrowUpRight size={17} /></a>

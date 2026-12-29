@@ -72,7 +72,7 @@ export default function CommandPalette() {
     { id: "download", name: "Download Resume (PDF)", icon: Download, action: downloadResume },
     { id: "email", name: "Copy email · " + contactEmail, icon: Copy, action: copyEmail },
     { id: "raytrace", name: "RayTrace · merged work", icon: GitPullRequest, action: () => showProof("raytrace") },
-    { id: "cncf", name: "CNCF · Open-source contributions", icon: GitPullRequest, action: () => navigateTo("#proof-of-work") },
+    { id: "cncf", name: "CNCF · Open-source contributions", icon: GitPullRequest, action: () => showProof("prometheus") },
     { id: "home", name: "Go to Home", icon: Home, action: () => navigateTo("#top") },
     { id: "about", name: "About Sautrik", icon: Terminal, action: () => navigateTo("#about") },
     { id: "projects", name: "View Projects (Loop, Sentinel, Quizzify...)", icon: Code, action: () => navigateTo("#projects") },

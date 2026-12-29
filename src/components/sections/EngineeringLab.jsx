@@ -15,6 +15,7 @@ import {
   Workflow,
 } from "lucide-react";
 import "./engineering-lab.css";
+import { useSectionTab } from "../../hooks/useSectionTab";
 import { navigateTabs } from "../../lib/portfolio-actions";
 
 const traces = [
@@ -149,12 +150,17 @@ const traces = [
   },
 ];
 
+const traceKeys = traces.map(trace => trace.id);
+
 export default function EngineeringLab() {
-  const [traceIndex, setTraceIndex] = useState(0);
-  const [stepIndex, setStepIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [traceKey, selectTrace] = useSectionTab("engineering-lab", traceKeys);
+  const [playback, setPlayback] = useState({ traceKey, stepIndex: 0, playing: false });
+  const { stepIndex, playing } = playback.traceKey === traceKey ? playback : { stepIndex: 0, playing: false };
+  function setPlaying(value) {
+    setPlayback({ traceKey, stepIndex, playing: value });
+  }
   const reduced = useReducedMotion();
-  const trace = traces[traceIndex];
+  const trace = traces.find(item => item.id === traceKey);
   const step = trace.stages[stepIndex];
   const last = trace.stages.length - 1;
 
@@ -162,23 +168,16 @@ export default function EngineeringLab() {
     if (!playing) return;
     const timer = window.setTimeout(() => {
       if (stepIndex === last) {
-        setPlaying(false);
+        setPlayback({ traceKey, stepIndex, playing: false });
       } else {
-        setStepIndex(stepIndex + 1);
+        setPlayback({ traceKey, stepIndex: stepIndex + 1, playing: true });
       }
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [playing, stepIndex, last]);
-
-  function chooseTrace(index) {
-    setPlaying(false);
-    setTraceIndex(index);
-    setStepIndex(0);
-  }
+  }, [playing, stepIndex, last, traceKey]);
 
   function play() {
-    if (stepIndex === last) setStepIndex(0);
-    setPlaying(true);
+    setPlayback({ traceKey, stepIndex: stepIndex === last ? 0 : stepIndex, playing: true });
   }
 
   return (
@@ -209,19 +208,19 @@ export default function EngineeringLab() {
           aria-label="Choose an engineering trace"
           role="group"
         >
-          {traces.map(({ id, name, kind, icon: Icon, accent }, index) => (
+          {traces.map(({ id, name, kind, icon: Icon, accent }) => (
             <button
               key={id}
               type="button"
               className="lab-preset"
 
               style={{ "--preset-accent": accent }}
-              aria-pressed={traceIndex === index}
+              aria-pressed={traceKey === id}
 
 
-              onClick={() => chooseTrace(index)}
+              onClick={() => { if (id !== traceKey) setPlayback({ traceKey: id, stepIndex: 0, playing: false }); selectTrace(id); }}
             >
-              {traceIndex === index && (
+              {traceKey === id && (
                 <motion.span
                   layoutId="case-study-tab"
                   className="lab-tab-indicator"
@@ -269,8 +268,7 @@ export default function EngineeringLab() {
                 aria-label="Reset trace"
                 title="Reset trace"
                 onClick={() => {
-                  setPlaying(false);
-                  setStepIndex(0);
+                  setPlayback({ traceKey, stepIndex: 0, playing: false });
                 }}
               >
                 <RotateCcw size={17} />
@@ -306,8 +304,7 @@ export default function EngineeringLab() {
 
 
                 onClick={() => {
-                  setPlaying(false);
-                  setStepIndex(index);
+                  setPlayback({ traceKey, stepIndex: index, playing: false });
                 }}
               >
                 <span className="lab-stage-top">

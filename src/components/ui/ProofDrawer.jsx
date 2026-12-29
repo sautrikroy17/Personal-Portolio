@@ -6,39 +6,79 @@ import "./proof-drawer.css";
 import BeforeAfter from "./BeforeAfter";
 import { copyEmailAddress, navigateTabs } from "../../lib/portfolio-actions";
 
+const tabHashes = {
+  overview: "#recruiter",
+  raytrace: "#work",
+  prometheus: "#cncf",
+  jaeger: "#cncf/jaeger",
+  opentelemetry: "#cncf/opentelemetry",
+  grafana: "#cncf/grafana",
+};
+
+function tabFromHash(hash) {
+  return Object.keys(tabHashes).find(tab => tabHashes[tab] === hash);
+}
+
 export default function ProofDrawer() {
   const dialogRef = useRef(null);
+  const returnHash = useRef(null);
   const [active, setActive] = useState("overview");
   const [copyStatus, setCopyStatus] = useState("");
   const reduced = useReducedMotion();
   const project = proofProjects.find(item => item.id === active);
 
   useEffect(() => {
-    function show(event) {
-      const tab = event.detail;
-      setActive(proofProjects.some(item => item.id === tab) ? tab : "overview");
-      setCopyStatus("");
-      if (!dialogRef.current.open) dialogRef.current.showModal();
-    }
-    function fromHash() {
-      const hash = location.hash;
-      if (hash === "#work" || hash === "#cncf") {
-        show({ detail: hash === "#work" ? "raytrace" : "prometheus" });
+    const dialog = dialogRef.current;
+    function selectFromHash() {
+      const tab = tabFromHash(location.hash);
+      if (!tab) {
+        if (dialog.open) dialog.close();
+        return;
       }
+      setActive(tab);
+      setCopyStatus("");
+      if (!dialog.open) dialog.showModal();
+    }
+    function show(event) {
+      const hash = tabHashes[event.detail] ?? tabHashes.overview;
+      if (location.hash !== hash) {
+        if (!tabFromHash(location.hash)) {
+          returnHash.current = location.hash;
+          history.pushState(null, "", hash);
+        } else {
+          history.replaceState(null, "", hash);
+        }
+      }
+      selectFromHash();
     }
     window.addEventListener("open-proof-work", show);
-    window.addEventListener("hashchange", fromHash);
-    fromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    selectFromHash();
     return () => {
       window.removeEventListener("open-proof-work", show);
-      window.removeEventListener("hashchange", fromHash);
+      window.removeEventListener("hashchange", selectFromHash);
     };
   }, []);
+
+  function selectTab(tab) {
+    if (location.hash !== tabHashes[tab]) history.replaceState(null, "", tabHashes[tab]);
+    setActive(tab);
+  }
+
+  function closeDrawer() {
+    const originalHash = returnHash.current;
+    returnHash.current = null;
+    if (!tabFromHash(location.hash)) return;
+    history.replaceState(null, "", location.pathname + location.search + (originalHash ?? "#proof-of-work"));
+    if (originalHash === null) {
+      document.getElementById("proof-of-work")?.scrollIntoView({ behavior: "instant" });
+    }
+  }
 
   async function copyEmail() { setCopyStatus(await copyEmailAddress()); }
 
   return (
-    <dialog ref={dialogRef} className="proof-drawer" onClose={() => { if (["#work","#cncf"].includes(location.hash)) { history.replaceState(null, "", "#proof-of-work"); document.getElementById("proof-of-work")?.scrollIntoView({ behavior: "instant" }); } }} aria-labelledby="proof-heading" onClick={event => { if (event.target === event.currentTarget) dialogRef.current.close(); }}>
+    <dialog ref={dialogRef} className="proof-drawer" onClose={closeDrawer} aria-labelledby="proof-heading" onClick={event => { if (event.target === event.currentTarget) dialogRef.current.close(); }}>
       <div className="proof-inner">
         <header className="proof-heading">
           <div><p className="proof-label"><GitPullRequest size={15} /> Merged engineering work</p><h2 id="proof-heading">Proof of work</h2></div>
@@ -47,7 +87,7 @@ export default function ProofDrawer() {
         <LayoutGroup id="proof-tabs">
           <div className="proof-tabs" role="group" aria-label="Choose proof repository" onKeyDown={navigateTabs}>
             {[{ id: "overview", name: "30-second overview" }, ...proofProjects].map(item => (
-              <button key={item.id} type="button" aria-pressed={active === item.id} onClick={() => setActive(item.id)}>
+              <button key={item.id} type="button" aria-pressed={active === item.id} onClick={() => selectTab(item.id)}>
                 {active === item.id && <motion.span className="proof-tab-marker" layoutId="proof-active" transition={reduced ? { duration: 0 } : { duration: .25, ease: [.22, 1, .36, 1] }} />}
                 <span>{item.name}</span>
               </button>
@@ -78,10 +118,10 @@ export default function ProofDrawer() {
               </div>
               <p className="proof-label">Highlights</p>
               <div className="proof-summary-list">
-                <button type="button" onClick={() => setActive("raytrace")}>Correct shell exit attribution <strong>0/12 → 12/12</strong><ArrowUpRight size={15} /></button>
-                <button type="button" onClick={() => setActive("raytrace")}>SQLite export integrity <strong>2,002/2,002</strong><ArrowUpRight size={15} /></button>
-                <button type="button" onClick={() => setActive("raytrace")}>Secret redaction <strong>612 tests passed</strong><ArrowUpRight size={15} /></button>
-                <button type="button" onClick={() => setActive("grafana")}>Grafana Scenes release <strong>v9.5.0</strong><ArrowUpRight size={15} /></button>
+                <button type="button" onClick={() => selectTab("raytrace")}>Correct shell exit attribution <strong>0/12 → 12/12</strong><ArrowUpRight size={15} /></button>
+                <button type="button" onClick={() => selectTab("raytrace")}>SQLite export integrity <strong>2,002/2,002</strong><ArrowUpRight size={15} /></button>
+                <button type="button" onClick={() => selectTab("raytrace")}>Secret redaction <strong>612 tests passed</strong><ArrowUpRight size={15} /></button>
+                <button type="button" onClick={() => selectTab("grafana")}>Grafana Scenes release <strong>v9.5.0</strong><ArrowUpRight size={15} /></button>
               </div>
               <p className="proof-availability"><span /> Open to Summer 2027 SWE / AI Agent roles</p>
             </section>

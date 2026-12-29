@@ -1,5 +1,5 @@
 import { motion, LayoutGroup, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useSectionTab } from "../../hooks/useSectionTab";
 import { navigateTabs } from "../../lib/portfolio-actions";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -84,8 +84,12 @@ const stackCategories = [
   },
 ];
 
+const skillFilters = ["All", ...stackCategories.map(cat => cat.name)];
+const skillKeys = ["all", "languages", "frontend", "backend", "ai-data", "tools"];
+
 export default function Skills() {
-  const [selected, setSelected] = useState("All");
+  const [filterKey, selectFilter] = useSectionTab("skills", skillKeys);
+  const selected = skillFilters[skillKeys.indexOf(filterKey)];
   const reduced = useReducedMotion();
   const categories = selected === "All" ? stackCategories : stackCategories.filter(cat => cat.name === selected);
   return (
@@ -165,8 +169,8 @@ export default function Skills() {
           <div className="lg:col-span-9">
             <LayoutGroup id="skill-categories">
               <div className="skill-tabs" role="group" aria-label="Filter technical skills" onKeyDown={navigateTabs}>
-                {["All", ...stackCategories.map(cat => cat.name)].map(category => (
-                  <button key={category} type="button" aria-pressed={category === selected} onClick={() => setSelected(category)}>
+                {skillFilters.map((category, index) => (
+                  <button key={category} type="button" aria-pressed={category === selected} onClick={() => selectFilter(skillKeys[index])}>
                     {category === selected && <motion.span layoutId="skill-tab-active" className="skill-tab-active" transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }} />}
                     <span className="skill-tab-label">{category}</span>
                   </button>
