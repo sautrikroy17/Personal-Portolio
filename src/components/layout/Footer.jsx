@@ -1,6 +1,7 @@
 import SRLogo from "../ui/SRLogo";
 import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
 import { Mail } from "lucide-react";
+import { copyEmailAddress } from "../../lib/portfolio-actions";
 
 export default function Footer() {
 
@@ -62,8 +63,9 @@ export default function Footer() {
             </a>
             <a
               href="mailto:sautrikroy2006@gmail.com"
+              onClick={event => { event.preventDefault(); copyEmailAddress(); }}
               className="p-2.5 rounded-full bg-zinc-900/80 hover:bg-white/10 border border-white/5 text-zinc-400 hover:text-white transition-all shadow-md"
-              aria-label="Email Sautrik Roy"
+              aria-label="Copy Sautrik Roy email"
             >
               <Mail className="w-4 h-4" />
             </a>

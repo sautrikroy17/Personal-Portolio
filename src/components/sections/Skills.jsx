@@ -1,5 +1,6 @@
 import { motion, LayoutGroup, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import { navigateTabs } from "../../lib/portfolio-actions";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   CppIcon,
@@ -163,7 +164,7 @@ export default function Skills() {
               ------------------------------------------------------------- */}
           <div className="lg:col-span-9">
             <LayoutGroup id="skill-categories">
-              <div className="skill-tabs" role="group" aria-label="Filter technical skills">
+              <div className="skill-tabs" role="group" aria-label="Filter technical skills" onKeyDown={navigateTabs}>
                 {["All", ...stackCategories.map(cat => cat.name)].map(category => (
                   <button key={category} type="button" aria-pressed={category === selected} onClick={() => setSelected(category)}>
                     {category === selected && <motion.span layoutId="skill-tab-active" className="skill-tab-active" transition={reduced ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }} />}

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import BeforeAfter from "../ui/BeforeAfter";
 import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 function GithubIcon(props) {
@@ -13,7 +14,7 @@ function GithubIcon(props) {
 const featuredProject = {
   number: "01",
   tag: "FEATURED PROJECT",
-  title: "Loop — Beyond Limits",
+  title: "Loop Beyond Limits",
   subtitle: "Music player with synced queues and live lyrics.",
   description:
     "Loop syncs playback queues across devices. Regression tests cover late playback events after an account switch and queue edits made after a remote update.",
@@ -52,7 +53,7 @@ const secondaryProjects = [
   },
   {
     number: "04",
-    title: "Legacy Lens 2.0",
+    title: "LegacyLens 2.0",
     subtitle: "A natural-language interface for exploring databases and running read-only queries.",
     tags: ["Next.js", "TypeScript", "MySQL", "MongoDB", "SQLite"],
     image: "/legacy-lens-preview.webp",
@@ -418,6 +419,7 @@ export default function Projects() {
         data-lenis-prevent
         onClick={event => { if (event.currentTarget === event.target) previewRef.current.close(); }}
         onKeyDown={event => {
+          if (event.defaultPrevented) return;
           if (event.key === "ArrowLeft") stepPreview(-1);
           if (event.key === "ArrowRight") stepPreview(1);
         }}
@@ -443,6 +445,7 @@ export default function Projects() {
               <div className="project-preview-copy">
                 <h3 id="preview-title">{preview.title}</h3>
                 <p>{preview.note || preview.subtitle}</p>
+                {previewIndex === 0 && <BeforeAfter kind="loop" />}
                 <div className="project-preview-actions">
                   <a href={preview.liveUrl} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15} /></a>
                   <a href={preview.githubUrl} target="_blank" rel="noreferrer">Source <GithubIcon width="15" height="15" /></a>

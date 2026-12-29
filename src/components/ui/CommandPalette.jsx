@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Search, Home, Code, Zap, Briefcase, Mail, Download, Terminal, Copy, GitPullRequest } from "lucide-react";
 import { contactEmail, openProof, resumePath } from "../../lib/proof-work";
+import { copyEmailAddress, openResume } from "../../lib/portfolio-actions";
 
 function GithubIcon(props) {
   return (
@@ -64,14 +65,7 @@ export default function CommandPalette() {
     link.click();
     closePalette();
   };
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(contactEmail);
-      setFeedback("Email copied");
-    } catch {
-      setFeedback(contactEmail);
-    }
-  };
+  const copyEmail = async () => setFeedback(await copyEmailAddress());
 
   const commands = [
     { id: "overview", name: "Recruiter mode · 30-second overview", icon: GitPullRequest, action: () => showProof("overview") },
@@ -84,9 +78,10 @@ export default function CommandPalette() {
     { id: "projects", name: "View Projects (Loop, Sentinel, Quizzify...)", icon: Code, action: () => navigateTo("#projects") },
     { id: "skills", name: "View Technical Skills & Stack", icon: Zap, action: () => navigateTo("#skills") },
     { id: "experience", name: "View Experience (MLSA, GSSoC, SIH)", icon: Briefcase, action: () => navigateTo("#experience") },
+    { id: "notes", name: "Read Engineering Notes", icon: Terminal, action: () => navigateTo("#engineering-notes") },
     { id: "engineering-lab", name: "Open the Engineering Lab", icon: Terminal, action: () => navigateTo("#engineering-lab") },
     { id: "contact", name: "Contact & Connect", icon: Mail, action: () => navigateTo("#contact") },
-    { id: "resume", name: "Open Official Resume (PDF)", icon: Download, action: () => { window.open("/resume.pdf", "_blank"); closePalette(); } },
+    { id: "resume", name: "Preview Resume (PDF)", icon: Download, action: () => { closePalette(); openResume(); } },
     { id: "github", name: "Open GitHub Profile", icon: GithubIcon, action: () => { window.open("https://github.com/sautrikroy17", "_blank"); closePalette(); } },
     { id: "linkedin", name: "Open LinkedIn Profile", icon: Terminal, action: () => { window.open("https://www.linkedin.com/in/sautrik-roy-1779r", "_blank"); closePalette(); } },
   ];

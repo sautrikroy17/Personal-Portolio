@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { Menu, X, Search, Mail, ArrowRight } from "lucide-react";
 import SRLogo from "../ui/SRLogo";
+import { copyEmailAddress, openResume } from "../../lib/portfolio-actions";
 import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
 
 const navLinks = [
@@ -172,7 +173,8 @@ export default function Navbar() {
               </a>
               <a
                 href="mailto:sautrikroy2006@gmail.com"
-                aria-label="Email Sautrik Roy"
+                onClick={event => { event.preventDefault(); copyEmailAddress(); }}
+                aria-label="Copy Sautrik Roy email"
                 className="w-9 h-9 sm:w-9.5 sm:h-9.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/30 flex items-center justify-center text-zinc-300 hover:text-white  transition-all hover:scale-110 shadow-sm"
               >
                 <Mail className="w-5 h-5" />
@@ -182,6 +184,7 @@ export default function Navbar() {
             {/* Resume Button (Desktop & Tablet only; mobile has prominent button inside drawer) */}
             <a
               href="/resume.pdf"
+              onClick={event => { event.preventDefault(); setMobileMenuOpen(false); openResume(); }}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative hidden sm:inline-flex items-center gap-1.5 px-3.5 sm:px-4.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-white/95 transition-all duration-300 bg-slate-900/90 hover:bg-blue-950/70 border border-indigo-400/30 hover:border-blue-400 shadow-[0_0_12px_rgba(99,102,241,0.18)] hover:shadow-[0_0_18px_rgba(59,130,246,0.4)] ml-2 sm:ml-3 lg:ml-4"
@@ -262,8 +265,9 @@ export default function Navbar() {
                 </a>
                 <a
                   href="mailto:sautrikroy2006@gmail.com"
+                onClick={event => { event.preventDefault(); copyEmailAddress(); }}
                   className="hover:text-white p-2"
-                  aria-label="Email"
+                  aria-label="Copy Sautrik Roy email"
                 >
                   <Mail className="w-6 h-6" />
                 </a>
@@ -271,9 +275,9 @@ export default function Navbar() {
 
               <motion.a
                 href="/resume.pdf"
+              onClick={event => { event.preventDefault(); setMobileMenuOpen(false); openResume(); }}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}

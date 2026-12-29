@@ -1,0 +1,50 @@
+.portfolio-toast-region {
+  position: fixed; z-index: 90; right: 20px; bottom: 88px; max-width: calc(100vw - 40px);
+  pointer-events: none;
+}
+.portfolio-toast {
+  padding: 13px 15px; border: 1px solid #8ac0e34d; border-radius: 10px;
+  background: #101923; color: #d7e8fc; display: flex; align-items: center; gap: 9px;
+  font-size: .82rem; box-shadow: 0 8px 25px #0006;
+  animation: portfolio-reveal 260ms cubic-bezier(.22,1,.36,1) both;
+  overflow-wrap: anywhere;
+}
+.portfolio-toast svg { color: #9adeb7; flex: none; }
+.resume-preview {
+  margin: auto; inset: 0; width: min(900px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px);
+  background: #111720; color: #eef4ff; border: 1px solid #8daed34d;
+  border-radius: 15px; overflow: auto; overscroll-behavior: contain;
+}
+.resume-preview[open] { animation: portfolio-reveal 270ms cubic-bezier(.22,1,.36,1) both; }
+.resume-preview::backdrop { background: #03060bd9; }
+.resume-preview-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1; background: #111720; padding: 15px; border-bottom: 1px solid #ffffff20; flex-wrap: wrap; }
+.resume-preview-header h2 { font-size: 1rem; font-weight: 750; }
+.resume-preview-header p { font-size: .77rem; color: #bbc8db; }
+.resume-preview-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.resume-preview-actions :is(a,button) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .8rem; padding: 9px; min-height: 40px; min-width: 40px; background: #1b2a40; border: 1px solid #8daed34d; border-radius: 8px; color: #e4f0ff; cursor: pointer; }
+.resume-page { padding: clamp(6px,2vw,20px); }
+.resume-page img { display: block; width: 100%; height: auto; background: white; }
+body:has(.resume-preview[open]) { overflow: hidden; }
+.before-after { margin-top: 13px; padding: 12px; border: 1px solid #7d9abc36; border-radius: 10px; background: #0a1018; }
+.before-after-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.before-after-header h4 { font-size: .89rem; font-weight: 700; }
+.comparison-tabs { display: flex; padding: 3px; border: 1px solid #738aab4d; border-radius: 8px; gap: 2px; background: #141e2b; }
+.comparison-tabs button { position: relative; isolation: isolate; min-height: 36px; padding: 5px 12px; font-size: .78rem; color: #bbc9df; cursor: pointer; }
+.comparison-selected { position: absolute; inset: 0; background: #30445b; border: 1px solid #9ac8fe44; border-radius: 6px; z-index: -1; }
+.comparison-tabs button[aria-pressed=true] { color: #fff; }
+.comparison-value { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.comparison-value strong { font-size: 1.36rem; font-weight: 800; color: #c6d9f7; font-variant-numeric: tabular-nums; }
+.comparison-result[data-after=true] .comparison-value strong { color: #9ee5c0; }
+.comparison-value span, .comparison-detail p { color: #becbdf; font-size: .78rem; line-height: 1.55; }
+.comparison-meter { height: 4px; background: #33435b; border-radius: 5px; overflow: hidden; margin: 10px 0; }
+.comparison-meter span { display: block; height: 100%; transform-origin: left; background: #82b9ff; transition: transform 360ms cubic-bezier(.22,1,.36,1); }
+.comparison-detail { min-height: 92px; animation: compare-in 210ms cubic-bezier(.22,1,.36,1) both; }
+.comparison-detail p:first-child { font-family: ui-monospace, monospace; overflow-wrap: anywhere; color: #d3e3f8; }
+.comparison-detail p + p { margin-top: 7px; }
+.comparison-source { color: #abd0ff; font-size: .77rem; text-decoration: underline; text-underline-offset: 3px; }
+@keyframes compare-in { from { opacity: .2; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.proof-metrics strong, .achievement-card strong, .lab-evidence, .proof-result { font-variant-numeric: tabular-nums; }
+:where(.comparison-tabs,.resume-preview) :is(button,a):focus-visible { outline: 2px solid #a0d2ff; outline-offset: 2px; }
+@media(max-width:480px) { .resume-preview-header { padding: 10px; } .resume-preview-actions { width: 100%; } .comparison-detail { min-height: 115px; } }
+@media(prefers-reduced-motion:reduce) { .portfolio-toast,.resume-preview[open],.comparison-detail { animation: none; } .comparison-meter span { transition: none; } }

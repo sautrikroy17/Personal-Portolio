@@ -1,12 +1,13 @@
 import { createElement } from "react";
 import { ArrowUpRight, GitPullRequest, GraduationCap, Layers3, ShieldCheck, Terminal, Trophy, Users } from "lucide-react";
 import EngineeringLab from "./EngineeringLab";
+import EngineeringNotes from "./EngineeringNotes";
 import { mergedCounts, openProof, proofProjects } from "../../lib/proof-work";
 
 const milestones = [
   {
     when: "Dec 2026 – Present",
-    name: "RayTrace",
+    name: "RayTrace Inc.",
     role: "Software Engineering Intern",
     description: "Agent infrastructure, sandbox execution, data exports, security and observability. Integrated Hermes Agent across the runtime, proxy and dashboard.",
     tags: ["Python", "TypeScript", "Linux", "gVisor"],
@@ -108,6 +109,7 @@ export default function Experience() {
             ))}
           </div>
         </div>
+        <EngineeringNotes />
         <EngineeringLab />
         <a href="#contact" className="experience-next">Get in touch <ArrowUpRight size={17} /></a>
       </div>

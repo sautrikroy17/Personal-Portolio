@@ -19,6 +19,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
+import { copyEmailAddress } from "../../lib/portfolio-actions";
 
 export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -52,7 +53,8 @@ export default function Contact() {
 
   const handleCopyEmail = async (e) => {
     e.preventDefault();
-    await navigator.clipboard.writeText("sautrikroy2006@gmail.com");
+    const message = await copyEmailAddress();
+    if (!message.startsWith("Copied ")) return;
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -170,9 +172,9 @@ export default function Contact() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white tracking-wide">
+                    <h3 className="text-sm font-bold text-white tracking-wide">
                       Direct Email
-                    </h4>
+                    </h3>
                     <p className="text-[11px] font-mono text-zinc-400">
                       Primary & Academic Inboxes
                     </p>
@@ -204,6 +206,7 @@ export default function Contact() {
                     </span>
                     <a
                       href="mailto:sautrikroy2006@gmail.com"
+                      onClick={handleCopyEmail}
                       className="text-xs sm:text-sm font-mono font-medium text-white hover:text-cyan-300 transition-colors"
                     >
                       sautrikroy2006@gmail.com
@@ -230,6 +233,7 @@ export default function Contact() {
                     </span>
                     <a
                       href="mailto:sr9973@srmist.edu.in"
+                      onClick={event => { event.preventDefault(); copyEmailAddress("sr9973@srmist.edu.in"); }}
                       className="text-xs sm:text-sm font-mono font-medium text-zinc-300 hover:text-cyan-300 transition-colors"
                     >
                       sr9973@srmist.edu.in
@@ -237,9 +241,10 @@ export default function Contact() {
                   </div>
                   <a
                     href="mailto:sr9973@srmist.edu.in"
+                      onClick={event => { event.preventDefault(); copyEmailAddress("sr9973@srmist.edu.in"); }}
                     className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-all"
-                    title="Send Email"
-                    aria-label="Send Academic Email"
+                    title="Copy academic email"
+                    aria-label="Copy Academic Email"
                   >
                     <ExternalLink className="w-4 h-4" />
                   </a>

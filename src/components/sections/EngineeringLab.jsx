@@ -15,6 +15,7 @@ import {
   Workflow,
 } from "lucide-react";
 import "./engineering-lab.css";
+import { navigateTabs } from "../../lib/portfolio-actions";
 
 const traces = [
   {
@@ -204,6 +205,7 @@ export default function EngineeringLab() {
       <div className="lab-shell" data-reveal>
         <div
           className="lab-selector"
+          onKeyDown={navigateTabs}
           aria-label="Choose an engineering trace"
           role="group"
         >
@@ -279,6 +281,7 @@ export default function EngineeringLab() {
           <div
             className="lab-stages"
             role="group"
+            onKeyDown={navigateTabs}
             aria-label={trace.name + " trace steps"}
           >
             <div className="lab-track" aria-hidden="true">

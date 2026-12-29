@@ -10,6 +10,7 @@ import Experience from "./components/sections/Experience";
 import Contact from "./components/sections/Contact";
 import CommandPalette from "./components/ui/CommandPalette";
 import ScrollProgressRing from "./components/ui/ScrollProgressRing";
+import PortfolioUtilities from "./components/ui/PortfolioUtilities";
 import ProofDrawer from "./components/ui/ProofDrawer";
 import Footer from "./components/layout/Footer";
 
@@ -38,6 +39,7 @@ function App() {
       <div className="relative min-h-screen font-sans text-slate-100 selection:bg-cyan-500/30 bg-slate-950 flex flex-col overflow-x-clip">
         <CommandPalette />
         <ProofDrawer />
+        <PortfolioUtilities />
         <ScrollProgressRing />
 
         <div className="relative z-10 w-full flex-1">
