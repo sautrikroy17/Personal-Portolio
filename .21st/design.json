@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "project": {
+    "name": "krish-portfolio",
+    "productType": "Software engineering portfolio",
+    "stack": ["react", "tailwind-v4", "vite"]
+  },
+  "sources": {
+    "tokens": ["src/portfolio.css"],
+    "components": ["src/components/ui"],
+    "assets": ["src/assets"],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "--bg": {
+        "value": "#080d10",
+        "source": "src/portfolio.css"
+      },
+      "--panel": {
+        "value": "#10191d",
+        "source": "src/portfolio.css"
+      },
+      "--line": {
+        "value": "#253336",
+        "source": "src/portfolio.css"
+      },
+      "--muted": {
+        "value": "#98aaa9",
+        "source": "src/portfolio.css"
+      },
+      "--accent": {
+        "value": "#a6ffe1",
+        "source": "src/portfolio.css"
+      }
+    },
+    "typography": {
+      "body": {
+        "value": "DM Sans",
+        "source": "src/portfolio.css"
+      },
+      "display": {
+        "value": "Space Grotesk",
+        "source": "src/portfolio.css"
+      }
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "CommandPalette",
+      "InteractiveGrid",
+      "MagneticButton",
+      "Marquee",
+      "PaperAirplaneButton",
+      "PhysicsText",
+      "Preloader",
+      "RevealText",
+      "ScrambleText",
+      "ScrollProgressRing",
+      "SocialIcons",
+      "SplitTextReveal",
+      "SpotlightCard",
+      "SRLogo",
+      "TechIcons"
+    ],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "name": "Cinematic engineering lab",
+      "description": "Dark portfolio with orbital canvas, interactive Hermes workflow, evidence cards, and shared-layout project case studies. Keep native touch scrolling and respect reduced motion.",
+      "references": [
+        "https://21st.dev/@abushaidislam7/components/animated-beam-integration",
+        "https://21st.dev/@jahed/components/shared-element-gallery"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "src/components/ui"
+    },
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/index.css, src/app.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-29T13:06:27.008Z"
+}
