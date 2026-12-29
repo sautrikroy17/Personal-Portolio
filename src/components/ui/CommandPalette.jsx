@@ -56,6 +56,7 @@ export default function CommandPalette() {
     { id: "projects", name: "View Projects (Loop, Sentinel, Quizzify...)", icon: Code, action: () => navigateTo("#projects") },
     { id: "skills", name: "View Technical Skills & Stack", icon: Zap, action: () => navigateTo("#skills") },
     { id: "experience", name: "View Experience (MLSA, GSSoC, SIH)", icon: Briefcase, action: () => navigateTo("#experience") },
+    { id: "engineering-lab", name: "Open the Engineering Lab", icon: Terminal, action: () => navigateTo("#engineering-lab") },
     { id: "contact", name: "Contact & Connect", icon: Mail, action: () => navigateTo("#contact") },
     { id: "resume", name: "Open Official Resume (PDF)", icon: Download, action: () => { window.open("/resume.pdf", "_blank"); closePalette(); } },
     { id: "github", name: "Open GitHub Profile", icon: GithubIcon, action: () => { window.open("https://github.com/sautrikroy17", "_blank"); closePalette(); } },

@@ -6,8 +6,14 @@ export function spotlightMove(event) {
     return;
   const card = event.currentTarget;
   const bounds = card.getBoundingClientRect();
-  card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
-  card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  const x = event.clientX - bounds.left;
+  const y = event.clientY - bounds.top;
+  card.style.setProperty("--spot-x", `${x}px`);
+  card.style.setProperty("--spot-y", `${y}px`);
+  if (card.hasAttribute("data-pointer-tilt")) {
+    card.style.setProperty("--tilt-x", `${(0.5 - y / bounds.height) * 14}deg`);
+    card.style.setProperty("--tilt-y", `${(x / bounds.width - 0.5) * 14}deg`);
+  }
   card.dataset.spotOn = "true";
 }
 

@@ -28,9 +28,9 @@ const bentoCards = [
   {
     number: "04",
     title: "Impact",
-    description: "Solving real problems, for real people.",
+    description: "Replay real engineering fixes.",
     icon: BarChart3,
-    href: "#experience",
+    href: "#engineering-lab",
   },
 ];
 

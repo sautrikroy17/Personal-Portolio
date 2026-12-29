@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import EngineeringLab from "./EngineeringLab";
 import {
   Lightbulb,
   TrendingUp,
@@ -210,6 +211,8 @@ export default function Experience() {
         {/* =========================================================================
             MAIN TWO-COLUMN LAYOUT
             ========================================================================= */}
+        <EngineeringLab />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* =======================================================================
               LEFT COLUMN: TIMELINE (7 COLS)
