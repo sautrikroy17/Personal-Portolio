@@ -1,3 +1,4 @@
+import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -89,7 +90,7 @@ export default function Contact() {
           <img
             src="/contact-workspace.jpg"
             alt="Late Night Developer Desk Studio"
-            className="w-full h-full object-cover object-[center_top] opacity-75"
+            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-75"
             loading="lazy"
           />
         </picture>
@@ -163,7 +164,7 @@ export default function Contact() {
               ======================================================================= */}
           <div className="lg:col-span-5 space-y-5">
             {/* PRIMARY EMAIL CARD */}
-            <div className="group relative rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 p-6 transition-all duration-300 shadow-xl overflow-hidden">
+            <div data-reveal data-pointer-tilt onPointerMove={spotlightMove} onPointerLeave={clearSpotlight} className="portfolio-spotlight pointer-surface group relative rounded-2xl bg-zinc-950/80 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 p-6 transition-all duration-300 shadow-xl overflow-hidden">
               <div className="hidden md:block absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 blur-[70px] rounded-full pointer-events-none group-hover:bg-cyan-500/20 transition-colors" />
 
               <div className="flex items-center justify-between mb-4">
@@ -325,7 +326,7 @@ export default function Contact() {
           {/* =======================================================================
               RIGHT COLUMN: INTERACTIVE COMMUNICATION FORM (7 COLS)
               ======================================================================= */}
-          <div className="lg:col-span-7 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+          <div data-reveal data-pointer-tilt onPointerMove={spotlightMove} onPointerLeave={clearSpotlight} className="portfolio-spotlight pointer-surface lg:col-span-7 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300 p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
             <div className="hidden md:block absolute top-0 right-0 w-80 h-80 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
 
             <div>

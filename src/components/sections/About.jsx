@@ -1,3 +1,4 @@
+import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { motion } from "framer-motion";
 import { Box, BookOpen, PenLine, ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 
@@ -38,7 +39,7 @@ export default function About() {
           alt="Developer focused on coding at desk"
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center opacity-100"
+          className="section-backdrop w-full h-full object-cover object-center opacity-100"
         />
 
         {/* Mobile atmospheric contrast overlay: ensures crisp text readability while preserving the desk & monitor glow */}
@@ -111,7 +112,11 @@ export default function About() {
                   whileHover={{ y: -5, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="group relative flex flex-col justify-between p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/85 backdrop-blur-2xl border border-white/10 hover:border-blue-500/50 shadow-xl hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] transition-all duration-300 cursor-pointer overflow-hidden"
+                  data-pointer-tilt
+                  data-reveal
+                  onPointerMove={spotlightMove}
+                  onPointerLeave={clearSpotlight}
+                  className="portfolio-spotlight pointer-surface group relative flex flex-col justify-between p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/85 backdrop-blur-2xl border border-white/10 hover:border-blue-500/50 shadow-xl hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] transition-all duration-300 cursor-pointer overflow-hidden"
                 >
                   {/* Top Row: Number, Icon, Arrow */}
                   <div>
@@ -140,7 +145,11 @@ export default function About() {
 
           {/* The Large Bento Card: CURRENTLY (Col span 5) */}
           <div
-            className="lg:col-span-5 relative p-5 rounded-2xl bg-slate-950/75 backdrop-blur-2xl border border-white/10 shadow-xl overflow-hidden flex flex-col justify-between group hover:border-blue-500/40 transition-all duration-300"
+            data-pointer-tilt
+            data-reveal
+            onPointerMove={spotlightMove}
+            onPointerLeave={clearSpotlight}
+            className="portfolio-spotlight pointer-surface lg:col-span-5 relative p-5 rounded-2xl bg-slate-950/75 backdrop-blur-2xl border border-white/10 shadow-xl overflow-hidden flex flex-col justify-between group hover:border-blue-500/40 transition-all duration-300"
           >
             {/* Top Header: CURRENTLY + Location */}
             <div className="relative z-10 flex items-center justify-between mb-3">

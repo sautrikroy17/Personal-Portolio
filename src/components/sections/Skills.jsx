@@ -1,3 +1,4 @@
+import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -95,7 +96,7 @@ export default function Skills() {
           <img
             src="/skills-workspace.jpg"
             alt="Skills Tech Workspace Studio"
-            className="w-full h-full object-cover object-[center_top] opacity-80"
+            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-80"
             loading="lazy"
           />
         </picture>
@@ -162,7 +163,11 @@ export default function Skills() {
             {stackCategories.map((cat) => (
               <div
                 key={cat.name}
-                className="relative rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5 hover:border-cyan-500/35 transition-all duration-300 group shadow-lg"
+                data-pointer-tilt
+                data-reveal
+                onPointerMove={spotlightMove}
+                onPointerLeave={clearSpotlight}
+                className="portfolio-spotlight pointer-surface relative rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5 hover:border-cyan-500/35 transition-all duration-300 group shadow-lg"
               >
                 {/* Header row: Number + Name + Description */}
                 <div className="mb-3">

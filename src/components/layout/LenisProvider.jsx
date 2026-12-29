@@ -12,7 +12,7 @@ export default function LenisProvider({ children }) {
       lenis?.destroy();
       lenis =
         desktop.matches && !reduced.matches
-          ? new Lenis({ autoRaf: true, lerp: 0.13, syncTouch: false })
+          ? new Lenis({ autoRaf: true, lerp: 0.095, syncTouch: false })
           : undefined;
     }
 

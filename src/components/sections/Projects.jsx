@@ -95,7 +95,7 @@ export default function Projects() {
           <img
             src="/projects-workspace.jpg"
             alt="Projects Workspace Studio"
-            className="w-full h-full object-cover object-[center_top] opacity-80"
+            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-80"
             loading="lazy"
           />
         </picture>
@@ -159,7 +159,8 @@ export default function Projects() {
               data-reveal
               onPointerMove={spotlightMove}
               onPointerLeave={clearSpotlight}
-              className="portfolio-spotlight relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65 backdrop-blur-xl shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
+              data-pointer-tilt
+              className="portfolio-spotlight pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65 backdrop-blur-xl shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
             >
               {/* Subtle card glow */}
               <div className="hidden md:block absolute -top-24 -right-24 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -264,7 +265,8 @@ export default function Projects() {
               style={{ "--reveal-delay": `${index * 65}ms` }}
               onPointerMove={spotlightMove}
               onPointerLeave={clearSpotlight}
-              className="portfolio-spotlight relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
+              data-pointer-tilt
+              className="portfolio-spotlight pointer-surface relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
             >
               {/* Card top bar */}
               <div>

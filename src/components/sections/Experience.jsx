@@ -1,3 +1,4 @@
+import { clearSpotlight, spotlightMove } from "../../lib/spotlight";
 import { motion } from "framer-motion";
 import EngineeringLab from "./EngineeringLab";
 import {
@@ -90,7 +91,7 @@ export default function Experience() {
           <img
             src="/experience-journey.jpg"
             alt="Late Night Developer Desk Journey"
-            className="w-full h-full object-cover object-[center_top] opacity-65"
+            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-65"
             loading="lazy"
           />
         </picture>
@@ -318,7 +319,11 @@ export default function Experience() {
           <div className="lg:col-span-5 space-y-6">
             {/* BENTO CARD 2: SELECTED WORK */}
             <div
-              className="rounded-2xl bg-zinc-950/75 backdrop-blur-xl border border-white/10 p-6 shadow-2xl relative overflow-hidden"
+              data-pointer-tilt
+              data-reveal
+              onPointerMove={spotlightMove}
+              onPointerLeave={clearSpotlight}
+              className="portfolio-spotlight pointer-surface rounded-2xl bg-zinc-950/75 backdrop-blur-xl border border-white/10 p-6 shadow-2xl relative overflow-hidden"
             >
               <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
                 <div className="flex items-center gap-2">

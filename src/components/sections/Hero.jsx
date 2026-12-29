@@ -59,14 +59,16 @@ export default function Hero() {
   const x = useSpring(pointerX, { stiffness: 145, damping: 25 });
   const y = useSpring(pointerY, { stiffness: 145, damping: 25 });
   const { scrollY } = useScroll();
-  const depth = useTransform(scrollY, [0, 800], [0, 64]);
+  const depth = useTransform(scrollY, [0, 900], [0, 145]);
+  const artLightX = useTransform(x, (value) => value * 1.65);
+  const artLightY = useTransform(y, (value) => value * 1.65);
   const reduced = useReducedMotion();
 
   function move(event) {
     if (reduced || event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
-    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 23);
-    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 16);
+    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 76);
+    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 52);
   }
 
   return (
@@ -93,7 +95,7 @@ export default function Hero() {
         />
 
         </motion.div>
-        <div className="workspace-light" aria-hidden="true" />
+        <motion.div className="workspace-light" aria-hidden="true" style={reduced ? undefined : { x: artLightX, y: artLightY }} />
         {/* Mobile atmospheric contrast overlay: ensures crisp text readability while preserving the desk & monitor glow */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:hidden pointer-events-none z-[1]" />
 
@@ -187,7 +189,8 @@ export default function Hero() {
                   whileHover={{ y: -4, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="portfolio-spotlight group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md border bg-slate-950/70 border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.25)] transform-gpu"
+                  data-pointer-tilt
+                  className="portfolio-spotlight pointer-surface group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-xl sm:rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden backdrop-blur-md border bg-slate-950/70 border-white/10 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.25)] transform-gpu"
                 >
                   {/* Top Row: Icon + Number */}
                   <div className="relative z-10 flex items-center justify-between mb-2 sm:mb-3">
