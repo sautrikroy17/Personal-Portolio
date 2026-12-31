@@ -2,9 +2,10 @@ import MobileSheetHandle from "./MobileSheetHandle";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, GitPullRequest, X } from "lucide-react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { mergedCounts, openSourceProjects, proofProjects, resumePath } from "../../lib/proof-work";
+import { latestMergedAt, mergedCounts, openSourceProjects, proofProjects, resumePath } from "../../lib/proof-work";
 import "./proof-drawer.css";
 import BeforeAfter from "./BeforeAfter";
+import CountUp from "./CountUp";
 import { copyEmailAddress, navigateTabs } from "../../lib/portfolio-actions";
 
 const tabHashes = {
@@ -17,6 +18,8 @@ const tabHashes = {
   headlamp: "#cncf/headlamp",
 };
 
+const categories = ["All", "Runtime", "Security", "UI", "Tests"];
+
 function tabFromHash(hash) {
   return Object.keys(tabHashes).find(tab => tabHashes[tab] === hash);
 }
@@ -26,8 +29,14 @@ export default function ProofDrawer() {
   const returnHash = useRef(null);
   const [active, setActive] = useState("overview");
   const [copyStatus, setCopyStatus] = useState("");
+  const [category, setCategory] = useState("All");
+  const counted = useRef(new Set());
   const reduced = useReducedMotion();
   const project = proofProjects.find(item => item.id === active);
+  const filtered = category === "All" ? project?.records : (project ? [project] : proofProjects)
+    .flatMap(item => item.records
+      .filter(record => record.categories.includes(category))
+      .map(record => ({ ...record, source: item.name })));
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -38,6 +47,7 @@ export default function ProofDrawer() {
         return;
       }
       setActive(tab);
+      setCategory("All");
       setCopyStatus("");
       if (!dialog.open) {
         if (scrollToExperience && location.hash.startsWith("#cncf")) {
@@ -72,6 +82,7 @@ export default function ProofDrawer() {
   function selectTab(tab) {
     if (location.hash !== tabHashes[tab]) history.replaceState(null, "", tabHashes[tab]);
     setActive(tab);
+    setCategory("All");
   }
 
   function closeDrawer() {
@@ -104,15 +115,27 @@ export default function ProofDrawer() {
             ))}
           </div>
         </LayoutGroup>
-        <div className="proof-body" key={active}>
-          {project ? (
-            <section style={{ "--proof-accent": project.accent }}>
-              <header className="proof-project-title"><h3>{project.name}</h3><p>{project.label}</p></header>
-              {project.records.map(record => (
+        <LayoutGroup id="proof-filters">
+          <div className="proof-tabs proof-filters" role="group" aria-label="Filter proof by topic" onKeyDown={navigateTabs}>
+            {categories.map(item => (
+              <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>
+                {category === item && <motion.span className="proof-tab-marker" layoutId="proof-filter-active" transition={reduced ? { duration: 0 } : { duration: .22, ease: [.22, 1, .36, 1] }} />}
+                {item}
+              </button>
+            ))}
+          </div>
+        </LayoutGroup>
+        <div className="proof-body" key={active + category}>
+          {filtered ? (
+            <section style={{ "--proof-accent": project?.accent }}>
+              {project && <header className="proof-project-title"><h3>{project.name}</h3><p>{project.label}</p></header>}
+              {!filtered.length && <p role="status">No {category.toLowerCase()} examples in this repository. Choose another topic or repository.</p>}
+              {filtered.map(record => (
                 <article key={record.title} className="proof-record">
+                  {!project && <p className="proof-label">{record.source}</p>}
                   <h4>{record.title}</h4>
                   <p>{record.problem}</p>
-                  {project.id === "raytrace" && record.title === "Linux shell exit attribution" && <BeforeAfter kind="raytrace" />}
+                  {record.title === "Linux shell exit attribution" && <BeforeAfter kind="raytrace" />}
                   <div className="proof-result"><Check size={16} /> <strong>{record.outcome}</strong></div>
                   <div className="proof-links">{record.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noreferrer">{label === "Release" ? label : "Merged PR " + label}<ArrowUpRight size={13} /></a>)}</div>
                 </article>
@@ -123,9 +146,10 @@ export default function ProofDrawer() {
               <h3>Sautrik Roy</h3>
               <p>SWE Intern at RayTrace · Open source contributor · B.Tech CSE, May 2029</p>
               <div className="proof-metrics">
-                <div><strong>{mergedCounts.raytrace + mergedCounts.evals}</strong><span>RayTrace merged PRs</span><small>{mergedCounts.raytrace} core + {mergedCounts.evals} evals</small></div>
-                <div><strong>{mergedCounts.cncf}</strong><span>Open-source PRs across {openSourceProjects.length} repositories</span><small>{openSourceProjects.map(item => item.name).join(", ")}</small></div>
+                <div data-hairline><span className="craft-glow" aria-hidden="true" /><strong><CountUp value={mergedCounts.raytrace + mergedCounts.evals} name="raytrace" seen={counted} /></strong><span>RayTrace merged PRs</span><small>{mergedCounts.raytrace} core + {mergedCounts.evals} evals</small></div>
+                <div data-hairline><span className="craft-glow" aria-hidden="true" /><strong><CountUp value={mergedCounts.cncf} name="open-source" seen={counted} /></strong><span>Open-source PRs across {openSourceProjects.length} repositories</span><small>{openSourceProjects.map(item => item.name).join(", ")}</small></div>
               </div>
+              {latestMergedAt && <p className="proof-last-merge">Latest merge <time dateTime={latestMergedAt}>{new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "Asia/Kolkata" }).format(new Date(latestMergedAt))}</time></p>}
               <p className="proof-label">Highlights</p>
               <div className="proof-summary-list">
                 <button type="button" onClick={() => selectTab("raytrace")}>Correct shell exit attribution <strong>0/12 → 12/12</strong><ArrowUpRight size={15} /></button>

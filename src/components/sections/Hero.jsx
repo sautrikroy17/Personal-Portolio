@@ -13,7 +13,7 @@ export default function Hero() {
           100% luminous, crystal-clear workspace scene on the right
           ========================================================================= */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="workspace-depth">
+        <div className="workspace-depth" data-parallax="hero">
         <img
           src="/hero-workspace.webp?v=2"
           width="1376"

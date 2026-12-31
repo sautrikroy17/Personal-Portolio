@@ -55,3 +55,24 @@
 .proof-drawer :is(a,button):focus-visible { outline: 2px solid #8ed1ff; outline-offset: 2px; }
 @media (max-width: 500px) { .proof-summary-list button { font-size: .76rem; } .proof-tabs button { padding-inline: 8px; } }
 @media (prefers-reduced-motion: reduce) { .proof-drawer[open], .proof-body { animation: none; } }
+
+.proof-filters { padding-block: 8px; }
+.proof-filters button { font-size: .75rem; padding-inline: 8px; }
+.proof-filters .proof-tab-marker { border-radius: 999px; }
+.proof-overview > .proof-last-merge { margin: -4px 0 12px; font-size: .75rem; }
+.proof-metrics > div { position: relative; }
+.proof-metrics strong .craft-count {
+  display: inline-grid;
+  font-size: inherit;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.proof-metrics strong .craft-count :is(.craft-count-value, .craft-count-size) {
+  grid-area: 1 / 1;
+  font: inherit;
+}
+.craft-count-size { visibility: hidden; }
+.recruiter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.recruiter-summary button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid #7d9abc36; border-radius: 8px; color: #a3c7f9; font-size: .78rem; }
+.recruiter-summary button:focus-visible { outline: 2px solid #8ed1ff; outline-offset: 2px; }
+.recruiter-summary span { color: #9dddbb; font-size: .75rem; }

@@ -19,9 +19,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
-import { copyEmailAddress } from "../../lib/portfolio-actions";
+import { copyEmailAddress, copyRecruiterSummary } from "../../lib/portfolio-actions";
 
 export default function Contact() {
+  const [summaryFeedback, setSummaryFeedback] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
   const [formData, setFormData] = useState({
@@ -139,7 +140,7 @@ export default function Contact() {
                 <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                   CONTACT
                 </span>
-                <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
+                <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 Get in{" "}
@@ -158,6 +159,12 @@ export default function Contact() {
           <p className="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
             Open for Summer 2027 SWE, Backend, Observability &amp; AI Agent internships (Remote · Chennai · Bengaluru).
           </p>
+          <div className="recruiter-summary">
+            <button type="button" onClick={async () => setSummaryFeedback(await copyRecruiterSummary())}>
+              <Copy size={15} aria-hidden="true" /> Copy 3-line summary
+            </button>
+            <span role="status" aria-live="polite">{summaryFeedback}</span>
+          </div>
         </div>
 
         {/* =========================================================================

@@ -1,5 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
+import { craftEase, trackHairlines } from "./lib/craft-motion";
 import "./motion-polish.css";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
@@ -16,6 +17,7 @@ import MobileQuickActions from "./components/ui/MobileQuickActions";
 import Footer from "./components/layout/Footer";
 
 function App() {
+  useEffect(trackHairlines, []);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -36,7 +38,7 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="user" transition={{ type: "tween", ease: craftEase }}>
       <div className="relative min-h-screen font-sans text-slate-100 selection:bg-cyan-500/30 bg-slate-950 flex flex-col overflow-x-clip">
         <CommandPalette />
         <ProofDrawer />

@@ -547,3 +547,140 @@ body:has(.recruiter-command-dialog[open]) { overflow: hidden; }
     to { translate: 0 0; }
   }
 }
+
+:root { --craft-ease: cubic-bezier(.22, 1, .36, 1); }
+
+:root *, :root *::before, :root *::after {
+  transition-property: transform, translate, rotate, scale, opacity, clip-path !important;
+  transition-timing-function: var(--craft-ease) !important;
+  animation-timing-function: var(--craft-ease) !important;
+}
+
+.scroll-hairline {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(90deg, #72bed6, #7c83ce);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.portfolio-scroll-ring {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition-duration: 220ms;
+}
+
+.portfolio-scroll-ring[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-ring-fill { clip-path: polygon(50% 50%, 50% 0%, 50% 0%); }
+
+.craft-glow { display: none; }
+
+@media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-parallax="projects"] { display: block; position: absolute; inset: -14px 0; }
+  [data-parallax] { transform: translate3d(0, var(--parallax-y, 0px), 0); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .craft-glow {
+    position: absolute;
+    display: block;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition-duration: 200ms;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .craft-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #9bd4ee90, transparent 68%);
+    transform: translate3d(calc(var(--mx, 0px) - 100px), calc(var(--my, 0px) - 100px), 0);
+  }
+
+  [data-glowing="true"]:hover > .craft-glow { opacity: 1; }
+  [data-glowing="true"]:hover > .craft-glow::after { will-change: transform; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hairline, .scroll-ring-fill { display: none; }
+  .portfolio-scroll-ring { transform: none; }
+}
+
+.project-preview-dialog[data-project-morph][open] { animation: none; transform-origin: top left; }
+:root[data-project-transition] { view-transition-name: none; }
+.project-shared-element { view-transition-name: selected-project; }
+
+::view-transition-group(selected-project) {
+  left: var(--morph-left);
+  top: var(--morph-top);
+  transform-origin: top left;
+  animation-name: selected-project-morph;
+}
+
+@keyframes selected-project-morph {
+  from { transform: var(--morph-from); }
+  to { transform: none; }
+}
+
+::view-transition-old(selected-project), ::view-transition-new(selected-project) {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+::view-transition-group(selected-project),
+::view-transition-old(selected-project),
+::view-transition-new(selected-project) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--craft-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(selected-project),
+  ::view-transition-old(selected-project),
+  ::view-transition-new(selected-project) { animation-duration: 0s; }
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  [data-project-preview] { cursor: pointer; }
+}
+
+.hover-preview { display: none; }
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-featured-preview] { isolation: isolate; }
+  .hover-preview {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition-duration: 300ms;
+  }
+  .hover-preview[data-ready="true"] { opacity: 1; }
+  .hover-preview :is(video, img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .hover-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 70%, #03081455); }
+  [data-featured-preview] > .hover-preview { inset: 0 0 0 28%; z-index: -1; }
+  [data-featured-preview] > .hover-preview[data-ready="true"] { opacity: .26; }
+  [data-featured-preview] > .hover-preview::after { background: linear-gradient(90deg, #070c16 2%, transparent 100%); }
+  [data-featured-preview] > .hover-preview img { transform: scale(1.035); animation: hover-still-in 600ms both; }
+  [data-project-preview]:hover .project-preview-trigger > img { scale: 1.025; }
+  @keyframes hover-still-in { from { transform: scale(1); } to { transform: scale(1.035); } }
+}

@@ -2,7 +2,7 @@ import MobileSheetHandle from "./MobileSheetHandle";
 import { useState, useEffect, useRef } from "react";
 import { Search, Home, Code, Zap, Briefcase, Mail, Download, Terminal, Copy, GitPullRequest } from "lucide-react";
 import { contactEmail, openProof, resumePath } from "../../lib/proof-work";
-import { copyEmailAddress, openResume } from "../../lib/portfolio-actions";
+import { copyEmailAddress, copyRecruiterSummary, openResume } from "../../lib/portfolio-actions";
 
 function GithubIcon(props) {
   return (
@@ -75,6 +75,7 @@ export default function CommandPalette() {
   const commands = [
     { id: "overview", name: "Recruiter mode · 30-second overview", icon: GitPullRequest, action: () => showProof("overview") },
     { id: "download", name: "Download Resume (PDF)", icon: Download, action: downloadResume },
+    { id: "summary", name: "Copy 3-line summary", icon: Copy, action: async () => setFeedback(await copyRecruiterSummary()) },
     { id: "email", name: "Copy email · " + contactEmail, icon: Copy, action: copyEmail },
     { id: "raytrace", name: "RayTrace · merged work", icon: GitPullRequest, action: () => showProof("raytrace") },
     { id: "cncf", name: "CNCF · Open-source contributions", icon: GitPullRequest, action: () => showProof("prometheus") },
@@ -171,7 +172,7 @@ export default function CommandPalette() {
                 })
               )}
             </div>
-            {feedback && <p role="status" className="px-4 py-2 text-sm text-emerald-300">{feedback}</p>}
+            <p role="status" aria-live="polite" className="text-sm text-emerald-300 not-empty:px-4 not-empty:py-2">{feedback}</p>
             <div className="px-4 py-3 border-t border-white/10 bg-zinc-950/50 flex items-center justify-between text-xs text-zinc-500">
               <div className="flex items-center space-x-4">
                 <span className="flex items-center"><kbd className="mr-1 font-mono">↑↓</kbd> to navigate</span>

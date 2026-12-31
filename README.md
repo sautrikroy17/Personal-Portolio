@@ -53,3 +53,14 @@ To run this project locally, follow these steps:
 
 ---
 > Engineered with ❤️ by Sautrik Roy.
+
+### Optional project hover clips
+
+Drop muted, 5–8 second WebM recordings in `public/previews/` as `loop.webm`,
+`sentinel.webm`, `legacy-lens.webm`, and optionally `quizzify.webm`. Rebuild the site
+to pick up the available files. Missing clips use the existing still previews and
+make no video requests.
+
+`stats.json` is the offline snapshot. `GH_TOKEN` can be used with
+`node scripts/update-stats.mjs` to refresh it. The daily Pages workflow
+retains the committed snapshot if GitHub returns a rate limit or incomplete results.

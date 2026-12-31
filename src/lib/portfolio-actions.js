@@ -1,4 +1,4 @@
-import { contactEmail } from "./proof-work";
+import { contactEmail, mergedCounts, openSourceProjects } from "./proof-work";
 
 export async function copyEmailAddress(email = contactEmail) {
   let copied = false;
@@ -28,4 +28,18 @@ export function navigateTabs(event) {
     (focused + (event.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
   buttons[index].focus();
   buttons[index].click();
+}
+
+export async function copyRecruiterSummary() {
+  const summary = [
+    "Sautrik Roy — SWE Intern @ RayTrace Inc.",
+    `${mergedCounts.raytrace + mergedCounts.evals} merged RayTrace PRs · ${mergedCounts.cncf} merged CNCF & Grafana PRs across ${openSourceProjects.length} repos · SIH 2026 Top 100`,
+    "https://sautrikroy.me · https://github.com/sautrikroy17 · https://sautrikroy.me/resume.pdf",
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(summary);
+    return "Copied";
+  } catch {
+    return "Clipboard unavailable";
+  }
 }

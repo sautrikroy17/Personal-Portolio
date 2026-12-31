@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { morphProject } from "../../lib/project-transition";
+import HoverPreview from "../ui/HoverPreview";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import BeforeAfter from "../ui/BeforeAfter";
 import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -120,7 +123,7 @@ function ProjectsHeading({ className }) {
         <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
           WORK
         </span>
-        <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
+        <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
       </div>
 
       {/* Main Headline */}
@@ -147,10 +150,11 @@ export default function Projects() {
   const railRef = useRef(null);
   const [activeCard, setActiveCard] = useState(0);
   const reduced = useReducedMotion();
+  const originRef = useRef(null);
+  const transitioning = useRef(false);
   const preview = previewProjects[previewIndex];
 
-  function updateActiveCard(event) {
-    const rail = event.currentTarget;
+  function updateActiveCard(rail) {
     const start = rail.getBoundingClientRect().left;
     const cards = rail.querySelectorAll(".project-rail-card");
     let nearest = 0;
@@ -165,6 +169,22 @@ export default function Projects() {
     setActiveCard(nearest);
   }
 
+  useEffect(() => {
+    const rail = railRef.current;
+    let frame = 0;
+    function scroll() {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveCard(rail);
+      });
+    }
+    rail.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      rail.removeEventListener("scroll", scroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   function scrollToCard(index) {
     const rail = railRef.current;
     const card = rail.querySelectorAll(".project-rail-card")[index];
@@ -172,9 +192,34 @@ export default function Projects() {
     rail.scrollTo({ left, behavior: reduced ? "instant" : "smooth" });
   }
 
-  function openPreview(index) {
-    setPreviewIndex(index);
-    previewRef.current.showModal();
+  async function togglePreview(open, index, trigger) {
+    if (transitioning.current) return;
+    const dialog = previewRef.current;
+    if (open === dialog.open) return;
+    if (open) originRef.current = trigger.closest("[data-project-preview]");
+    transitioning.current = true;
+    const commit = () => {
+      if (open && !dialog.open) {
+        flushSync(() => setPreviewIndex(index));
+        dialog.showModal();
+      } else if (!open && dialog.open) {
+        dialog.close();
+      }
+    };
+    try {
+      await morphProject(originRef.current, dialog, open, commit);
+    } catch {
+      commit();
+    } finally {
+      transitioning.current = false;
+    }
+  }
+
+  function previewFromCard(event) {
+    if (!matchMedia("(min-width: 768px) and (pointer: fine)").matches ||
+        event.target.closest("a, button") || !window.getSelection()?.isCollapsed) return;
+    const card = event.target.closest("[data-project-preview]");
+    if (card) togglePreview(true, Number(card.dataset.projectPreview), card);
   }
 
   function stepPreview(delta) {
@@ -188,7 +233,7 @@ export default function Projects() {
           Tuned with object-top and smooth top/bottom blends for continuous flow
           ========================================================================= */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <picture>
+        <picture data-parallax="projects">
           <source srcSet="/projects-workspace.webp" type="image/webp" />
           <img
             src="/projects-workspace.jpg"
@@ -217,7 +262,7 @@ export default function Projects() {
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ProjectsHeading className="mobile-project-heading" />
-        <div className="project-rail" id="project-rail" ref={railRef} onScroll={updateActiveCard}>
+        <div className="project-rail" id="project-rail" ref={railRef} onClick={previewFromCard}>
           {/* =========================================================================
               TOP ROW: Selected Work Headline + Featured Project (Loop)
               ========================================================================= */}
@@ -229,12 +274,16 @@ export default function Projects() {
             <div className="project-rail-card project-rail-featured lg:col-span-7">
               <div
                 data-reveal
+                data-hairline
+                data-project-preview={0}
+                data-featured-preview
 
 
 
                 className="pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65  shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
               >
-                {/* Subtle card glow */}
+                <span className="craft-glow" aria-hidden="true" />
+                <HoverPreview clip="loop.webm" still={featuredProject.image} />
 
                 {/* Tag / Header */}
                 <div className="flex items-center gap-3 mb-4">
@@ -279,7 +328,7 @@ export default function Projects() {
                 {/* Loop Project Image Preview (Mobile & Tablet - Desktop is preserved as requested) */}
                 <button
                   type="button"
-                  onClick={() => openPreview(0)}
+                  onClick={event => togglePreview(true, 0, event.currentTarget)}
                   aria-label={"Preview " + featuredProject.title}
                   className="project-preview-trigger w-full block lg:hidden relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mb-6"
                 >
@@ -321,7 +370,7 @@ export default function Projects() {
                     <GithubIcon className="w-4 h-4" />
                     <span className="text-xs">GitHub</span>
                   </a>
-                  <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={() => openPreview(0)} aria-label={"Preview " + featuredProject.title}>
+                  <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={event => togglePreview(true, 0, event.currentTarget)} aria-label={"Preview " + featuredProject.title}>
                     Preview <ArrowRight size={15} />
                   </button>
                 </div>
@@ -338,6 +387,8 @@ export default function Projects() {
                 key={project.number}
                 id={project.title === "Sentinel" ? "project-sentinel" : undefined}
                 data-project={project.number}
+                data-hairline
+                data-project-preview={index + 1}
                 data-reveal
                 style={{ "--reveal-delay": `${index * 65}ms` }}
 
@@ -345,6 +396,7 @@ export default function Projects() {
 
                 className="project-rail-card pointer-surface relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75  p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
               >
+                <span className="craft-glow" aria-hidden="true" />
                 {/* Card top bar */}
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
@@ -410,7 +462,7 @@ export default function Projects() {
                 {/* Real Project Image Preview Container */}
                 <button
                   type="button"
-                  onClick={() => openPreview(index + 1)}
+                  onClick={event => togglePreview(true, index + 1, event.currentTarget)}
                   aria-label={"Preview " + project.title}
                   className="project-preview-trigger w-full block relative rounded-xl md:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mt-auto"
                 >
@@ -419,9 +471,10 @@ export default function Projects() {
                     width={project.imageWidth}
                     height={project.imageHeight}
                     alt={project.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-700"
                     loading="lazy"
                   />
+                  <HoverPreview clip={["quizzify.webm", "sentinel.webm", "legacy-lens.webm"][index]} />
                   <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3">
                     <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
                       <ExternalLink className="w-3 h-3 text-sky-400" />
@@ -515,7 +568,11 @@ export default function Projects() {
         className="project-preview-dialog"
         aria-labelledby="preview-title"
         data-lenis-prevent
-        onClick={event => { if (event.currentTarget === event.target) previewRef.current.close(); }}
+        onClick={event => { if (event.currentTarget === event.target) togglePreview(false); }}
+        onCancel={event => {
+          event.preventDefault();
+          togglePreview(false);
+        }}
         onKeyDown={event => {
           if (event.defaultPrevented) return;
           if (event.key === "ArrowLeft") stepPreview(-1);
@@ -529,7 +586,7 @@ export default function Projects() {
               <span aria-live="polite">{previewIndex + 1} / {previewProjects.length}</span>
               <button type="button" onClick={() => stepPreview(1)} aria-label="Next project"><ChevronRight size={18} /></button>
             </div>
-            <button type="button" onClick={() => previewRef.current.close()} aria-label="Close project preview" autoFocus><X size={20} /></button>
+            <button type="button" onClick={() => togglePreview(false)} aria-label="Close project preview" autoFocus><X size={20} /></button>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

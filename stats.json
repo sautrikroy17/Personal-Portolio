@@ -1,0 +1,12 @@
+{
+  "repos": {
+    "RayTrace-Inc/RayTrace": 142,
+    "RayTrace-Inc/raytrace-evals": 6,
+    "kubernetes-sigs/headlamp": 4,
+    "jaegertracing/jaeger-ui": 3,
+    "prometheus/prometheus": 1,
+    "open-telemetry/opentelemetry-js": 1,
+    "grafana/scenes": 1
+  },
+  "latestMergedAt": "2026-12-31T04:23:08Z"
+}

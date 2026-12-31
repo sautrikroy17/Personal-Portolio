@@ -1,9 +1,20 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
+const stats = JSON.parse(readFileSync(new URL("./stats.json", import.meta.url), "utf8"));
+const { "RayTrace-Inc/RayTrace": core, "RayTrace-Inc/raytrace-evals": evals, ...openSource } = stats.repos;
+const cncf = Object.values(openSource).reduce((sum, count) => sum + count, 0);
+
+const previews = new URL("./public/previews/", import.meta.url);
+const clips = existsSync(previews) ? readdirSync(previews).filter(file => /^[a-z-]+\.webm$/.test(file)) : [];
+
 export default defineConfig({
+  define: {
+    "import.meta.env.VITE_PREVIEW_FILES": JSON.stringify(clips.join(",")),
+  },
   build: {
     rolldownOptions: {
       output: {
@@ -20,5 +31,12 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
+    {
+      name: "portfolio-stats-meta",
+      transformIndexHtml(html) {
+        return html.replaceAll("__RAYTRACE_MERGED__", String(core + evals))
+          .replaceAll("__OPEN_SOURCE_MERGED__", String(cncf));
+      },
+    },
   ],
 })
