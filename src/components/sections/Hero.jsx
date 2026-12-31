@@ -44,12 +44,12 @@ export default function Hero() {
           {/* Open, Minimalist & Unboxed Status Line */}
           <div className="pt-1">
             <div className="flex flex-col items-start gap-2">
-              <span className="text-xs sm:text-sm font-semibold tracking-tight text-zinc-200">
+              <span className="text-xs sm:text-sm font-semibold tracking-tight text-zinc-200 lg:text-[15px]/5 lg:font-medium lg:text-white/90">
                 SWE Intern @ RayTrace · CNCF &amp; Grafana Contributor ({mergedCounts.cncf} merged PRs) · B.Tech CSE ’29
               </span>
               <div className="inline-flex items-center gap-1.5 ml-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-emerald-300 uppercase ">
+                <span className="text-[10px] sm:text-[11px] lg:text-[12px]/[16.5px] font-mono font-semibold tracking-wider text-emerald-300 uppercase ">
                   OPEN TO SUMMER 2027 SWE / AI AGENT ROLES
                 </span>
               </div>
