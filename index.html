@@ -22,7 +22,7 @@
           }
           try { sessionStorage.setItem("sr-intro-seen", "1"); } catch {}
 
-          const cleanup = setTimeout(() => opening.remove(), 640);
+          const cleanup = setTimeout(() => opening.remove(), 580);
           opening.addEventListener("animationend", event => {
             if (event.target !== opening) return;
             clearTimeout(cleanup);
