@@ -196,3 +196,11 @@
   opacity: 0;
   animation: wordReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Keep the first-render metrics stable if a font misses the startup deadline. */
+:root[data-font-fallback] {
+  --font-sans: system-ui, sans-serif;
+}
+:root[data-font-fallback] .font-display {
+  font-family: system-ui, sans-serif;
+}
