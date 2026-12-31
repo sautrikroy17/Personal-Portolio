@@ -4,32 +4,76 @@
     <meta charset="UTF-8" />
     <script>
       (() => {
-        let seen = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        try {
-          seen ||= sessionStorage.getItem("sr-intro-seen") === "1";
-        } catch {}
-        if (seen) document.documentElement.classList.add("sr-intro-skipped");
+        const root = document.documentElement;
+        const motion = matchMedia("(prefers-reduced-motion: reduce)");
+        const handoffAt = 580;
+        const duration = 920;
+        let skip = motion.matches || Boolean(location.hash);
+        let opening;
+        let deadline;
+        let handoffTimer;
+        try { skip ||= sessionStorage.getItem("sr-intro-seen") === "1"; } catch {}
+        if (skip) root.classList.add("sr-intro-skipped");
 
-        // Start the deadline as soon as the mark is parsed, even if the app CSS is loading.
-        const introObserver = new MutationObserver(() => {
-          const opening = document.getElementById("sr-opening");
+        function finish() {
+          skip = true;
+          root.classList.add("sr-intro-skipped");
+          root.classList.remove("sr-intro-handoff");
+          clearTimeout(deadline);
+          clearTimeout(handoffTimer);
+          opening?.remove();
+          window.removeEventListener("pointerdown", finish, true);
+          window.removeEventListener("click", finish, true);
+          window.removeEventListener("keydown", finish, true);
+          window.removeEventListener("hashchange", finish);
+          window.removeEventListener("pagehide", finish);
+          motion.removeEventListener("change", finish);
+        }
+
+        const observer = new MutationObserver(() => {
+          opening = document.getElementById("sr-opening");
           if (!opening) return;
-          introObserver.disconnect();
-
-          if (seen) {
-            opening.remove();
+          observer.disconnect();
+          if (skip) {
+            finish();
             return;
           }
-          try { sessionStorage.setItem("sr-intro-seen", "1"); } catch {}
 
-          const cleanup = setTimeout(() => opening.remove(), 580);
-          opening.addEventListener("animationend", event => {
-            if (event.target !== opening) return;
-            clearTimeout(cleanup);
-            opening.remove();
-          });
+          try { sessionStorage.setItem("sr-intro-seen", "1"); } catch {}
+          const started = performance.now();
+          const curtain = opening.querySelector(".sr-curtain");
+          const mark = opening.querySelector(".sr-flight");
+          opening.classList.add("sr-playing");
+          curtain.addEventListener("animationend", finish, { once: true });
+          deadline = setTimeout(finish, duration + 25);
+          handoffTimer = setTimeout(() => {
+            const destination = document.querySelector("[data-sr-destination] > :first-child");
+            if (!destination) return;
+            const from = mark.getBoundingClientRect();
+            const to = destination.getBoundingClientRect();
+            const remaining = duration - (performance.now() - started);
+            if (!from.width || !to.width || remaining <= 0) return;
+            const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+            const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+            const scale = Math.min(to.width / from.width, to.height / from.height);
+            root.classList.add("sr-intro-handoff");
+            mark.animate([
+              { transform: "none", opacity: 1, offset: 0 },
+              { opacity: 1, offset: .76 },
+              { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`, opacity: 0, offset: 1 },
+            ], { duration: remaining, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+          }, handoffAt);
         });
-        introObserver.observe(document.documentElement, { childList: true, subtree: true });
+        observer.observe(root, { childList: true, subtree: true });
+
+        if (!skip) {
+          window.addEventListener("pointerdown", finish, { capture: true, passive: true });
+          window.addEventListener("click", finish, { capture: true, passive: true });
+          window.addEventListener("keydown", finish, { capture: true });
+          window.addEventListener("hashchange", finish);
+          window.addEventListener("pagehide", finish);
+          motion.addEventListener("change", finish);
+        }
       })();
     </script>
     <!-- Favicons & App Icons (Official SR Logo) -->
@@ -74,47 +118,68 @@
     <link rel="preload" href="/hero-workspace.webp?v=2" as="image" fetchpriority="high" type="image/webp" />
     <style>
       #sr-opening {
+        --sr-ease: cubic-bezier(0.22, 1, 0.36, 1);
         position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
-        background: radial-gradient(ellipse at 50% 45%, #111d33 0%, #080b13 43%, #04060a 80%);
-        color: white; pointer-events: none;
-        animation: sr-opening-exit 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        pointer-events: none;
       }
-      #sr-opening .sr-lockup {
-        width: min(330px, 77vw); text-align: center;
-        animation: sr-lockup-in 290ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      .sr-curtain {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 50% 47%, #101a2d 0%, #060911 58%);
       }
-      #sr-opening .sr-mark {
-        display: inline-flex; align-items: baseline; justify-content: center;
-        font: 900 clamp(100px, 12vw, 165px)/.95 system-ui, sans-serif;
-        letter-spacing: -.035em;
-        color: #f4f7ff;
+      .sr-flight {
+        position: relative; width: clamp(145px, 17vw, 215px);
       }
-      #sr-opening .sr-dot {
-        background: #65d9ff; width: .105em; height: .105em; display: inline-block;
-        margin-left: .14em; border-radius: 2px; box-shadow: 0 0 24px #65d9ff50;
-        animation: sr-dot-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      #sr-opening .sr-symbol { display: block; width: 100%; height: auto; overflow: visible; }
+      .sr-line {
+        position: absolute; top: calc(100% + 24px); left: -17%; right: -17%; height: 1px;
+        background: linear-gradient(90deg, transparent, #83d7f890 48%, #99a6f370 68%, transparent);
       }
-      #sr-opening .sr-opening-line {
-        width: 100%; height: 1px; margin: 23px auto 14px;
-        background: linear-gradient(90deg, transparent, #65d9ff80, #8c8eea80, transparent);
-        transform-origin: center;
-        animation: sr-opening-mark 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      .sr-playing .sr-curtain { animation: sr-curtain 920ms var(--sr-ease) both; }
+      .sr-playing .sr-symbol { animation: sr-settle 260ms var(--sr-ease) 320ms both; }
+      .sr-playing .sr-letter { animation: sr-ink 280ms var(--sr-ease) both; }
+      .sr-playing .sr-letter-r { animation-delay: 40ms; }
+      .sr-playing .sr-dot { animation: sr-dot 115ms var(--sr-ease) 205ms both; }
+      .sr-playing .sr-line {
+        animation: sr-line-in 260ms var(--sr-ease) 320ms both, sr-line-out 125ms var(--sr-ease) 580ms forwards;
       }
-      #sr-opening .sr-name {
-        font: 600 11px/1.5 system-ui, sans-serif; letter-spacing: .36em;
-        color: #b9cbe1; text-transform: uppercase;
+      .sr-playing .sr-mark-container { animation: sr-mark-out 340ms var(--sr-ease) 580ms both; }
+      .sr-intro-handoff #sr-opening .sr-mark-container { animation: none; }
+      .sr-intro-handoff [data-sr-destination] > :first-child {
+        animation: sr-logo-arrive 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      @keyframes sr-lockup-in { from { transform: translateY(9px) scale(.97); opacity: .15; } to { transform: none; opacity: 1; } }
-      @keyframes sr-dot-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
-      @keyframes sr-opening-mark { from { transform: scaleX(.04); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
-      @keyframes sr-opening-exit { 0%, 65% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+      .sr-intro-handoff [data-sr-destination]:focus > :first-child { animation: none; }
+      .sr-intro-handoff #top .hero-intro > :first-child, .sr-intro-handoff #top h1 {
+        animation: sr-hero-arrive 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes sr-ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+      @keyframes sr-dot { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes sr-settle { from { transform: scale(.985); } to { transform: scale(1); } }
+      @keyframes sr-line-in { from { transform: scaleX(.16); opacity: .35; } to { transform: scaleX(1); opacity: .8; } }
+      @keyframes sr-line-out { to { opacity: 0; } }
+      @keyframes sr-curtain {
+        0%, 63.043% { opacity: 1; clip-path: inset(0); }
+        100% { opacity: 0; clip-path: inset(0 0 100%); }
+      }
+      @keyframes sr-mark-out { to { opacity: 0; transform: translateY(-18px); } }
+      @keyframes sr-logo-arrive { 0%, 66% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes sr-hero-arrive { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: none; } }
       html.sr-intro-skipped #sr-opening { display: none; }
       @media (prefers-reduced-motion: reduce) { #sr-opening { display: none; } }
     </style>
   </head>
   <body>
     <div id="sr-opening" aria-hidden="true">
-      <div class="sr-lockup"><div class="sr-mark">SR<span class="sr-dot"></span></div><div class="sr-opening-line"></div><div class="sr-name">Sautrik Roy</div></div>
+      <div class="sr-curtain"></div>
+      <div class="sr-flight">
+        <div class="sr-mark-container">
+          <svg class="sr-symbol" viewBox="0 0 204 100" width="204" height="100" fill="none">
+            <path class="sr-letter" fill="#f4f7ff" d="M46 7c-24 0-38 12-38 29 0 17 11 23 32 28l11 3c8 2 12 4 12 9 0 6-6 10-17 10-13 0-21-5-23-14H4c1 20 17 31 42 31 24 0 39-11 39-29 0-16-11-24-32-29l-11-3c-9-2-13-4-13-9 0-6 6-9 16-9 11 0 18 4 20 12h19C82 18 68 7 46 7Z" transform="translate(0 -5)" />
+            <path class="sr-letter sr-letter-r" fill="#f4f7ff" fill-rule="evenodd" d="M98 4h38c22 0 35 11 35 29 0 13-7 22-18 27l21 36h-24l-18-32h-13v32H98Zm21 18v25h16c10 0 15-5 15-13s-5-12-15-12Z" />
+            <rect class="sr-dot" x="185" y="80" width="16" height="16" rx="2.5" fill="#5cdbff" />
+          </svg>
+        </div>
+        <div class="sr-line"></div>
+      </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

@@ -69,6 +69,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center z-[70] outline-none select-none group shrink-0"
             aria-label="Sautrik Roy Homepage"
+            data-sr-destination
           >
             <SRLogo />
           </a>
