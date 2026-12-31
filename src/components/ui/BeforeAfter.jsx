@@ -14,6 +14,36 @@ const comparisons = {
     source: "https://github.com/RayTrace-Inc/RayTrace/pull/991",
     label: "Live A/B validation · PR #991",
   },
+  quizzify: {
+    heading: "Browser document compatibility",
+    unit: "PDF extraction in Safari",
+    states: [
+      { value: "Extraction error", detail: "Safari could throw an undefined-function error during PDF extraction.", explanation: "The document workflow encountered a ReadableStream compatibility issue." },
+      { value: "Compatibility path", detail: "Install the async-iterator polyfill before importing PDF.js.", explanation: "The browser extracts readable PDF text using the compatible worker configuration. This comparison is grounded in the code change." },
+    ],
+    source: "https://github.com/sautrikroy17/Quizzify/commit/dc713f9503c1a99f28818d305a160c4376a4592b",
+    label: "Safari compatibility fix · source diff",
+  },
+  sentinel: {
+    heading: "Offline queue acknowledgement",
+    unit: "Partial batch failure",
+    states: [
+      { value: "Whole batch cleared", detail: "A successful batch response could remove every submitted mutation.", explanation: "A failed item could be dropped even when the request itself succeeded." },
+      { value: "Failed write retained", detail: "Acknowledge only entries reported as synced.", explanation: "IndexedDB integration tests verify that failed entries remain queued and that account changes do not replay other owners' writes." },
+    ],
+    source: "https://github.com/sautrikroy17/Sentinel_SIH/blob/894ad5b53466288c3b791e297c436ec86f998553/client/tests/offline.integration.test.js#L32-L54",
+    label: "Offline queue integration tests",
+  },
+  legacy: {
+    heading: "Read-only query enforcement",
+    unit: "Database write requests",
+    states: [
+      { value: "Missing policy guard", detail: "The MySQL route executed submitted SQL directly after stripping comments.", explanation: "The MongoDB aggregation route also passed the supplied pipeline to the driver." },
+      { value: "Writes rejected", detail: "Validate SQL and MongoDB operations before they reach the drivers.", explanation: "Integration tests verify reads and rejected writes across SQLite, MySQL and MongoDB." },
+    ],
+    source: "https://github.com/sautrikroy17/LegacyLens-2.O/blob/391dadc67484407d7127e1b81d8fb75e0e4f93de/tests/routes.test.ts#L14-L54",
+    label: "Read-only database integration tests",
+  },
   loop: {
     heading: "Playback races & PWA icon assets",
     unit: "Combined size of three PWA icons",
@@ -48,7 +78,7 @@ export default function BeforeAfter({ kind }) {
       </div>
       <div className="comparison-result" aria-live="polite" data-after={state === 1}>
         <div className="comparison-value"><strong>{result.value}</strong><span>{comparison.unit}</span></div>
-        <div className="comparison-meter" aria-hidden="true"><span style={{ transform: "scaleX(" + result.ratio + ")" }} /></div>
+        {typeof result.ratio === "number" && <div className="comparison-meter" aria-hidden="true"><span style={{ transform: "scaleX(" + result.ratio + ")" }} /></div>}
         <div key={state} className="comparison-detail"><p>{result.detail}</p><p>{result.explanation}</p></div>
       </div>
       <a href={comparison.source} target="_blank" rel="noreferrer" className="comparison-source">{comparison.label} ↗</a>

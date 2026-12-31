@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { morphProject } from "../../lib/project-transition";
 import HoverPreview from "../ui/HoverPreview";
+import CaseStudyMedia from "../ui/CaseStudyMedia";
+import ProjectWorkflow from "../ui/ProjectWorkflow";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import BeforeAfter from "../ui/BeforeAfter";
 import { ExternalLink, ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -83,6 +85,8 @@ const secondaryProjects = [
 ];
 
 const previewProjects = [featuredProject, ...secondaryProjects];
+const previewClips = ["loop.webm", "quizzify.webm", "sentinel.webm", "legacy-lens.webm"];
+const comparisonKinds = ["loop", "quizzify", "sentinel", "legacy"];
 
 function ProjectOutcome({ project }) {
   const lastSpace = project.outcome.lastIndexOf(" ");
@@ -146,6 +150,8 @@ function ProjectsHeading({ className }) {
 
 export default function Projects() {
   const [previewIndex, setPreviewIndex] = useState(0);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewStart, setPreviewStart] = useState(0);
   const previewRef = useRef(null);
   const railRef = useRef(null);
   const [activeCard, setActiveCard] = useState(0);
@@ -197,13 +203,20 @@ export default function Projects() {
     const dialog = previewRef.current;
     if (open === dialog.open) return;
     if (open) originRef.current = trigger.closest("[data-project-preview]");
+    const playbackTime = open ? originRef.current?.querySelector("video")?.currentTime ?? 0 : 0;
     transitioning.current = true;
     const commit = () => {
       if (open && !dialog.open) {
-        flushSync(() => setPreviewIndex(index));
+        flushSync(() => {
+          setPreviewIndex(index);
+          setPreviewStart(playbackTime);
+          setPreviewOpen(true);
+        });
         dialog.showModal();
       } else if (!open && dialog.open) {
+        dialog.querySelector("video")?.pause();
         dialog.close();
+        setPreviewOpen(false);
       }
     };
     try {
@@ -223,6 +236,9 @@ export default function Projects() {
   }
 
   function stepPreview(delta) {
+    previewRef.current.querySelector("video")?.pause();
+    previewRef.current.scrollTop = 0;
+    setPreviewStart(0);
     setPreviewIndex(index => (index + delta + previewProjects.length) % previewProjects.length);
   }
 
@@ -570,6 +586,7 @@ export default function Projects() {
         ref={previewRef}
         className="project-preview-dialog"
         aria-labelledby="preview-title"
+        onClose={() => setPreviewOpen(false)}
         data-lenis-prevent
         onClick={event => { if (event.currentTarget === event.target) togglePreview(false); }}
         onCancel={event => {
@@ -577,7 +594,7 @@ export default function Projects() {
           togglePreview(false);
         }}
         onKeyDown={event => {
-          if (event.defaultPrevented) return;
+          if (event.defaultPrevented || event.target.closest("video")) return;
           if (event.key === "ArrowLeft") stepPreview(-1);
           if (event.key === "ArrowRight") stepPreview(1);
         }}
@@ -589,9 +606,9 @@ export default function Projects() {
               <span aria-live="polite">{previewIndex + 1} / {previewProjects.length}</span>
               <button type="button" onClick={() => stepPreview(1)} aria-label="Next project"><ChevronRight size={18} /></button>
             </div>
-            <button type="button" onClick={() => togglePreview(false)} aria-label="Close project preview" autoFocus><X size={20} /></button>
+            <button type="button" onClick={() => togglePreview(false)} aria-label="Close project preview"><X size={20} /></button>
           </div>
-          <AnimatePresence mode="wait" initial={false}>
+          {previewOpen && <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={preview.title}
               initial={reduced ? false : { opacity: 0, x: 18 }}
@@ -599,26 +616,26 @@ export default function Projects() {
               exit={{ opacity: 0, x: -12 }}
               transition={{ duration: reduced ? 0 : 0.19 }}
             >
-              <img
-                className="project-preview-image"
-                src={preview.image}
-                width={preview.imageWidth}
-                height={preview.imageHeight}
-                alt={preview.title + " interface"}
-                loading="lazy"
+              <CaseStudyMedia
+                project={preview}
+                clip={previewClips[previewIndex]}
+                version={previewIndex === 0 ? "2" : undefined}
+                active={previewOpen}
+                startAt={previewStart}
               />
               <div className="project-preview-copy">
-                <h3 id="preview-title">{preview.title}</h3>
+                <h3 id="preview-title" tabIndex={-1}>{preview.title}</h3>
                 <p>{preview.note || preview.subtitle}</p>
-                {previewIndex === 0 && <BeforeAfter kind="loop" />}
+                <BeforeAfter kind={comparisonKinds[previewIndex]} />
+                <ProjectWorkflow number={preview.number} />
                 <div className="project-preview-actions">
                   <a href={preview.liveUrl} target="_blank" rel="noreferrer">Live demo <ExternalLink size={15} /></a>
                   <a href={preview.githubUrl} target="_blank" rel="noreferrer">Source <GithubIcon width="15" height="15" /></a>
-                  {preview.evidence && <a href={preview.evidence} target="_blank" rel="noreferrer">Test evidence <ArrowRight size={15} /></a>}
+                  {(preview.evidence || preview.outcomeEvidence) && <a href={preview.evidence || preview.outcomeEvidence} target="_blank" rel="noreferrer">Test evidence <ArrowRight size={15} /></a>}
                 </div>
               </div>
             </motion.div>
-          </AnimatePresence>
+          </AnimatePresence>}
         </div>
       </dialog>
     </section>

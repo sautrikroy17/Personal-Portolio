@@ -75,21 +75,46 @@
     <style>
       #sr-opening {
         position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
-        background: #090b12; color: white; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, #111d33 0%, #080b13 43%, #04060a 80%);
+        color: white; pointer-events: none;
         animation: sr-opening-exit 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      #sr-opening .sr-mark { font: 900 clamp(58px, 8vw, 96px)/1 system-ui, sans-serif; letter-spacing: -.1em; }
-      #sr-opening .sr-dot { background: #00e5ff; width: .13em; height: .13em; display: inline-block; margin-left: .14em; border-radius: 2px; }
-      #sr-opening .sr-opening-line { height: 2px; margin-top: 24px; background: #50c8ff; transform-origin: left; animation: sr-opening-mark 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-      @keyframes sr-opening-mark { from { transform: scaleX(.04); opacity: .3; } to { transform: scaleX(1); opacity: 1; } }
-      @keyframes sr-opening-exit { 0%, 52% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+      #sr-opening .sr-lockup {
+        width: min(330px, 77vw); text-align: center;
+        animation: sr-lockup-in 290ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #sr-opening .sr-mark {
+        display: inline-flex; align-items: baseline; justify-content: center;
+        font: 900 clamp(100px, 12vw, 165px)/.95 system-ui, sans-serif;
+        letter-spacing: -.035em;
+        color: #f4f7ff;
+      }
+      #sr-opening .sr-dot {
+        background: #65d9ff; width: .105em; height: .105em; display: inline-block;
+        margin-left: .14em; border-radius: 2px; box-shadow: 0 0 24px #65d9ff50;
+        animation: sr-dot-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #sr-opening .sr-opening-line {
+        width: 100%; height: 1px; margin: 23px auto 14px;
+        background: linear-gradient(90deg, transparent, #65d9ff80, #8c8eea80, transparent);
+        transform-origin: center;
+        animation: sr-opening-mark 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #sr-opening .sr-name {
+        font: 600 11px/1.5 system-ui, sans-serif; letter-spacing: .36em;
+        color: #b9cbe1; text-transform: uppercase;
+      }
+      @keyframes sr-lockup-in { from { transform: translateY(9px) scale(.97); opacity: .15; } to { transform: none; opacity: 1; } }
+      @keyframes sr-dot-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+      @keyframes sr-opening-mark { from { transform: scaleX(.04); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
+      @keyframes sr-opening-exit { 0%, 65% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
       html.sr-intro-skipped #sr-opening { display: none; }
       @media (prefers-reduced-motion: reduce) { #sr-opening { display: none; } }
     </style>
   </head>
   <body>
     <div id="sr-opening" aria-hidden="true">
-      <div><div class="sr-mark">SR<span class="sr-dot"></span></div><div class="sr-opening-line"></div></div>
+      <div class="sr-lockup"><div class="sr-mark">SR<span class="sr-dot"></span></div><div class="sr-opening-line"></div><div class="sr-name">Sautrik Roy</div></div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
