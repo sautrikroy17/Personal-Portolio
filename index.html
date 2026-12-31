@@ -9,6 +9,27 @@
           seen ||= sessionStorage.getItem("sr-intro-seen") === "1";
         } catch {}
         if (seen) document.documentElement.classList.add("sr-intro-skipped");
+
+        // Start the deadline as soon as the mark is parsed, even if the app CSS is loading.
+        const introObserver = new MutationObserver(() => {
+          const opening = document.getElementById("sr-opening");
+          if (!opening) return;
+          introObserver.disconnect();
+
+          if (seen) {
+            opening.remove();
+            return;
+          }
+          try { sessionStorage.setItem("sr-intro-seen", "1"); } catch {}
+
+          const cleanup = setTimeout(() => opening.remove(), 640);
+          opening.addEventListener("animationend", event => {
+            if (event.target !== opening) return;
+            clearTimeout(cleanup);
+            opening.remove();
+          });
+        });
+        introObserver.observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
     <!-- Favicons & App Icons (Official SR Logo) -->
@@ -78,20 +99,6 @@
     <div id="sr-opening" aria-hidden="true">
       <div><div class="sr-mark">SR<span class="sr-dot"></span></div><div class="sr-opening-line"></div></div>
     </div>
-    <script>
-      (() => {
-        const opening = document.getElementById("sr-opening");
-        if (document.documentElement.classList.contains("sr-intro-skipped")) {
-          opening.remove();
-          return;
-        }
-        try { sessionStorage.setItem("sr-intro-seen", "1"); } catch {}
-        opening.addEventListener("animationend", event => {
-          if (event.target === opening) opening.remove();
-        });
-        setTimeout(() => opening.remove(), 650);
-      })();
-    </script>
     <div id="root"></div>
   </body>
 </html>
