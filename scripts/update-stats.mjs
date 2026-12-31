@@ -4,7 +4,7 @@ const file = new URL('../public/stats.json', import.meta.url);
 const previous = JSON.parse(await readFile(file, 'utf8'));
 const privateRepo = 'RayTrace-Inc/raytrace-evals';
 const publicOnly = process.env.PORTFOLIO_STATS_PUBLIC_ONLY === 'true';
-const token = process.env.PORTFOLIO_STATS_TOKEN || process.env.GH_TOKEN;
+const token = process.env.PORTFOLIO_STATS_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
 async function github(path, auth = token) {
   const response = await fetch(new URL(path, 'https://api.github.com'), {
@@ -25,6 +25,7 @@ async function refresh() {
   if (!token) throw new Error('GH_TOKEN is unavailable');
   const repos = {};
   let latestMergedAt = publicOnly ? previous.latestMergedAt : null;
+  let latestMergedRef = publicOnly ? previous.latestMergedRef : null;
   for (const repo of Object.keys(previous.repos)) {
     if (publicOnly && repo === privateRepo) {
       repos[repo] = previous.repos[repo];
@@ -52,11 +53,14 @@ async function refresh() {
       for (const item of result.items) {
         const mergedAt = item.pull_request?.merged_at;
         if (!mergedAt) throw new Error(`Missing merge timestamp for ${repo}#${item.number}`);
-        if (!latestMergedAt || mergedAt > latestMergedAt) latestMergedAt = mergedAt;
+        if (!latestMergedAt || mergedAt > latestMergedAt || (mergedAt === latestMergedAt && !latestMergedRef)) {
+          latestMergedAt = mergedAt;
+          latestMergedRef = { repo, number: item.number };
+        }
       }
     }
   }
-  const next = { repos, latestMergedAt };
+  const next = { repos, latestMergedAt, latestMergedRef };
   if (JSON.stringify(next) === JSON.stringify(previous)) {
     console.log(publicOnly
       ? 'Verified all public repository totals. Retained the committed private eval total.'

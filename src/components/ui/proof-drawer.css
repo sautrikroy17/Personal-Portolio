@@ -53,6 +53,7 @@
 .proof-footer a,.proof-footer button { border: 1px solid #7d9abc36; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
 .proof-footer span { font-size: .75rem; color: #9dddbb; }
 .proof-drawer:focus, .proof-drawer #proof-heading:focus { outline: none; }
+.proof-drawer #proof-heading:focus-visible { outline: none; box-shadow: none; }
 .proof-drawer :is(a,button):focus-visible { outline: 2px solid #8ed1ff; outline-offset: 2px; }
 @media (max-width: 500px) { .proof-summary-list button { font-size: .76rem; } .proof-tabs button { padding-inline: 8px; } }
 @media (prefers-reduced-motion: reduce) { .proof-drawer[open], .proof-body { animation: none; } }

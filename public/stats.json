@@ -8,5 +8,9 @@
     "open-telemetry/opentelemetry-js": 1,
     "grafana/scenes": 1
   },
-  "latestMergedAt": "2026-12-31T04:23:08Z"
+  "latestMergedAt": "2026-12-31T04:23:08Z",
+  "latestMergedRef": {
+    "repo": "RayTrace-Inc/RayTrace",
+    "number": 1029
+  }
 }

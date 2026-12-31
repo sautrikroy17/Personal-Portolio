@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -9,7 +9,10 @@ const { "RayTrace-Inc/RayTrace": core, "RayTrace-Inc/raytrace-evals": evals, ...
 const cncf = Object.values(openSource).reduce((sum, count) => sum + count, 0);
 
 const previews = new URL("./public/previews/", import.meta.url);
-const clips = existsSync(previews) ? readdirSync(previews).filter(file => /^[a-z-]+\.webm$/.test(file)) : [];
+const clips = ["loop.webm", "quizzify.webm", "sentinel.webm", "legacy-lens.webm"].filter(file => {
+  const path = new URL(file, previews);
+  return existsSync(path) && statSync(path).isFile() && statSync(path).size > 0;
+});
 
 export default defineConfig({
   define: {

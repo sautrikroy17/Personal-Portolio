@@ -102,7 +102,7 @@ export default function ProofDrawer() {
       <div className="proof-inner">
         <MobileSheetHandle label="Dismiss proof sheet" />
         <header className="proof-heading">
-          <div><p className="proof-label"><GitPullRequest size={15} /> Merged engineering work</p><h2 id="proof-heading" tabIndex={-1}>Proof of work</h2></div>
+          <div><p className="proof-label"><GitPullRequest size={15} /> Merged engineering work</p><h2 id="proof-heading" tabIndex={-1} autoFocus className="outline-none">Proof of work</h2></div>
           <button type="button" className="proof-close" aria-label="Close proof of work" onClick={() => dialogRef.current.close()}><X size={20} /></button>
         </header>
         <LayoutGroup id="proof-tabs">
