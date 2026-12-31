@@ -61,7 +61,7 @@ Drop muted, 5–8 second WebM recordings in `public/previews/` as `loop.webm`,
 to pick up the available files. Missing clips use the existing still previews and
 make no video requests.
 
-`stats.json` is the offline snapshot. `GH_TOKEN` can be used with
+`public/stats.json` is the published snapshot. The site fetches it at startup and uses baked-in totals if it is unavailable. `GH_TOKEN` can be used with
 `node scripts/update-stats.mjs` to refresh it. The daily Pages workflow
 retains the committed snapshot if GitHub returns a rate limit or incomplete results.
 The six public repositories refresh with the workflow token. RayTrace evals is private.

@@ -54,7 +54,7 @@ export default function ProofDrawer() {
           document.getElementById("experience")?.scrollIntoView({ behavior: "instant" });
         }
         dialog.showModal();
-        if (matchMedia("(width < 768px)").matches) dialog.querySelector("#proof-heading").focus({ preventScroll: true });
+        dialog.querySelector("#proof-heading").focus({ preventScroll: true });
       }
     }
     function show(event) {

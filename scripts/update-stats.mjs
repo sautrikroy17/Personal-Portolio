@@ -1,6 +1,6 @@
 import { readFile, writeFile, rename } from 'node:fs/promises';
 
-const file = new URL('../stats.json', import.meta.url);
+const file = new URL('../public/stats.json', import.meta.url);
 const previous = JSON.parse(await readFile(file, 'utf8'));
 const privateRepo = 'RayTrace-Inc/raytrace-evals';
 const publicOnly = process.env.PORTFOLIO_STATS_PUBLIC_ONLY === 'true';
@@ -63,7 +63,7 @@ async function refresh() {
       : 'Verified the committed stats snapshot.');
     return;
   }
-  const temporary = new URL('../stats.json.tmp', import.meta.url);
+  const temporary = new URL('../public/stats.json.tmp', import.meta.url);
   await writeFile(temporary, JSON.stringify(next, null, 2) + '\n');
   await rename(temporary, file);
   console.log('Updated the verified stats snapshot.');

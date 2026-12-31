@@ -403,7 +403,6 @@
   .mobile-sheet-handle span { width: 38px; height: 4px; border-radius: 4px; background: #8395b0; }
   .mobile-sheet-handle:focus-visible { outline: none; }
   .mobile-sheet-handle:focus-visible span { outline: 2px solid #a4cafa; outline-offset: 4px; }
-  #root #proof-heading:focus,
   #root .proof-drawer .mobile-sheet-handle:focus-visible { outline: none; }
   #root .proof-inner { padding-top: 0; }
   #root :is(.proof-links, .note-links, .recent-work-pulls, .trace-result, .project-preview-actions) a:not([class]),

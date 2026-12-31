@@ -4,8 +4,10 @@ import './index.css'
 import './mobile.css'
 import App from './App.jsx'
 import LenisProvider from './components/layout/LenisProvider'
+import { loadPortfolioStats } from './lib/portfolio-stats'
 
 async function mount() {
+  const stats = loadPortfolioStats();
   // Pick the fonts for this visit before any text is laid out.
   let timeout;
   const deadline = new Promise(resolve => { timeout = setTimeout(() => resolve(false), 180); });
@@ -17,6 +19,7 @@ async function mount() {
   const ready = await Promise.race([faces, deadline]);
   clearTimeout(timeout);
   if (!ready) document.documentElement.dataset.fontFallback = 'true';
+  await stats;
 
   createRoot(document.getElementById('root')).render(
     <StrictMode>

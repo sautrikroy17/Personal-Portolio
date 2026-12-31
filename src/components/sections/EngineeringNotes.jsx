@@ -23,7 +23,7 @@ const notes = [
     links: [["Recovery PR #15", "https://github.com/RayTrace-Inc/raytrace-evals/pull/15"], ["Lifecycle evaluation PR #14", "https://github.com/RayTrace-Inc/raytrace-evals/pull/14"]],
   },
   {
-    title: `${mergedCounts.cncf} merged contributions across ${openSourceProjects.length} projects`,
+    get title() { return `${mergedCounts.cncf} merged contributions across ${openSourceProjects.length} projects`; },
     summary: openSourceProjects.map(project => project.name).join(" · "),
     paragraphs: [
       ["Prometheus and Jaeger", "Guard Backspace in an empty state selector and test the interaction. In Jaeger UI, move timeline, logs and diff test fixtures from legacy generators to deterministic OpenTelemetry Protocol fixtures while preserving existing cases."],

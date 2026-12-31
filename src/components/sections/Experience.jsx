@@ -54,7 +54,7 @@ const milestones = [
 ];
 
 const achievements = [
-  { value: String(mergedCounts.raytrace + mergedCounts.evals), label: "Merged pull requests", detail: "RayTrace and raytrace-evals", href: "#proof-of-work", icon: GitPullRequest },
+  { get value() { return String(mergedCounts.raytrace + mergedCounts.evals); }, label: "Merged pull requests", detail: "RayTrace and raytrace-evals", href: "#proof-of-work", icon: GitPullRequest },
   { value: "v9.5.0", label: "Grafana Scenes", detail: "Sole author credited in the release", href: "#proof-of-work", icon: ShieldCheck },
   { value: "Top 100", label: "Smart India Hackathon", detail: "SRM IST internal round · Sentinel", href: "#project-sentinel", icon: Trophy },
 ];

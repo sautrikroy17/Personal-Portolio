@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-const stats = JSON.parse(readFileSync(new URL("./stats.json", import.meta.url), "utf8"));
+const stats = JSON.parse(readFileSync(new URL("./public/stats.json", import.meta.url), "utf8"));
 const { "RayTrace-Inc/RayTrace": core, "RayTrace-Inc/raytrace-evals": evals, ...openSource } = stats.repos;
 const cncf = Object.values(openSource).reduce((sum, count) => sum + count, 0);
 
