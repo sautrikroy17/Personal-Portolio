@@ -40,18 +40,18 @@ export default function About() {
           alt="Developer focused on coding at desk"
           loading="lazy"
           decoding="async"
-          className="section-backdrop w-full h-full object-cover object-center opacity-100"
+          className="section-backdrop w-full h-full object-cover object-center opacity-100 md:opacity-[0.92]"
         />
 
         {/* Mobile atmospheric contrast overlay: ensures crisp text readability while preserving the desk & monitor glow */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:hidden pointer-events-none z-[1]" />
 
         {/* Darker blurred overlay on the left side so text and cards are crystal-clear, matching hero */}
-        <div className="absolute inset-y-0 left-0 w-full sm:w-2/3 lg:w-[54%] bg-gradient-to-r from-black via-black/85 to-transparent pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-full sm:w-2/3 lg:w-[54%] bg-gradient-to-r from-black via-black/85 md:via-black/90 to-transparent pointer-events-none" />
 
         {/* Seamless top and bottom edge blends for unified developer studio transition */}
-        <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-black via-black/85 to-transparent pointer-events-none z-10" />
-        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none z-10" />
+        <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-black via-black/85 md:via-black/90 to-transparent pointer-events-none z-10" />
+        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 md:via-black/90 to-transparent pointer-events-none z-10" />
       </div>
 
       {/* =========================================================================
@@ -73,7 +73,7 @@ export default function About() {
               <span className="text-xs sm:text-sm font-mono font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                 ABOUT
               </span>
-              <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
+              <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8a6] transition-all duration-300" />
             </div>
           </div>
 
@@ -117,12 +117,12 @@ export default function About() {
                   data-reveal
 
 
-                  className="pointer-surface group relative flex flex-col justify-between p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/85  border border-white/10 hover:border-blue-500/50 shadow-xl hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] transition-all duration-300 cursor-pointer overflow-hidden"
+                  className="pointer-surface group relative flex flex-col justify-between p-4 rounded-2xl bg-slate-950/70 hover:bg-slate-900/85  border border-white/10 hover:border-blue-500/50 shadow-xl hover:shadow-[0_0_25px_rgba(59,130,246,0.130)] transition-all duration-300 cursor-pointer overflow-hidden"
                 >
                   {/* Top Row: Number, Icon, Arrow */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-400/40 group-hover:shadow-[0_0_12px_rgba(59,130,246,0.4)] transition-all duration-200">
+                      <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 group-hover:text-blue-300 group-hover:border-blue-400/40 group-hover:shadow-[0_0_12px_rgba(59,130,246,0.260)] transition-all duration-200">
                         <Icon className="w-4 h-4" />
                       </div>
                       <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-blue-400 group-hover:translate-x-1 transition-all duration-200" />
@@ -138,7 +138,7 @@ export default function About() {
                   </div>
 
                   {/* Hover accent line */}
-                  <div className="absolute bottom-0 inset-x-4 h-[2px] bg-transparent group-hover:bg-blue-400 group-hover:shadow-[0_0_8px_#60a5fa] transition-all duration-300 rounded-full" />
+                  <div className="absolute bottom-0 inset-x-4 h-[2px] bg-transparent group-hover:bg-blue-400 group-hover:shadow-[0_0_8px_#60a5faa6] transition-all duration-300 rounded-full" />
                 </motion.a>
               );
             })}
@@ -155,7 +155,7 @@ export default function About() {
             {/* Top Header: CURRENTLY + Location */}
             <div className="relative z-10 flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6]" />
+                <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6a6]" />
                 <span className="text-[10px] font-mono font-bold tracking-widest text-zinc-300 uppercase">
                   CURRENTLY
                 </span>
@@ -168,7 +168,7 @@ export default function About() {
 
             {/* Title & Subtitle with Sautrik's Photo */}
             <div className="relative z-10 mb-4 flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_16px_rgba(6,182,212,0.45)] ring-2 ring-cyan-500/20 shrink-0">
+              <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_16px_rgba(6,182,212,0.293)] ring-2 ring-cyan-500/20 shrink-0">
                 <img
                   src="/sautrik-avatar.jpg"
                   width="256"
@@ -244,7 +244,7 @@ export default function About() {
 
           {/* Progress Line */}
           <div className="w-12 h-[2px] bg-zinc-800 rounded-full overflow-hidden">
-            <div className="w-2/6 h-full bg-blue-500 shadow-[0_0_8px_#3b82f6]" />
+            <div className="w-2/6 h-full bg-blue-500 shadow-[0_0_8px_#3b82f6a6]" />
           </div>
 
           {/* Navigation Arrows */}

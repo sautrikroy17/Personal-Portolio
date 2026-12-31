@@ -11,7 +11,7 @@ const milestones = [
     when: "Dec 2026 – Present",
     name: "RayTrace Inc.",
     role: "Software Engineering Intern",
-    description: "Agent infrastructure, sandbox execution, data exports, security and observability. Integrated Hermes Agent across the runtime, proxy and dashboard.",
+    description: <><strong>Integrated Hermes Agent</strong> across the runtime, proxy and dashboard. Agent infrastructure, sandbox execution, data exports, security and observability.</>,
     tags: ["Python", "TypeScript", "Linux", "gVisor"],
     href: "#proof-of-work",
     action: "Inspect engineering work",
@@ -22,7 +22,7 @@ const milestones = [
     when: "2025 – Present",
     name: "Cloud Native Computing Foundation & Grafana",
     role: "Open-source contributor",
-    description: "Contributions to Headlamp, Grafana Scenes, Prometheus, Jaeger UI and OpenTelemetry JS, including Kubernetes scaling support, regression tests and trace fixture migrations.",
+    description: <><strong>Kubernetes scaling support, regression tests and trace fixture migrations.</strong> Contributions to Headlamp, Grafana Scenes, Prometheus, Jaeger UI and OpenTelemetry JS.</>,
     tags: ["Grafana", "Prometheus", "Jaeger", "OpenTelemetry"],
     href: "#proof-of-work",
     action: "Explore CNCF contributions",
@@ -33,7 +33,7 @@ const milestones = [
     when: "Jan 2025 – Present",
     name: "Microsoft Learn Student Ambassadors",
     role: "Student ambassador",
-    description: "Led 4+ workshops on Azure, Docker and GitHub Actions for 200+ students and mentored 50+ peers.",
+    description: <><strong>Led 4+ workshops</strong> on Azure, Docker and GitHub Actions for <strong>200+ students</strong> and mentored <strong>50+ peers</strong>.</>,
     tags: ["Azure Fundamentals", "Developer tools", "Mentorship"],
     href: "/resume.pdf",
     action: "View résumé",
@@ -44,7 +44,7 @@ const milestones = [
     when: "Aug 2025 – May 2029",
     name: "SRM Institute of Science and Technology",
     role: "B.Tech · Computer Science and Engineering",
-    description: "Studying algorithms, operating systems, databases, networking and software engineering.",
+    description: <><strong>Studying algorithms, operating systems,</strong> databases, networking and software engineering.</>,
     tags: ["Chennai", "Expected graduation May 2029"],
     href: "#about",
     action: "About me",
@@ -96,11 +96,16 @@ export default function Experience() {
         <div id="proof-of-work" className="repo-proof" data-reveal-group>
           <header><h3>Merged work, by repository</h3><p>Open a project to see the problem, verified result and merged PR.</p></header>
           <div className="repo-proof-list">
-            {proofProjects.map((project, index) => (
-              <button type="button" key={project.id} onClick={() => openProof(project.id)} style={{ "--repo-accent": project.accent, "--item-delay": index * 45 + "ms" }}>
-                <span className="repo-proof-dot" /><span><strong>{project.name}</strong><small>{project.label}</small></span><ArrowUpRight size={17} />
-              </button>
-            ))}
+            {proofProjects.map((project, index) => {
+              const [count, ...details] = project.label.split(" · ");
+              return (
+                <button type="button" key={project.id} onClick={() => openProof(project.id)} style={{ "--repo-accent": project.accent, "--item-delay": index * 45 + "ms" }}>
+                  <span className="repo-proof-dot" />
+                  <span><strong>{project.name}</strong><small><b>{count}</b>{details.map(detail => " · " + detail).join("")}</small></span>
+                  <ArrowUpRight size={17} />
+                </button>
+              );
+            })}
           </div>
         </div>
         <div className="experience-journey">

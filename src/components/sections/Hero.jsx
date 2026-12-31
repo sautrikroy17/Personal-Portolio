@@ -78,7 +78,7 @@ export default function Hero() {
             <a
               href={resumePath}
               download="Sautrik_Roy_Resume.pdf"
-              className="hero-action group flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 shadow-[0_0_25px_rgba(37,99,235,0.6)] hover:shadow-[0_0_35px_rgba(37,99,235,0.9)] transition-colors text-xs sm:text-base text-center"
+              className="hero-action group flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 shadow-[0_0_25px_rgba(37,99,235,0.390)] hover:shadow-[0_0_35px_rgba(37,99,235,0.585)] transition-colors text-xs sm:text-base text-center"
             >
               <span>Download Résumé</span>
               <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

@@ -319,8 +319,8 @@ body:has(.project-preview-dialog[open]) {
   padding-block: clamp(74px, 8vw, 120px) clamp(60px, 8vw, 112px);
 }
 .experience-vignette {
-  background: linear-gradient(180deg, #000 0%, #000b 13%, #020409bb 64%, #000 100%),
-    linear-gradient(90deg, #0009, #0003);
+  background: linear-gradient(180deg, #000 0%, #000c 13%, #020409c4 64%, #000 100%),
+    linear-gradient(90deg, #000a, #0005);
 }
 .experience-header { margin-bottom: 30px; }
 .section-eyebrow {
@@ -361,7 +361,7 @@ body:has(.project-preview-dialog[open]) {
   color: #a9cbff;
 }
 .achievement-card h3 { font-size: .96rem; margin-top: 6px; font-weight: 700; }
-.achievement-card p { color: #aeb9ce; font-size: .79rem; margin-top: 5px; line-height: 1.5; }
+.achievement-card p { color: #aeb9ce; font-size: .79rem; margin-top: 6px; line-height: 1.65; }
 .experience-journey { margin-bottom: clamp(48px,7vw,96px); }
 .experience-journey > header h3 { font-size: clamp(1.45rem,3vw,2rem); font-weight: 700; }
 .career-timeline { position: relative; display: grid; gap: 13px; margin-top: 22px; }
@@ -386,7 +386,8 @@ body:has(.project-preview-dialog[open]) {
 }
 .career-role { color: var(--career-accent); font-size: .78rem; font-weight: 650; }
 .career-content h3 { font-weight: 750; font-size: clamp(1.1rem,2.5vw,1.45rem); letter-spacing: -.025em; margin-block: 4px 8px; }
-.career-content > p:not(.career-role) { color: #c7cfde; font-size: .88rem; line-height: 1.65; }
+.career-content > p:not(.career-role) { color: #c7cfde; font-size: .88rem; line-height: 1.75; }
+.career-content > p:not(.career-role) strong { color: #edf2fb; font-weight: 700; }
 .career-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 13px; }
 .career-tags span { border: 1px solid #ffffff20; border-radius: 5px; font-size: .72rem; padding: 3px 7px; color: #b5c1d3; }
 .career-content a, .experience-next { display: inline-flex; align-items: center; gap: 6px; color: #9cc5ff; font-size: .82rem; margin-top: 15px; }
@@ -452,7 +453,8 @@ body:has(.project-preview-dialog[open]) {
 .repo-proof-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--repo-accent); flex: none; }
 .repo-proof-list button strong,.repo-proof-list button small { display: block; }
 .repo-proof-list button strong { font-size: .91rem; color:#f0f5ff; }
-.repo-proof-list button small { font-size: .75rem; color:#adbbd0; margin-top: 3px; }
+.repo-proof-list button small { font-size: .75rem; color:#adbbd0; margin-top: 4px; line-height: 1.6; }
+.repo-proof-list button small b { color: #dce9fc; font-weight: 700; }
 .repo-proof-list button svg { color: var(--repo-accent); margin-left: auto; flex: none; }
 .repo-proof-list button:focus-visible { outline: 2px solid #91bcfa; outline-offset: 2px; }
 @media (max-width: 560px) { .repo-proof-list { grid-template-columns: 1fr; } .hero-actions > :is(a,button) { min-height: 44px; } }
@@ -486,10 +488,10 @@ body:has(.recruiter-command-dialog[open]) { overflow: hidden; }
 .engineering-note summary svg { color: #93beff; flex: none; transition: rotate 220ms var(--scene-ease); }
 .engineering-note[open] summary svg { rotate: 180deg; }
 .engineering-note summary:focus-visible { outline: 2px solid #9cc9ff; outline-offset: -3px; }
-.note-body { display: grid; gap: 13px; padding: 2px 18px 20px; max-width: 82ch; }
+.note-body { display: grid; gap: 15px; padding: 2px 18px 20px; max-width: 82ch; }
 .engineering-note[open] .note-body { animation: portfolio-reveal 250ms var(--scene-ease) both; }
 .note-body h3 { color: #a6cafb; font-size: .85rem; font-weight: 700; margin-bottom: 5px; }
-.note-body p { color: #c5d0e1; line-height: 1.7; font-size: .86rem; }
+.note-body p { color: #c5d0e1; line-height: 1.75; font-size: .86rem; }
 .note-links { display: flex; flex-wrap: wrap; gap: 8px 15px; }
 .note-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-size: .78rem; color: #a8cdff; text-decoration: underline; text-underline-offset: 3px; }
 @media(prefers-reduced-motion:reduce) { .engineering-note[open] .note-body { animation: none; } }
@@ -684,4 +686,17 @@ body:has(.recruiter-command-dialog[open]) { overflow: hidden; }
 @media (min-width: 1024px) {
   .loop-feature-preview { background: #08080e; border-color: #7895c64d; }
   .loop-feature-preview .preview-image-overlay { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  #top .workspace-light {
+    background: linear-gradient(90deg, #0003 0%, #0002 43%, transparent 72%),
+      radial-gradient(ellipse at 74% 50%, transparent 6%, #07112b40 52%, transparent 75%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main [data-hairline]:not([data-project="04"]) > .craft-glow::after {
+    background: radial-gradient(circle, #9bd4ee5e, transparent 68%);
+  }
 }

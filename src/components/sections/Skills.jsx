@@ -106,7 +106,7 @@ export default function Skills() {
             width="1376"
             height="768"
             alt="Skills Tech Workspace Studio"
-            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-80"
+            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-80 md:opacity-[0.74]"
             loading="lazy"
           />
         </picture>
@@ -115,13 +115,13 @@ export default function Skills() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:hidden pointer-events-none z-[1]" />
 
         {/* Seamless top blend with Projects section - perfectly connects the developer studio journey */}
-        <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-black via-black/85 to-transparent z-10 pointer-events-none" />
+        <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-black via-black/85 md:via-black/90 to-transparent z-10 pointer-events-none" />
 
         {/* Left vignette for maximum typography readability */}
-        <div className="absolute inset-y-0 left-0 w-full sm:w-2/3 lg:w-[48%] bg-gradient-to-r from-black via-black/85 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-full sm:w-2/3 lg:w-[48%] bg-gradient-to-r from-black via-black/85 md:via-black/90 to-transparent z-10 pointer-events-none" />
 
         {/* Bottom fade into Experience section */}
-        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 to-transparent z-10 pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/85 md:via-black/90 to-transparent z-10 pointer-events-none" />
 
         {/* Subtle atmospheric ambient glow */}
       </div>
@@ -147,7 +147,7 @@ export default function Skills() {
                 <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                   STACK
                 </span>
-                <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
+                <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8a6] transition-all duration-300" />
               </div>
 
               {/* Main Headline */}
@@ -258,7 +258,7 @@ export default function Skills() {
 
               {/* Progress Line */}
               <div className="w-10 sm:w-12 h-[2px] bg-zinc-800 rounded-full overflow-hidden">
-                <div className="w-4/6 h-full bg-blue-500 shadow-[0_0_8px_#3b82f6]" />
+                <div className="w-4/6 h-full bg-blue-500 shadow-[0_0_8px_#3b82f6a6]" />
               </div>
 
               {/* Navigation Arrows */}

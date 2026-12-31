@@ -94,7 +94,7 @@ export default function Contact() {
             width="1920"
             height="1071"
             alt="Late Night Developer Desk Studio"
-            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-75"
+            className="section-backdrop w-full h-full object-cover object-[center_top] opacity-75 md:opacity-[0.69]"
             loading="lazy"
           />
         </picture>
@@ -106,7 +106,7 @@ export default function Contact() {
         <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-black via-black/85 to-transparent z-10 pointer-events-none" />
 
         {/* Left vignette for maximum typography readability */}
-        <div className="absolute inset-y-0 left-0 w-full sm:w-2/3 lg:w-[50%] bg-gradient-to-r from-black via-black/90 to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-full sm:w-2/3 lg:w-[50%] bg-gradient-to-r from-black via-black/90 md:via-black/95 to-transparent z-10 pointer-events-none" />
 
         {/* Bottom fade into Footer */}
         <div className="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-black via-black/90 to-transparent z-10 pointer-events-none" />
@@ -120,8 +120,8 @@ export default function Contact() {
             ========================================================================= */}
         <div className="mb-12 md:mb-16">
           {/* Tag Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30  mb-4 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30  mb-4 shadow-[0_0_20px_rgba(34,211,238,0.098)]">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3eea6]" />
             <span className="text-[11px] font-mono font-medium tracking-wider text-cyan-300 uppercase">
               SUMMER 2027 SOFTWARE ENGINEERING INTERNSHIPS
             </span>
@@ -140,7 +140,7 @@ export default function Contact() {
                 <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
                   CONTACT
                 </span>
-                <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
+                <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 origin-left group-hover:scale-x-[1.33] group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8a6] transition-all duration-300" />
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 Get in{" "}
@@ -358,7 +358,7 @@ export default function Contact() {
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.195)]">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h4 className="text-xl font-bold text-white">
@@ -482,7 +482,7 @@ export default function Contact() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="w-full group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-[0_0_25px_rgba(34,211,238,0.25)] hover:shadow-[0_0_35px_rgba(59,130,246,0.45)] transition-all duration-300 hover:scale-[1.01] active:scale-95"
+                    className="w-full group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-[0_0_25px_rgba(34,211,238,0.163)] hover:shadow-[0_0_35px_rgba(59,130,246,0.293)] transition-all duration-300 hover:scale-[1.01] active:scale-95"
                   >
                     <span>Open email draft</span>
                     <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -525,7 +525,7 @@ export default function Contact() {
 
             {/* Progress Line - 100% full for the final section */}
             <div className="w-10 sm:w-12 h-[2px] bg-zinc-800 rounded-full overflow-hidden">
-              <div className="w-full h-full bg-blue-500 shadow-[0_0_8px_#3b82f6]" />
+              <div className="w-full h-full bg-blue-500 shadow-[0_0_8px_#3b82f6a6]" />
             </div>
 
             {/* Navigation Arrows */}

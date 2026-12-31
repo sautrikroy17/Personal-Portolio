@@ -112,7 +112,7 @@ export default function Navbar() {
               title="Sautrik Roy"
               aria-label="About Sautrik Roy"
             >
-              <div className="w-8.5 h-8.5 sm:w-9.5 sm:h-9.5 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_14px_rgba(6,182,212,0.5)] group-hover:shadow-[0_0_20px_rgba(6,182,212,0.8)] group-hover:scale-105 transition-all duration-200 ring-2 ring-cyan-500/20">
+              <div className="w-8.5 h-8.5 sm:w-9.5 sm:h-9.5 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-[0_0_14px_rgba(6,182,212,0.325)] group-hover:shadow-[0_0_20px_rgba(6,182,212,0.520)] group-hover:scale-105 transition-all duration-200 ring-2 ring-cyan-500/20">
                 <img
                   src="/sautrik-avatar.jpg"
                   width="256"
@@ -124,14 +124,14 @@ export default function Navbar() {
                   }}
                 />
               </div>
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-950 shadow-[0_0_6px_#10b981]" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-zinc-950 shadow-[0_0_6px_#10b981a6]" />
             </a>
 
             {/* Mobile Avatar & Search */}
             <div className="flex items-center gap-2.5 md:hidden">
               <a
                 href="#about"
-                className="w-7 h-7 rounded-full overflow-hidden border border-cyan-400/80 shadow-[0_0_8px_rgba(6,182,212,0.4)]"
+                className="w-7 h-7 rounded-full overflow-hidden border border-cyan-400/80 shadow-[0_0_8px_rgba(6,182,212,0.260)]"
                 aria-label="About Sautrik Roy"
               >
                 <img
@@ -191,7 +191,7 @@ export default function Navbar() {
               onClick={event => { event.preventDefault(); setMobileMenuOpen(false); openResume(); }}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative hidden sm:inline-flex items-center gap-1.5 px-3.5 sm:px-4.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-white/95 transition-all duration-300 bg-slate-900/90 hover:bg-blue-950/70 border border-indigo-400/30 hover:border-blue-400 shadow-[0_0_12px_rgba(99,102,241,0.18)] hover:shadow-[0_0_18px_rgba(59,130,246,0.4)] ml-2 sm:ml-3 lg:ml-4"
+              className="group relative hidden sm:inline-flex items-center gap-1.5 px-3.5 sm:px-4.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-semibold text-white/95 transition-all duration-300 bg-slate-900/90 hover:bg-blue-950/70 border border-indigo-400/30 hover:border-blue-400 shadow-[0_0_12px_rgba(99,102,241,0.117)] hover:shadow-[0_0_18px_rgba(59,130,246,0.260)] ml-2 sm:ml-3 lg:ml-4"
             >
               <span>Resume</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -227,7 +227,7 @@ export default function Navbar() {
             <div className="flex flex-col items-center space-y-5 p-6 w-full max-w-sm">
               {/* Profile Card Header in Mobile Drawer */}
               <div className="flex flex-col items-center mb-1 select-none">
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.5)] mb-2.5">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.325)] mb-2.5">
                   <img src="/sautrik-avatar.jpg" width="256" height="256" alt="Sautrik Roy" className="w-full h-full object-cover object-center" />
                 </div>
                 <h3 className="text-xl font-bold text-white tracking-tight">Sautrik Roy</h3>
@@ -285,7 +285,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="mt-2 px-8 py-2.5 text-base font-semibold text-white transition-all bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 rounded-full shadow-[0_0_20px_rgba(59,130,246,0.4)] active:scale-95 flex items-center gap-2"
+                className="mt-2 px-8 py-2.5 text-base font-semibold text-white transition-all bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 rounded-full shadow-[0_0_20px_rgba(59,130,246,0.260)] active:scale-95 flex items-center gap-2"
               >
                 <span>Resume</span>
                 <ArrowRight className="w-4 h-4" />
