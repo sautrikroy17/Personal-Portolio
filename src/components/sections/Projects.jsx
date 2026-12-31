@@ -97,11 +97,71 @@ function ProjectOutcome({ project }) {
   );
 }
 
+function ProjectsHeading({ className }) {
+  return (
+    <div className={className}>
+      {/* Section Tag */}
+      <div className="group inline-flex items-center gap-2.5 mb-5 cursor-default transition-all duration-300">
+        <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
+          02
+        </span>
+        <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
+          /
+        </span>
+        <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
+          WORK
+        </span>
+        <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
+      </div>
+
+      {/* Main Headline */}
+      <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-5 leading-[1.05]">
+        Selected
+        <br />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 ">
+          Work.
+        </span>
+      </h2>
+
+      {/* Subtitle */}
+      <p className="text-zinc-300 text-sm sm:text-base md:text-lg max-w-md leading-relaxed mb-6 font-normal">
+        Each project includes source code and a live demo. Where available, the preview links to the tests behind the feature.
+      </p>
+
+    </div>
+  );
+}
+
 export default function Projects() {
   const [previewIndex, setPreviewIndex] = useState(0);
   const previewRef = useRef(null);
+  const railRef = useRef(null);
+  const [activeCard, setActiveCard] = useState(0);
   const reduced = useReducedMotion();
   const preview = previewProjects[previewIndex];
+
+  function updateActiveCard(event) {
+    const rail = event.currentTarget;
+    const start = rail.getBoundingClientRect().left;
+    const cards = rail.querySelectorAll(".project-rail-card");
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    cards.forEach((card, index) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - start);
+      if (distance < nearestDistance) {
+        nearest = index;
+        nearestDistance = distance;
+      }
+    });
+    setActiveCard(nearest);
+  }
+
+  function scrollToCard(index) {
+    const rail = railRef.current;
+    const card = rail.querySelectorAll(".project-rail-card")[index];
+    const left = rail.scrollLeft + card.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    rail.scrollTo({ left, behavior: reduced ? "instant" : "smooth" });
+  }
 
   function openPreview(index) {
     setPreviewIndex(index);
@@ -147,246 +207,235 @@ export default function Projects() {
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* =========================================================================
-            TOP ROW: Selected Work Headline + Featured Project (Loop)
-            ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Heading & Quotes */}
-          <div className="lg:col-span-5 flex flex-col justify-start pt-2 md:pt-4">
-            {/* Section Tag */}
-            <div className="group inline-flex items-center gap-2.5 mb-5 cursor-default transition-all duration-300">
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-sky-400  group-hover:text-sky-300  transition-all duration-300">
-                02
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-medium tracking-widest text-zinc-600 group-hover:text-zinc-400 transition-colors duration-300">
-                /
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white uppercase group-hover:text-white  transition-all duration-300">
-                WORK
-              </span>
-              <div className="w-10 sm:w-12 h-[1px] bg-zinc-700/80 ml-1 group-hover:w-16 group-hover:bg-sky-400 group-hover:shadow-[0_0_8px_#38bdf8] transition-all duration-300" />
-            </div>
+        <ProjectsHeading className="mobile-project-heading" />
+        <div className="project-rail" id="project-rail" ref={railRef} onScroll={updateActiveCard}>
+          {/* =========================================================================
+              TOP ROW: Selected Work Headline + Featured Project (Loop)
+              ========================================================================= */}
+          <div className="project-rail-top grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Column: Heading & Quotes */}
+            <ProjectsHeading className="desktop-project-heading lg:col-span-5 flex flex-col justify-start pt-2 md:pt-4" />
 
-            {/* Main Headline */}
-            <h2 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-5 leading-[1.05]">
-              Selected
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 ">
-                Work.
-              </span>
-            </h2>
-
-            {/* Subtitle */}
-            <p className="text-zinc-300 text-sm sm:text-base md:text-lg max-w-md leading-relaxed mb-6 font-normal">
-              Each project includes source code and a live demo. Where available, the preview links to the tests behind the feature.
-            </p>
-
-          </div>
-
-          {/* Right Column: Featured Project Glass Card */}
-          <div className="lg:col-span-7">
-            <div
-              data-reveal
+            {/* Right Column: Featured Project Glass Card */}
+            <div className="project-rail-card project-rail-featured lg:col-span-7">
+              <div
+                data-reveal
 
 
 
-              className="pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65  shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
-            >
-              {/* Subtle card glow */}
-
-              {/* Tag / Header */}
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-xs font-mono font-bold text-zinc-400 tracking-wider">
-                  {featuredProject.number}
-                </span>
-                <span className="w-4 h-[1px] bg-zinc-600" />
-                <span className="text-[11px] font-bold text-zinc-300 tracking-widest uppercase">
-                  {featuredProject.tag}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">
-                {featuredProject.title}
-              </h3>
-
-              {/* Subheading */}
-              <p className="text-sm sm:text-base text-zinc-300 font-medium mb-2.5">
-                {featuredProject.subtitle}
-              </p>
-
-              {/* Description */}
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5 max-w-xl">
-                {featuredProject.description}
-              </p>
-
-              <ProjectOutcome project={featuredProject} />
-
-              {/* Tech Stack Pills */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                {featuredProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 text-xs font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 "
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Loop Project Image Preview (Mobile & Tablet - Desktop is preserved as requested) */}
-              <button
-                type="button"
-                onClick={() => openPreview(0)}
-                aria-label={"Preview " + featuredProject.title}
-                className="project-preview-trigger w-full block lg:hidden relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mb-6"
+                className="pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65  shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
               >
-                <img
-                  src={featuredProject.image}
-                  width={featuredProject.imageWidth}
-                  height={featuredProject.imageHeight}
-                  alt={featuredProject.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
-                  loading="lazy"
-                />
-                <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
-                  <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
-                    <ExternalLink className="w-3 h-3 text-sky-400" />
-                    Preview
+                {/* Subtle card glow */}
+
+                {/* Tag / Header */}
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-xs font-mono font-bold text-zinc-400 tracking-wider">
+                    {featuredProject.number}
                   </span>
-                </div>
-              </button>
-
-              {/* Actions */}
-              <div className="flex flex-wrap items-center gap-3.5">
-                <a
-                  href={featuredProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-sky-400/40 bg-sky-500/15 hover:bg-sky-500/25 text-white font-semibold text-sm transition-all shadow-lg hover:scale-105 active:scale-95 group/btn"
-                >
-                  <span>View Project</span>
-                  <ArrowRight className="w-4 h-4 text-sky-400 group-hover/btn:translate-x-0.5 transition-transform" />
-                </a>
-
-                <a
-                  href={featuredProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white text-sm font-medium transition-all"
-                  title="View Source on GitHub"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span className="text-xs">GitHub</span>
-                </a>
-                <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={() => openPreview(0)} aria-label={"Preview " + featuredProject.title}>
-                  Preview <ArrowRight size={15} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            BOTTOM ROW: 3 Secondary Project Cards (With Tech Stacks & Working Links)
-            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 md:mt-14">
-          {secondaryProjects.map((project, index) => (
-            <div
-              key={project.number}
-              id={project.title === "Sentinel" ? "project-sentinel" : undefined}
-              data-reveal
-              style={{ "--reveal-delay": `${index * 65}ms` }}
-
-
-
-              className="pointer-surface relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75  p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
-            >
-              {/* Card top bar */}
-              <div>
-                <div className="flex items-center justify-between mb-3.5">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-zinc-400">
-                      {project.number}
-                    </span>
-                    <span className="w-5 h-[1px] bg-zinc-700" />
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    {/* GitHub Link Icon (Only if repo is public) */}
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full border border-white/10 bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 hover:text-white transition-all shadow-sm"
-                        title="GitHub Repository"
-                      >
-                        <GithubIcon className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-
-                    {/* Live Demo Arrow Button */}
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-full border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500 hover:text-black flex items-center justify-center text-sky-400 transition-all shadow-sm"
-                      title="Live Demo"
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
+                  <span className="w-4 h-[1px] bg-zinc-600" />
+                  <span className="text-[11px] font-bold text-zinc-300 tracking-widest uppercase">
+                    {featuredProject.tag}
+                  </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1.5 group-hover:text-sky-300 transition-colors">
-                  {project.title}
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">
+                  {featuredProject.title}
                 </h3>
 
-                {/* Subtitle */}
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-3.5 font-normal">
-                  {project.subtitle}
+                {/* Subheading */}
+                <p className="text-sm sm:text-base text-zinc-300 font-medium mb-2.5">
+                  {featuredProject.subtitle}
                 </p>
 
-                <ProjectOutcome project={project} />
+                {/* Description */}
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5 max-w-xl">
+                  {featuredProject.description}
+                </p>
 
-                {/* Tech Stack Pills (Matching Loop) */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tags.map((tag) => (
+                <ProjectOutcome project={featuredProject} />
+
+                {/* Tech Stack Pills */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {featuredProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 "
+                      className="px-3 py-1 text-xs font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 "
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              {/* Real Project Image Preview Container */}
-              <button
-                type="button"
-                onClick={() => openPreview(index + 1)}
-                aria-label={"Preview " + project.title}
-                className="project-preview-trigger w-full block relative rounded-xl md:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mt-auto"
-              >
-                <img
-                  src={project.image}
-                  width={project.imageWidth}
-                  height={project.imageHeight}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
-                  loading="lazy"
-                />
-                <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3">
-                  <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
-                    <ExternalLink className="w-3 h-3 text-sky-400" />
-                    Preview
-                  </span>
+                {/* Loop Project Image Preview (Mobile & Tablet - Desktop is preserved as requested) */}
+                <button
+                  type="button"
+                  onClick={() => openPreview(0)}
+                  aria-label={"Preview " + featuredProject.title}
+                  className="project-preview-trigger w-full block lg:hidden relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mb-6"
+                >
+                  <img
+                    src={featuredProject.image}
+                    width={featuredProject.imageWidth}
+                    height={featuredProject.imageHeight}
+                    alt={featuredProject.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
+                    <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
+                      <ExternalLink className="w-3 h-3 text-sky-400" />
+                      Preview
+                    </span>
+                  </div>
+                </button>
+
+                {/* Actions */}
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <a
+                    href={featuredProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-sky-400/40 bg-sky-500/15 hover:bg-sky-500/25 text-white font-semibold text-sm transition-all shadow-lg hover:scale-105 active:scale-95 group/btn"
+                  >
+                    <span>View Project</span>
+                    <ArrowRight className="w-4 h-4 text-sky-400 group-hover/btn:translate-x-0.5 transition-transform" />
+                  </a>
+
+                  <a
+                    href={featuredProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white text-sm font-medium transition-all"
+                    title="View Source on GitHub"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    <span className="text-xs">GitHub</span>
+                  </a>
+                  <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={() => openPreview(0)} aria-label={"Preview " + featuredProject.title}>
+                    Preview <ArrowRight size={15} />
+                  </button>
                 </div>
-              </button>
+              </div>
             </div>
+          </div>
+
+          {/* =========================================================================
+              BOTTOM ROW: 3 Secondary Project Cards (With Tech Stacks & Working Links)
+              ========================================================================= */}
+          <div className="project-rail-rest grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 md:mt-14">
+            {secondaryProjects.map((project, index) => (
+              <div
+                key={project.number}
+                id={project.title === "Sentinel" ? "project-sentinel" : undefined}
+                data-reveal
+                style={{ "--reveal-delay": `${index * 65}ms` }}
+
+
+
+                className="project-rail-card pointer-surface relative rounded-2xl md:rounded-3xl border border-white/10 bg-zinc-950/75  p-5 sm:p-6 flex flex-col justify-between hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group overflow-hidden"
+              >
+                {/* Card top bar */}
+                <div>
+                  <div className="flex items-center justify-between mb-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-zinc-400">
+                        {project.number}
+                      </span>
+                      <span className="w-5 h-[1px] bg-zinc-700" />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {/* GitHub Link Icon (Only if repo is public) */}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-8 h-8 rounded-full border border-white/10 bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 hover:text-white transition-all shadow-sm"
+                          title="GitHub Repository"
+                        >
+                          <GithubIcon className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+
+                      {/* Live Demo Arrow Button */}
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-8 h-8 rounded-full border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500 hover:text-black flex items-center justify-center text-sky-400 transition-all shadow-sm"
+                        title="Live Demo"
+                      >
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1.5 group-hover:text-sky-300 transition-colors">
+                    {project.title}
+                  </h3>
+
+                  {/* Subtitle */}
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-3.5 font-normal">
+                    {project.subtitle}
+                  </p>
+
+                  <ProjectOutcome project={project} />
+
+                  {/* Tech Stack Pills (Matching Loop) */}
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-zinc-300 rounded-full bg-white/5 border border-white/10 "
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Real Project Image Preview Container */}
+                <button
+                  type="button"
+                  onClick={() => openPreview(index + 1)}
+                  aria-label={"Preview " + project.title}
+                  className="project-preview-trigger w-full block relative rounded-xl md:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mt-auto"
+                >
+                  <img
+                    src={project.image}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3">
+                    <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
+                      <ExternalLink className="w-3 h-3 text-sky-400" />
+                      Preview
+                    </span>
+                  </div>
+                </button>
+              </div>
+            ))}
+          </div>
+
+        </div>
+        <div className="mobile-project-dots" role="group" aria-label="Browse selected projects">
+          {previewProjects.map((project, index) => (
+            <button
+              type="button"
+              key={project.title}
+              aria-label={`Scroll to ${project.title}`}
+              aria-controls="project-rail"
+              aria-current={activeCard === index ? "true" : undefined}
+              onClick={() => scrollToCard(index)}
+            >
+              <span aria-hidden="true" />
+            </button>
           ))}
         </div>
 

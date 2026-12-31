@@ -12,6 +12,7 @@ import CommandPalette from "./components/ui/CommandPalette";
 import ScrollProgressRing from "./components/ui/ScrollProgressRing";
 import PortfolioUtilities from "./components/ui/PortfolioUtilities";
 import ProofDrawer from "./components/ui/ProofDrawer";
+import MobileQuickActions from "./components/ui/MobileQuickActions";
 import Footer from "./components/layout/Footer";
 
 function App() {
@@ -41,6 +42,7 @@ function App() {
         <ProofDrawer />
         <PortfolioUtilities />
         <ScrollProgressRing />
+        <MobileQuickActions />
 
         <div className="relative z-10 w-full flex-1">
           <Navbar />

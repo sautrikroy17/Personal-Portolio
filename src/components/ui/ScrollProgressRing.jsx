@@ -36,7 +36,7 @@ export default function ScrollProgressRing() {
       }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-zinc-900/80  border border-white/10 text-white shadow-xl hover:bg-zinc-800 transition-colors group focus:outline-none focus:ring-2 focus:ring-cyan-500"
+      className="portfolio-scroll-ring fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-zinc-900/80  border border-white/10 text-white shadow-xl hover:bg-zinc-800 transition-colors group focus:outline-none focus:ring-2 focus:ring-cyan-500"
       aria-label="Scroll to top"
     >
       {/* SVG Ring */}

@@ -1,3 +1,4 @@
+import MobileSheetHandle from "./MobileSheetHandle";
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, ExternalLink, X } from "lucide-react";
 import { resumePath } from "../../lib/proof-work";
@@ -34,6 +35,7 @@ export default function PortfolioUtilities() {
         {toast && <div className="portfolio-toast">{toast.copied ? <Check size={18} /> : <Copy size={18} />}<span>{toast.message}</span></div>}
       </div>
       <dialog ref={resume} className="resume-preview" aria-labelledby="resume-preview-title" onClose={() => setOpened(false)} onClick={event => { if (event.currentTarget === event.target) resume.current.close(); }}>
+        <MobileSheetHandle label="Dismiss résumé sheet" />
         {opened && <div className="resume-preview-inner">
           <header className="resume-preview-header">
             <div><h2 id="resume-preview-title">Sautrik Roy · Résumé</h2><p>Software engineering internships · May 2029</p></div>

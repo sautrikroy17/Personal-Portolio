@@ -1,3 +1,4 @@
+import MobileSheetHandle from "./MobileSheetHandle";
 import { useState, useEffect, useRef } from "react";
 import { Search, Home, Code, Zap, Briefcase, Mail, Download, Terminal, Copy, GitPullRequest } from "lucide-react";
 import { contactEmail, openProof, resumePath } from "../../lib/proof-work";
@@ -20,7 +21,11 @@ export default function CommandPalette() {
   useEffect(() => {
     const show = () => {
       if (document.querySelector(".proof-drawer[open]")) return;
-      if (!dialogRef.current.open) dialogRef.current.showModal();
+      const dialog = dialogRef.current;
+      if (dialog.open) return;
+      dialog.showModal();
+      const focusTarget = matchMedia("(width < 768px)").matches ? ".mobile-sheet-handle" : "#command-search";
+      dialog.querySelector(focusTarget)?.focus({ preventScroll: true });
     };
     const handleKeyDown = event => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -114,6 +119,7 @@ export default function CommandPalette() {
       onClick={event => { if (event.target === event.currentTarget) closePalette(); }}
     >
       <div className="bg-zinc-900 border border-white/10 rounded-2xl overflow-hidden">
+        <MobileSheetHandle label="Dismiss recruiter sheet" />
             <div className="flex items-center px-4 py-4 border-b border-white/10">
               <Search className="w-5 h-5 text-zinc-400 mr-3" />
               <input
@@ -121,7 +127,6 @@ export default function CommandPalette() {
                 name="command-search"
                 autoComplete="off"
                 aria-label="Search portfolio"
-                autoFocus
                 type="text"
                 placeholder="Type a command or search..."
                 value={query}
@@ -137,7 +142,7 @@ export default function CommandPalette() {
               </div>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-2">
+            <div className="recruiter-command-list max-h-[60vh] overflow-y-auto p-2">
               {filteredCommands.length === 0 ? (
                 <div className="py-14 text-center text-zinc-500 flex flex-col items-center">
                   <Terminal className="w-10 h-10 mb-3 opacity-50" />
