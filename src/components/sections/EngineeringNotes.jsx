@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { mergedCounts, openSourceProjects } from "../../lib/proof-work";
 
 const notes = [
   {
@@ -22,14 +23,17 @@ const notes = [
     links: [["Recovery PR #15", "https://github.com/RayTrace-Inc/raytrace-evals/pull/15"], ["Lifecycle evaluation PR #14", "https://github.com/RayTrace-Inc/raytrace-evals/pull/14"]],
   },
   {
-    title: "Six merged contributions across four projects",
-    summary: "Prometheus · Jaeger UI · OpenTelemetry JS · Grafana Scenes",
+    title: `${mergedCounts.cncf} merged contributions across ${openSourceProjects.length} projects`,
+    summary: openSourceProjects.map(project => project.name).join(" · "),
     paragraphs: [
       ["Prometheus and Jaeger", "Guard Backspace in an empty state selector and test the interaction. In Jaeger UI, move timeline, logs and diff test fixtures from legacy generators to deterministic OpenTelemetry Protocol fixtures while preserving existing cases."],
       ["OpenTelemetry and Grafana", "Expose a custom trace/span ID generator in the Node SDK. When a Grafana panel changes plugins, clone the field configuration and invalidate stale cached data so the migrated settings reach the panel and visualization."],
+      ["Headlamp", "Add coverage for Kubernetes resource details and charts, and expose the scale client when a versioned API supports it."],
       ["The evidence", "Four Prometheus tests, Jaeger suites of 83, 14 and 11 tests, 276 OpenTelemetry SDK tests and 75 Grafana panel tests passed in the respective PR verifications. Grafana Scenes released the panel fix in v9.5.0."],
     ],
-    links: [["Prometheus #20811", "https://github.com/prometheus/prometheus/pull/20811"], ["Jaeger #4972", "https://github.com/jaegertracing/jaeger-ui/pull/4972"], ["Jaeger #4973", "https://github.com/jaegertracing/jaeger-ui/pull/4973"], ["Jaeger #4974", "https://github.com/jaegertracing/jaeger-ui/pull/4974"], ["OpenTelemetry #7461", "https://github.com/open-telemetry/opentelemetry-js/pull/7461"], ["Grafana #1736", "https://github.com/grafana/scenes/pull/1736"]],
+    links: openSourceProjects.flatMap(project => project.records.flatMap(record =>
+      record.links.filter(([label]) => label.startsWith("#")).map(([label, href]) => [project.name + " " + label, href])
+    )),
   },
 ];
 

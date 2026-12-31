@@ -328,6 +328,7 @@ export default function Projects() {
               <div
                 key={project.number}
                 id={project.title === "Sentinel" ? "project-sentinel" : undefined}
+                data-project={project.number}
                 data-reveal
                 style={{ "--reveal-delay": `${index * 65}ms` }}
 

@@ -1,6 +1,6 @@
 export const resumePath = "/resume.pdf";
 export const contactEmail = "sautrikroy2006@gmail.com";
-export const mergedCounts = { raytrace: 141, evals: 3, cncf: 6 };
+export const mergedCounts = { raytrace: 142, evals: 6, cncf: 10 };
 
 export const proofProjects = [
   {
@@ -36,8 +36,14 @@ export const proofProjects = [
       {
         title: "Background service evaluations",
         problem: "Service recovery claims needed verification against actual process lifecycles.",
-        outcome: "3 merged evaluation PRs",
-        links: [["#12", "https://github.com/RayTrace-Inc/raytrace-evals/pull/12"], ["#14", "https://github.com/RayTrace-Inc/raytrace-evals/pull/14"], ["#15", "https://github.com/RayTrace-Inc/raytrace-evals/pull/15"]],
+        outcome: "6 merged evaluation PRs",
+        links: [12, 14, 15, 20, 21, 23].map(number => ["#" + number, `https://github.com/RayTrace-Inc/raytrace-evals/pull/${number}`]),
+      },
+      {
+        title: "Explicit final watch boundary",
+        problem: "A final adapter run could end without a recorded observation boundary.",
+        outcome: "Final watch end recorded and verified on E2B and Modal",
+        links: [["#1029", "https://github.com/RayTrace-Inc/RayTrace/pull/1029"]],
       },
     ],
   },
@@ -73,7 +79,21 @@ export const proofProjects = [
     accent: "#ffc283",
     records: [{ title: "Panel configuration migration", problem: "Plugin switches could lose field configuration and leave a stale data cache.", outcome: "75 tests passed · shipped in v9.5.0 as sole credited author", links: [["#1736", "https://github.com/grafana/scenes/pull/1736"], ["Release", "https://github.com/grafana/scenes/releases/tag/v9.5.0"]] }],
   },
+  {
+    id: "headlamp",
+    name: "Headlamp",
+    label: "4 merged PRs · Kubernetes UI and API",
+    accent: "#a3ddcb",
+    records: [
+      { title: "ClusterTrustBundle test coverage", problem: "Bundle metadata and certificate rendering lacked dedicated detail-view tests.", outcome: "10 tests passed across 2 files", links: [["#9371", "https://github.com/kubernetes-sigs/headlamp/pull/9371"]] },
+      { title: "CompositePodGroup test coverage", problem: "Details, parent navigation and missing-spec states lacked dedicated tests.", outcome: "27 tests passed across 3 files", links: [["#9374", "https://github.com/kubernetes-sigs/headlamp/pull/9374"]] },
+      { title: "Resource chart test coverage", problem: "CPU, memory, pod and storage charts lacked focused edge-case tests.", outcome: "All tests passed across 2 test files", links: [["#9415", "https://github.com/kubernetes-sigs/headlamp/pull/9415"]] },
+      { title: "Scale client for versioned APIs", problem: "Combined namespaced clients omitted the scale subresource.", outcome: "Scale support and version fallback covered by unit tests", links: [["#9938", "https://github.com/kubernetes-sigs/headlamp/pull/9938"]] },
+    ],
+  },
 ];
+
+export const openSourceProjects = proofProjects.filter(project => project.id !== "raytrace");
 
 export function openProof(id = "overview") {
   window.dispatchEvent(new CustomEvent("open-proof-work", { detail: id }));

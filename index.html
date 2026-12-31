@@ -4,23 +4,11 @@
     <meta charset="UTF-8" />
     <script>
       (() => {
-        let seen = false;
+        let seen = matchMedia("(prefers-reduced-motion: reduce)").matches;
         try {
-          seen = sessionStorage.getItem("sr-intro-seen") === "1";
-          sessionStorage.setItem("sr-intro-seen", "1");
+          seen ||= sessionStorage.getItem("sr-intro-seen") === "1";
         } catch {}
-        if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          document.documentElement.classList.add("sr-intro-skipped");
-          document.addEventListener("DOMContentLoaded", () => document.getElementById("sr-opening")?.remove(), { once: true });
-        } else {
-          document.addEventListener("animationend", event => {
-            if (event.target.id === "sr-opening" && event.animationName === "sr-opening-exit") event.target.remove();
-          });
-          setTimeout(() => {
-            document.documentElement.classList.add("sr-intro-skipped");
-            document.getElementById("sr-opening")?.remove();
-          }, 650);
-        }
+        if (seen) document.documentElement.classList.add("sr-intro-skipped");
       })();
     </script>
     <!-- Favicons & App Icons (Official SR Logo) -->
@@ -41,25 +29,25 @@
     <!-- Primary Meta Tags -->
     <title>Sautrik Roy | Software Engineering Portfolio</title>
     <meta name="title" content="Sautrik Roy | Software Engineering Portfolio" />
-    <meta name="description" content="144 RayTrace merged PRs, 6 CNCF and Grafana merged PRs, selected projects and engineering notes. B.Tech CSE, May 2029." />
+    <meta name="description" content="148 RayTrace merged PRs, 10 CNCF and Grafana merged PRs across five repositories, selected projects and engineering notes. B.Tech CSE, May 2029." />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sautrikroy.me/" />
     <meta property="og:title" content="Sautrik Roy — SWE Intern @ RayTrace Inc." />
-    <meta property="og:description" content="144 RayTrace merged PRs, 6 CNCF and Grafana merged PRs, selected projects and engineering notes. B.Tech CSE, May 2029." />
-    <meta property="og:image" content="https://sautrikroy.me/share-card.png" />
+    <meta property="og:description" content="148 RayTrace merged PRs, 10 CNCF and Grafana merged PRs across five repositories, selected projects and engineering notes. B.Tech CSE, May 2029." />
+    <meta property="og:image" content="https://sautrikroy.me/share-card.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sautrik Roy — software engineering intern at RayTrace, 144 RayTrace merged PRs and 6 CNCF and Grafana merged PRs" />
+    <meta property="og:image:alt" content="Sautrik Roy — software engineering intern at RayTrace, 148 RayTrace merged PRs and 10 CNCF and Grafana merged PRs" />
     <meta property="og:image:type" content="image/png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://sautrikroy.me/" />
     <meta property="twitter:title" content="Sautrik Roy — SWE Intern @ RayTrace Inc." />
-    <meta property="twitter:description" content="144 RayTrace merged PRs, 6 CNCF and Grafana merged PRs, selected projects and engineering notes. B.Tech CSE, May 2029." />
-    <meta property="twitter:image" content="https://sautrikroy.me/share-card.png" />
+    <meta property="twitter:description" content="148 RayTrace merged PRs, 10 CNCF and Grafana merged PRs across five repositories, selected projects and engineering notes. B.Tech CSE, May 2029." />
+    <meta property="twitter:image" content="https://sautrikroy.me/share-card.png?v=2" />
     <meta name="twitter:image:alt" content="Sautrik Roy software engineering portfolio" />
 
     <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 768px)" />
@@ -69,11 +57,11 @@
       #sr-opening {
         position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
         background: #090b12; color: white; pointer-events: none;
-        animation: sr-opening-exit 520ms cubic-bezier(.22,1,.36,1) both;
+        animation: sr-opening-exit 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       #sr-opening .sr-mark { font: 900 clamp(58px, 8vw, 96px)/1 system-ui, sans-serif; letter-spacing: -.1em; }
       #sr-opening .sr-dot { background: #00e5ff; width: .13em; height: .13em; display: inline-block; margin-left: .14em; border-radius: 2px; }
-      #sr-opening .sr-opening-line { height: 2px; margin-top: 24px; background: #50c8ff; transform-origin: left; animation: sr-opening-mark 260ms cubic-bezier(.22,1,.36,1) both; }
+      #sr-opening .sr-opening-line { height: 2px; margin-top: 24px; background: #50c8ff; transform-origin: left; animation: sr-opening-mark 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
       @keyframes sr-opening-mark { from { transform: scaleX(.04); opacity: .3; } to { transform: scaleX(1); opacity: 1; } }
       @keyframes sr-opening-exit { 0%, 52% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
       html.sr-intro-skipped #sr-opening { display: none; }
@@ -84,6 +72,20 @@
     <div id="sr-opening" aria-hidden="true">
       <div><div class="sr-mark">SR<span class="sr-dot"></span></div><div class="sr-opening-line"></div></div>
     </div>
+    <script>
+      (() => {
+        const opening = document.getElementById("sr-opening");
+        if (document.documentElement.classList.contains("sr-intro-skipped")) {
+          opening.remove();
+          return;
+        }
+        try { sessionStorage.setItem("sr-intro-seen", "1"); } catch {}
+        opening.addEventListener("animationend", event => {
+          if (event.target === opening) opening.remove();
+        });
+        setTimeout(() => opening.remove(), 650);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -531,3 +531,9 @@ body:has(.recruiter-command-dialog[open]) { overflow: hidden; }
 :where(.recent-work, .trace-replay) :is(a,button):focus-visible { outline: 2px solid #a0d2ff; outline-offset: 2px; }
 @media(max-width:760px) { .recent-work-list { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media(prefers-reduced-motion:reduce) { .trace-span span { transition: none; } }
+
+@media (width >= 768px) {
+  #projects [data-project="04"] {
+    background-color: rgb(6 9 17 / 94%);
+  }
+}

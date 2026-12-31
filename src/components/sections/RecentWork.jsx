@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 
 const shipped = [
+  { date: "2026-12-31", label: "Dec 31", repo: "RayTrace", note: "Explicit final watch boundary", pulls: [[1029, "RayTrace-Inc/RayTrace"]] },
+  { date: "2026-12-30", label: "Dec 30", repo: "raytrace-evals", pulls: [[20, "RayTrace-Inc/raytrace-evals"], [21, "RayTrace-Inc/raytrace-evals"], [23, "RayTrace-Inc/raytrace-evals"]] },
+  { date: "2026-12-30", label: "Dec 30", repo: "Headlamp", note: "Scale client and test coverage", pulls: [[9371, "kubernetes-sigs/headlamp"], [9374, "kubernetes-sigs/headlamp"], [9415, "kubernetes-sigs/headlamp"], [9938, "kubernetes-sigs/headlamp"]] },
   { date: "2026-12-29", label: "Dec 29", repo: "Grafana Scenes", note: "SSH-signed commits", pulls: [[1736, "grafana/scenes"]] },
-  { date: "2026-12-28", label: "Dec 28", repo: "raytrace-evals", pulls: [[12, "RayTrace-Inc/raytrace-evals"], [14, "RayTrace-Inc/raytrace-evals"], [15, "RayTrace-Inc/raytrace-evals"]] },
-  { date: "2026-12-24", label: "Dec 24", repo: "Prometheus", pulls: [[20811, "prometheus/prometheus"]] },
-  { date: "2026-12-11", label: "Dec 11", repo: "RayTrace", note: "Hermes Agent · 15 files", pulls: [[481, "RayTrace-Inc/RayTrace"]] },
 ];
 
 export default function RecentWork() {

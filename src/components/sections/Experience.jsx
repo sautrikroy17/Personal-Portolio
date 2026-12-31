@@ -22,7 +22,7 @@ const milestones = [
     when: "2025 – Present",
     name: "Cloud Native Computing Foundation & Grafana",
     role: "Open-source contributor",
-    description: "Contributions to Grafana Scenes, Prometheus, Jaeger and OpenTelemetry JS, including regression tests and trace fixture migrations.",
+    description: "Contributions to Headlamp, Grafana Scenes, Prometheus, Jaeger UI and OpenTelemetry JS, including Kubernetes scaling support, regression tests and trace fixture migrations.",
     tags: ["Grafana", "Prometheus", "Jaeger", "OpenTelemetry"],
     href: "#proof-of-work",
     action: "Explore CNCF contributions",

@@ -2,7 +2,7 @@ import MobileSheetHandle from "./MobileSheetHandle";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Download, GitPullRequest, X } from "lucide-react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { mergedCounts, proofProjects, resumePath } from "../../lib/proof-work";
+import { mergedCounts, openSourceProjects, proofProjects, resumePath } from "../../lib/proof-work";
 import "./proof-drawer.css";
 import BeforeAfter from "./BeforeAfter";
 import { copyEmailAddress, navigateTabs } from "../../lib/portfolio-actions";
@@ -14,6 +14,7 @@ const tabHashes = {
   jaeger: "#cncf/jaeger",
   opentelemetry: "#cncf/opentelemetry",
   grafana: "#cncf/grafana",
+  headlamp: "#cncf/headlamp",
 };
 
 function tabFromHash(hash) {
@@ -122,7 +123,7 @@ export default function ProofDrawer() {
               <p>SWE Intern at RayTrace · Open source contributor · B.Tech CSE, May 2029</p>
               <div className="proof-metrics">
                 <div><strong>{mergedCounts.raytrace + mergedCounts.evals}</strong><span>RayTrace merged PRs</span><small>{mergedCounts.raytrace} core + {mergedCounts.evals} evals</small></div>
-                <div><strong>{mergedCounts.cncf}</strong><span>Open-source PRs across 4 repositories</span><small>Prometheus, Jaeger UI, OpenTelemetry JS, Grafana Scenes</small></div>
+                <div><strong>{mergedCounts.cncf}</strong><span>Open-source PRs across {openSourceProjects.length} repositories</span><small>{openSourceProjects.map(item => item.name).join(", ")}</small></div>
               </div>
               <p className="proof-label">Highlights</p>
               <div className="proof-summary-list">
