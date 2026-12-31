@@ -12,6 +12,7 @@
         let opening;
         let deadline;
         let handoffTimer;
+        let destinationObserver;
         try { skip ||= sessionStorage.getItem("sr-intro-seen") === "1"; } catch {}
         if (skip) root.classList.add("sr-intro-skipped");
 
@@ -19,6 +20,8 @@
           skip = true;
           root.classList.add("sr-intro-skipped");
           root.classList.remove("sr-intro-handoff");
+          root.style.removeProperty("--sr-handoff-duration");
+          destinationObserver?.disconnect();
           clearTimeout(deadline);
           clearTimeout(handoffTimer);
           opening?.remove();
@@ -46,22 +49,34 @@
           opening.classList.add("sr-playing");
           curtain.addEventListener("animationend", finish, { once: true });
           deadline = setTimeout(finish, duration + 25);
-          handoffTimer = setTimeout(() => {
+          function handoff() {
+            const remaining = duration - (performance.now() - started);
+            if (remaining < 185) {
+              destinationObserver?.disconnect();
+              return true;
+            }
             const destination = document.querySelector("[data-sr-destination] > :first-child");
-            if (!destination) return;
+            if (!destination) return false;
             const from = mark.getBoundingClientRect();
             const to = destination.getBoundingClientRect();
-            const remaining = duration - (performance.now() - started);
-            if (!from.width || !to.width || remaining <= 0) return;
+            if (!from.width || !to.width) return false;
+            destinationObserver?.disconnect();
             const dx = to.left + to.width / 2 - (from.left + from.width / 2);
             const dy = to.top + to.height / 2 - (from.top + from.height / 2);
             const scale = Math.min(to.width / from.width, to.height / from.height);
+            root.style.setProperty("--sr-handoff-duration", `${remaining}ms`);
             root.classList.add("sr-intro-handoff");
             mark.animate([
               { transform: "none", opacity: 1, offset: 0 },
               { opacity: 1, offset: .76 },
               { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`, opacity: 0, offset: 1 },
             ], { duration: remaining, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+            return true;
+          }
+          handoffTimer = setTimeout(() => {
+            if (handoff()) return;
+            destinationObserver = new MutationObserver(handoff);
+            destinationObserver.observe(document.getElementById("root"), { childList: true, subtree: true });
           }, handoffAt);
         });
         observer.observe(root, { childList: true, subtree: true });
@@ -142,14 +157,14 @@
       .sr-playing .sr-line {
         animation: sr-line-in 260ms var(--sr-ease) 320ms both, sr-line-out 125ms var(--sr-ease) 580ms forwards;
       }
-      .sr-playing .sr-mark-container { animation: sr-mark-out 340ms var(--sr-ease) 580ms both; }
+      .sr-playing .sr-mark-container { animation: sr-mark-out 180ms var(--sr-ease) 740ms both; }
       .sr-intro-handoff #sr-opening .sr-mark-container { animation: none; }
       .sr-intro-handoff [data-sr-destination] > :first-child {
-        animation: sr-logo-arrive 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: sr-logo-arrive var(--sr-handoff-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       .sr-intro-handoff [data-sr-destination]:focus > :first-child { animation: none; }
       .sr-intro-handoff #top .hero-intro > :first-child, .sr-intro-handoff #top h1 {
-        animation: sr-hero-arrive 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: sr-hero-arrive var(--sr-handoff-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       @keyframes sr-ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
       @keyframes sr-dot { from { opacity: 0; } to { opacity: 1; } }
