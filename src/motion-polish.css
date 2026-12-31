@@ -534,6 +534,6 @@ body:has(.recruiter-command-dialog[open]) { overflow: hidden; }
 
 @media (width >= 768px) {
   #projects [data-project="04"] {
-    background-color: rgb(6 9 17 / 94%);
+    background: linear-gradient(115deg, #0a101b, #060911 70%);
   }
 }

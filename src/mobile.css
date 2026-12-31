@@ -340,16 +340,18 @@
     border-radius: 14px;
     box-shadow: 0 6px 24px #02050ac9;
   }
-  .mobile-quick-actions :is(a,button) {
+  #root .mobile-quick-actions > :is(a[href],button) {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2px;
+    padding: 0;
     border-radius: 8px;
     color: #dce9ff;
     font-size: .72rem;
     font-weight: 650;
+    line-height: 1.25;
     transition: scale 150ms ease-out, background-color 150ms ease-out;
   }
   .mobile-quick-actions svg { color: #a4cafa; }
@@ -401,7 +403,22 @@
   .mobile-sheet-handle span { width: 38px; height: 4px; border-radius: 4px; background: #8395b0; }
   .mobile-sheet-handle:focus-visible { outline: none; }
   .mobile-sheet-handle:focus-visible span { outline: 2px solid #a4cafa; outline-offset: 4px; }
+  #root #proof-heading:focus,
+  #root .proof-drawer .mobile-sheet-handle:focus-visible { outline: none; }
   #root .proof-inner { padding-top: 0; }
+  #root :is(.proof-links, .note-links, .recent-work-pulls, .trace-result, .project-preview-actions) a:not([class]),
+  #root .proof-footer > :is(a[href], button) {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  #root .proof-footer { background-color: transparent !important; }
+  #root .proof-footer > :is(a[href], button) {
+    justify-content: center;
+    min-block-size: 44px;
+    padding: 8px 12px;
+  }
+  #root :is(.proof-links, .proof-footer) svg { flex: none; }
   #root .proof-body > section { background-color: transparent !important; }
   #root .recruiter-command-list { max-height: none; overflow: visible; }
   #root .resume-preview-header { top: 0; }

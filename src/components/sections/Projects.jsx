@@ -82,6 +82,10 @@ const secondaryProjects = [
 const previewProjects = [featuredProject, ...secondaryProjects];
 
 function ProjectOutcome({ project }) {
+  const lastSpace = project.outcome.lastIndexOf(" ");
+  const leadingText = project.outcome.slice(0, lastSpace + 1);
+  const lastWord = project.outcome.slice(lastSpace + 1);
+
   return (
     <p className="project-outcome mb-4 text-xs leading-relaxed">
       <a
@@ -90,8 +94,13 @@ function ProjectOutcome({ project }) {
         target="_blank"
         rel="noreferrer"
       >
-        {project.outcome}
-        <ExternalLink size={12} className="shrink-0 self-center" aria-hidden="true" />
+        <span className="contents max-md:inline">
+          {leadingText}
+          <span className="contents max-md:inline-flex max-md:items-center max-md:gap-1 max-md:whitespace-nowrap">
+            <span className="contents max-md:inline max-md:underline max-md:decoration-sky-400/50 max-md:underline-offset-4">{lastWord}</span>
+            <ExternalLink size={12} className="shrink-0 self-center" aria-hidden="true" />
+          </span>
+        </span>
       </a>
     </p>
   );
