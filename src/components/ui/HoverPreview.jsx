@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function HoverPreview({ clip, still }) {
+export default function HoverPreview({ clip, still, version }) {
   const slot = useRef(null);
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -24,7 +24,7 @@ export default function HoverPreview({ clip, still }) {
   return (
     <span ref={slot} className="hover-preview" data-ready={ready} aria-hidden="true">
       {active && (video ? (
-        <video src={`/previews/${clip}`} autoPlay muted playsInline loop preload="none" onPlaying={() => setReady(true)} />
+        <video src={`/previews/${clip}${version ? `?v=${version}` : ""}`} autoPlay muted playsInline loop preload="none" onPlaying={() => setReady(true)} />
       ) : still ? (
         <img src={still} alt="" onLoad={() => setReady(true)} />
       ) : null)}

@@ -283,7 +283,6 @@ export default function Projects() {
                 className="pointer-surface relative rounded-3xl p-6 sm:p-8 md:p-9 border border-white/10 bg-zinc-950/65  shadow-2xl hover:border-blue-500/40 transition-all duration-500 group overflow-hidden"
               >
                 <span className="craft-glow" aria-hidden="true" />
-                <HoverPreview clip="loop.webm" still={featuredProject.image} />
 
                 {/* Tag / Header */}
                 <div className="flex items-center gap-3 mb-4">
@@ -325,21 +324,25 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {/* Loop Project Image Preview (Mobile & Tablet - Desktop is preserved as requested) */}
+                {/* Featured project preview */}
                 <button
                   type="button"
                   onClick={event => togglePreview(true, 0, event.currentTarget)}
                   aria-label={"Preview " + featuredProject.title}
-                  className="project-preview-trigger w-full block lg:hidden relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video mb-6"
+                  className="loop-feature-preview project-preview-trigger w-full block relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-zinc-900 shadow-inner group/img aspect-video lg:aspect-[800/438] mb-6"
                 >
-                  <img
-                    src={featuredProject.image}
-                    width={featuredProject.imageWidth}
-                    height={featuredProject.imageHeight}
-                    alt={featuredProject.title}
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
-                    loading="lazy"
-                  />
+                  <picture className="block h-full">
+                    <source media="(min-width: 1024px)" srcSet="/loop-discover-preview.webp" width="800" height="438" />
+                    <img
+                      src={featuredProject.image}
+                      width={featuredProject.imageWidth}
+                      height={featuredProject.imageHeight}
+                      alt={featuredProject.title}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </picture>
+                  <HoverPreview clip="loop.webm" version="2" />
                   <div className="preview-image-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end p-3.5">
                     <span className="text-[11px] font-semibold text-white inline-flex items-center gap-1.5 bg-black/80  px-3 py-1 rounded-full border border-white/10 shadow-lg">
                       <ExternalLink className="w-3 h-3 text-sky-400" />
@@ -370,7 +373,7 @@ export default function Projects() {
                     <GithubIcon className="w-4 h-4" />
                     <span className="text-xs">GitHub</span>
                   </a>
-                  <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={event => togglePreview(true, 0, event.currentTarget)} aria-label={"Preview " + featuredProject.title}>
+                  <button className="project-preview-link hidden lg:inline-flex" type="button" onClick={event => togglePreview(true, 0, event.currentTarget)} aria-label="Open Loop case study">
                     Preview <ArrowRight size={15} />
                   </button>
                 </div>
