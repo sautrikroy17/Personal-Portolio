@@ -64,3 +64,8 @@ make no video requests.
 `stats.json` is the offline snapshot. `GH_TOKEN` can be used with
 `node scripts/update-stats.mjs` to refresh it. The daily Pages workflow
 retains the committed snapshot if GitHub returns a rate limit or incomplete results.
+The six public repositories refresh with the workflow token. RayTrace evals is private.
+To refresh its aggregate count in CI, configure the optional `PORTFOLIO_STATS_TOKEN`
+repository secret with read-only access to that repository. Without it, CI carries
+forward the last verified private count. A local authenticated run can verify all
+seven repositories.

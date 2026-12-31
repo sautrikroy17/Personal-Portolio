@@ -2,25 +2,34 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 
 const file = new URL('../stats.json', import.meta.url);
 const previous = JSON.parse(await readFile(file, 'utf8'));
-const token = process.env.GH_TOKEN;
+const privateRepo = 'RayTrace-Inc/raytrace-evals';
+const publicOnly = process.env.PORTFOLIO_STATS_PUBLIC_ONLY === 'true';
+const token = process.env.PORTFOLIO_STATS_TOKEN || process.env.GH_TOKEN;
 
-async function github(path) {
+async function github(path, auth = token) {
   const response = await fetch(new URL(path, 'https://api.github.com'), {
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
+      ...(auth ? { Authorization: `Bearer ${auth}` } : {}),
     },
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
+  if (!response.ok) {
+    if (response.status === 422 && publicOnly && auth) return github(path, null);
+    throw new Error(`GitHub HTTP ${response.status}`);
+  }
   return response.json();
 }
 
 async function refresh() {
   if (!token) throw new Error('GH_TOKEN is unavailable');
   const repos = {};
-  let latestMergedAt = null;
+  let latestMergedAt = publicOnly ? previous.latestMergedAt : null;
   for (const repo of Object.keys(previous.repos)) {
+    if (publicOnly && repo === privateRepo) {
+      repos[repo] = previous.repos[repo];
+      continue;
+    }
     const query = new URLSearchParams({
       q: `repo:${repo} author:sautrikroy17 is:pr is:merged`,
       sort: 'updated',
@@ -49,7 +58,9 @@ async function refresh() {
   }
   const next = { repos, latestMergedAt };
   if (JSON.stringify(next) === JSON.stringify(previous)) {
-    console.log('Verified the committed stats snapshot.');
+    console.log(publicOnly
+      ? 'Verified all public repository totals. Retained the committed private eval total.'
+      : 'Verified the committed stats snapshot.');
     return;
   }
   const temporary = new URL('../stats.json.tmp', import.meta.url);

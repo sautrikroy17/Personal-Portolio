@@ -24,6 +24,8 @@ jobs:
       - if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PORTFOLIO_STATS_TOKEN: ${{ secrets.PORTFOLIO_STATS_TOKEN }}
+          PORTFOLIO_STATS_PUBLIC_ONLY: ${{ secrets.PORTFOLIO_STATS_TOKEN == '' }}
         run: |
           node scripts/update-stats.mjs
           if ! git diff --quiet -- stats.json; then
